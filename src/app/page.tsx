@@ -10,6 +10,12 @@ export default function Home() {
           <div className="mt-4 flex gap-2">
             <Link className="btn btn-primary" href="/dashboard">はじめる</Link>
             <Link className="btn" href="/mock">模擬試験</Link>
+            <button 
+              className="btn"
+              onClick={() => fetch('/api/ping').then(r => r.json()).then(console.log).catch(console.error)}
+            >
+              Pingテスト
+            </button>
           </div>
         </div>
       </section>
