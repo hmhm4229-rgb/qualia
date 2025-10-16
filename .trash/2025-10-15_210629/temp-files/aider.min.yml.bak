@@ -1,0 +1,6 @@
+model: openai/gpt-4o-mini
+
+files:
+  include:
+    - "src/**"
+    - "tests/e2e/**"

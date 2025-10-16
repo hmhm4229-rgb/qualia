@@ -1,0 +1,430 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Qualification {
+  id     String  @id @default(cuid())
+  code   String  @unique
+  name   String
+
+  subjects  Subject[]
+  questions Question[]
+}
+
+model Subject {
+  id               String  @id @default(cuid())
+  qualificationId  String
+  key              String
+  name             String
+  weight           Int      @default(1)
+
+  qualification Qualification @relation(fields: [qualificationId], references: [id])
+  questions     Question[]
+
+  @@unique([qualificationId, key])
+}
+
+model Question {
+  id               String  @id @default(cuid())
+  qualificationId  String
+  subjectId        String
+  slug             String   @unique
+  stem             String
+  explanation      String?
+  difficulty       Int      @default(1)
+  status           String   @default("pending")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  tags             String   @default("")
+  checksum         String?
+  duplicateOfId    String?
+  createdBy        String?
+  dataset          String?  // JSONのdatasetを入れてバージョン管理
+  qualificationCode String  @default("otsu4") // 簡易検索用（"otsu4" | "rea" | "fp2"）
+  examKey          String?  // 試験キー（例: "hazmat_o4", "rea", "fp2"）
+  lang             String   @default("ja") // 言語（"ja" | "en"）
+  isActive         Boolean  @default(true) // アクティブフラグ（UI表示可否）
+  examSlug         String   @default("otsu4") // 試験スラッグ（"otsu4" | "rea" | "fp2"）
+  subjectCode      String?  // 科目コード（例: "law", "physchem", "property_fire"）
+
+  qualification Qualification @relation(fields: [qualificationId], references: [id])
+  subject       Subject       @relation(fields: [subjectId], references: [id])
+  choices       Choice[]
+  drillAnswers  DrillAnswer[]
+  srsStates          SrsState[]
+  explanationDrafts  ExplanationDraft[]
+  duplicateOf       Question?     @relation("QuestionDuplicate", fields: [duplicateOfId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  duplicates        Question[]    @relation("QuestionDuplicate")
+
+  @@index([subjectId])
+  @@index([status, updatedAt])
+  @@index([checksum])
+  @@index([qualificationCode, subjectId])
+  @@index([examKey, lang, isActive])
+  @@index([examSlug, subjectCode])
+}
+
+model Choice {
+  id         String   @id @default(cuid())
+  questionId String
+  label      String
+  text       String
+  isCorrect  Boolean  @default(false)
+
+  question Question @relation(fields: [questionId], references: [id])
+
+  @@unique([questionId, label])
+}
+
+model Attempt {
+  id                String   @id @default(cuid())
+  kind              String   // 'mock' | 'drill'
+  qualificationCode String   // e.g., 'otsu4'
+  perSubject        String?
+  scoreOverall      Int?
+  startedAt         DateTime
+  endedAt           DateTime
+  userId            String?
+  user              User?     @relation(fields: [userId], references: [id])
+
+  @@index([startedAt])
+}
+
+model User {
+  id                     String    @id @default(cuid())
+  email                  String?   @unique
+  emailVerified          DateTime?
+  name                   String?
+  image                  String?
+  passwordHash           String?
+  role                   String    @default("user") // user|admin
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+  notificationLastSeenAt DateTime? @map("notification_last_seen_at")
+
+  // Auth.js v5 relations
+  accounts               Account[]
+  sessions               Session[]
+
+  // App relations
+  attempts               Attempt[]
+  drillSessions          DrillSession[]
+  drillAnswers           DrillAnswer[]
+  stat                   UserStat?
+  subscription           Subscription?
+  notifications          Notification[]
+  notificationPreference NotificationPreference?
+  pref                   UserPref?
+  mockSessions           MockSession[]
+  mockAnswers            MockAnswer[]
+  srsStates              SrsState[]
+  drillPresets           DrillPreset[]
+  eventLogs              EventLog[]
+  missionProgress        MissionProgress[]
+  supportTickets         SupportTicket[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model UserStat {
+  id         String   @id @default(cuid())
+  userId     String   @unique
+  loopCount  Int      @default(0)
+  lastLoopAt DateTime?
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+// (removed duplicate DrillSession/DrillAnswer definitions; extend existing ones below)
+
+model DrillSession {
+  id             String        @id @default(cuid())
+  qualificationCode String     @default("otsu4")
+  subject        String
+  startedAt      DateTime      @default(now())
+  endedAt        DateTime?
+  totalQuestions Int           @default(0)
+  correctCount   Int           @default(0)
+  userId         String?
+  user           User?         @relation(fields: [userId], references: [id])
+  answers        DrillAnswer[]
+
+  @@index([startedAt])
+}
+
+model DrillAnswer {
+  id          String       @id @default(cuid())
+  sessionId   String
+  questionId  String
+  choiceId    String
+  isCorrect   Boolean
+  latencyMs   Int          @default(0)
+  createdAt   DateTime     @default(now())
+  userId      String?
+  user        User?        @relation(fields: [userId], references: [id])
+
+  session  DrillSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  question Question     @relation(fields: [questionId], references: [id])
+
+  @@index([sessionId])
+  @@index([createdAt])
+}
+
+model Subscription {
+  id                   String   @id @default(cuid())
+  userId               String   @unique
+  planCode             String   @default("free") // free|light|pro
+  stripeCustomerId     String?
+  stripeSubscriptionId String?
+  status               String   @default("inactive") // active|trialing|past_due|canceled|incomplete...
+  currentPeriodEnd     DateTime?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, status])
+}
+
+model UserPref {
+  id                    String   @id @default(cuid())
+  userId                String   @unique
+  examDate              DateTime?
+  targetQuestionsPerDay Int      @default(20)
+  targetMinutesPerDay   Int      @default(30)
+  dailyNotifyHour       Int?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
+}
+
+model Notification {
+  id          String   @id @default(cuid())
+  userId      String
+  type        String
+  channel     String   @default("email")
+  title       String   @default("")
+  body        String   @default("")
+  scheduledAt DateTime?
+  sentAt      DateTime?
+  readAt      DateTime?
+  payloadJson String?
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, type, createdAt])
+  @@index([userId, scheduledAt])
+  @@index([userId, sentAt])
+}
+
+model MockSession {
+  id                 String   @id @default(cuid())
+  userId             String
+  qualificationCode  String   @default("otsu4")
+  questionIds        String   @default("") // JSON array stored as string for SQLite
+  startedAt          DateTime @default(now())
+  endedAt            DateTime?
+  durationSec        Int      @default(2700)
+  scoreOverall       Int?
+  perSubjectJson     String?
+  flaggedSubjects    String   @default("") // JSON array stored as string for SQLite
+  answersJson        String?  // JSON array of {questionId, chosenLabel}
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  user    User         @relation(fields: [userId], references: [id])
+  answers MockAnswer[]
+
+  @@index([userId, startedAt])
+}
+
+model MockAnswer {
+  id          String   @id @default(cuid())
+  sessionId   String
+  userId      String
+  questionId  String
+  choiceId    String?
+  isCorrect   Boolean?
+  latencyMs   Int?
+  subjectKey  String
+  createdAt   DateTime @default(now())
+
+  session MockSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user    User        @relation(fields: [userId], references: [id])
+
+  @@index([sessionId])
+  @@index([userId, createdAt])
+}
+
+model SrsState {
+  id           String   @id @default(cuid())
+  userId       String
+  questionId   String
+  ease         Float    @default(2.3)
+  intervalDays Float    @default(0)
+  repetitions  Int      @default(0)
+  dueAt        DateTime @default(now())
+  lastResult   String?  // 'correct' | 'wrong'
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, questionId])
+  @@index([userId, dueAt])
+}
+
+model DrillPreset {
+  id          String   @id @default(cuid())
+  userId      String
+  name        String
+  filtersJson String   // JSON stored as string for SQLite
+  position    Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, name])
+  @@index([userId, createdAt])
+}
+
+model EventLog {
+  id             String   @id @default(cuid())
+  userId         String
+  name           String
+  propertiesJson String   // JSON stored as string for SQLite
+  createdAt      DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([name, createdAt])
+}
+
+model NotificationPreference {
+  userId    String   @id
+  enabled   Boolean  @default(false)
+  remindAt  String   @default("20:00") // "HH:mm"
+  timezone  String   @default("Asia/Tokyo")
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model MissionProgress {
+  id                    String   @id @default(cuid())
+  userId                String
+  date                  DateTime
+  completedQuestions    Int      @default(0)
+  minutes               Int      @default(0)
+  targetQuestionsPerDay Int?
+  streak                Int      @default(0)
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@index([userId, date])
+}
+
+model SupportTicket {
+  id        String   @id @default(cuid())
+  userId    String
+  email     String
+  subject   String
+  body      String
+  status    String   @default("open") // open|pending|closed
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+}
+
+model ExplanationDraft {
+  id           String   @id @default(cuid())
+  questionId   String
+  createdBy    String?     // 生成者（admin/システム）
+  status       String      // 'draft' | 'approved' | 'rejected'
+  model        String?
+  prompt       String?
+  draftMd      String
+  reviewerId   String?
+  reviewedAt   DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  question Question @relation(fields: [questionId], references: [id])
+
+  @@index([questionId, status])
+}
+
+
+model StripeEvent {
+  id          String    @id
+  type        String
+  createdAt   DateTime  @default(now())
+  processedAt DateTime?
+}
+
+model TagDictionary {
+  id            String   @id @default(cuid())
+  userId        String
+  subjectKey    String
+  canonicalTag  String
+  displayName   String
+  sortIndex     Int      @default(1000)
+  hidden        Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([userId, subjectKey, canonicalTag])
+  @@index([userId, subjectKey, sortIndex])
+}

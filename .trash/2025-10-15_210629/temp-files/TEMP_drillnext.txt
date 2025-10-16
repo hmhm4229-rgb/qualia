@@ -1,0 +1,44 @@
+import { NextResponse } from 'next/server';
+import { prisma } from '@/lib/prisma';
+
+type Subject = 'law'|'physchem'|'property_fire';
+const allowed = new Set<Subject>(['law','physchem','property_fire']);
+
+export async function GET(req: Request) {
+  const url = new URL(req.url);
+  const subject = (url.searchParams.get('subject') || 'law') as Subject;
+  if (!allowed.has(subject)) {
+    return NextResponse.json({ error: 'invalid_subject' }, { status: 400 });
+  }
+
+  // 莉ｶ謨ｰ繧貞叙繧翫√Λ繝ｳ繝繝繧ｪ繝輔そ繝・ヨ縺ｧ1莉ｶ蜿門ｾ・  const total = await prisma.question.count({
+    where: { qualification: { code: 'otsu4' }, subject: { key: subject } },
+  });
+  if (!total) return NextResponse.json({ item: null });
+
+  const skip = Math.floor(Math.random() * total);
+  const row = await prisma.question.findFirst({
+    where: { qualification: { code: 'otsu4' }, subject: { key: subject } },
+    skip,
+    orderBy: { createdAt: 'asc' },
+    include: { choices: true },
+  });
+  if (!row) return NextResponse.json({ item: null });
+
+  // choices繧偵す繝｣繝・ヵ繝ｫ・・isher-Yates・・  const ch = [...row.choices];
+  for (let i = ch.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [ch[i], ch[j]] = [ch[j], ch[i]];
+  }
+
+  return NextResponse.json({
+    item: {
+      id: row.id,
+      slug: row.slug,
+      stem: row.stem,
+      explanation: row.explanation ?? '',
+      choices: ch.map(c => ({ id: c.id, label: c.label, text: c.text })),
+      subject,
+    }
+  });
+}

@@ -1,0 +1,78 @@
+{
+  "timestamp": "2025-10-15_210629",
+  "movedFiles": [
+    {
+      "original": ".aider.conf.yml.bak",
+      "trash": ".trash\\2025-10-15_210629\\temp-files\\.aider.conf.yml.bak"
+    },
+    {
+      "original": "aider.min.yml.bak",
+      "trash": ".trash\\2025-10-15_210629\\temp-files\\aider.min.yml.bak"
+    },
+    {
+      "original": "temp.txt",
+      "trash": ".trash\\2025-10-15_210629\\temp-files\\temp.txt"
+    },
+    {
+      "original": "temp2.txt",
+      "trash": ".trash\\2025-10-15_210629\\temp-files\\temp2.txt"
+    },
+    {
+      "original": "TEMP_admin_post.txt",
+      "trash": ".trash\\2025-10-15_210629\\temp-files\\TEMP_admin_post.txt"
+    },
+    {
+      "original": "TEMP_admin_post2.txt",
+      "trash": ".trash\\2025-10-15_210629\\temp-files\\TEMP_admin_post2.txt"
+    },
+    {
+      "original": "TEMP_dash.txt",
+      "trash": ".trash\\2025-10-15_210629\\temp-files\\TEMP_dash.txt"
+    },
+    {
+      "original": "TEMP_drillclient.txt",
+      "trash": ".trash\\2025-10-15_210629\\temp-files\\TEMP_drillclient.txt"
+    },
+    {
+      "original": "TEMP_drillnext.txt",
+      "trash": ".trash\\2025-10-15_210629\\temp-files\\TEMP_drillnext.txt"
+    },
+    {
+      "original": "temp_flashcard_patch.txt",
+      "trash": ".trash\\2025-10-15_210629\\temp-files\\temp_flashcard_patch.txt"
+    },
+    {
+      "original": "TEMP_hist.txt",
+      "trash": ".trash\\2025-10-15_210629\\temp-files\\TEMP_hist.txt"
+    },
+    {
+      "original": "TEMP_history_page.txt",
+      "trash": ".trash\\2025-10-15_210629\\temp-files\\TEMP_history_page.txt"
+    },
+    {
+      "original": "TEMP_imp.txt",
+      "trash": ".trash\\2025-10-15_210629\\temp-files\\TEMP_imp.txt"
+    },
+    {
+      "original": "TEMP_mw.txt",
+      "trash": ".trash\\2025-10-15_210629\\temp-files\\TEMP_mw.txt"
+    },
+    {
+      "original": "TEMP_weak.txt",
+      "trash": ".trash\\2025-10-15_210629\\temp-files\\TEMP_weak.txt"
+    },
+    {
+      "original": ".aider.conf.yml.bak.20251011_060543",
+      "trash": ".trash\\2025-10-15_210629\\aider-backups\\.aider.conf.yml.bak.20251011_060543"
+    },
+    {
+      "original": ".aider.conf.yml.bak.20251011_060809",
+      "trash": ".trash\\2025-10-15_210629\\aider-backups\\.aider.conf.yml.bak.20251011_060809"
+    },
+    {
+      "original": "aider.min.yml.bak.20251011_060809",
+      "trash": ".trash\\2025-10-15_210629\\aider-backups\\aider.min.yml.bak.20251011_060809"
+    }
+  ],
+  "date": "2025-10-15T12:06:29.535Z"
+}

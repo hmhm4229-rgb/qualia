@@ -1,0 +1,31 @@
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+
+export async function middleware(request: NextRequest) {
+  // Protect /admin routes
+  if (request.nextUrl.pathname.startsWith('/admin')) {
+    // Use same auth pattern as getAuthedUser
+    let email = request.headers.get('x-user-email')?.toLowerCase() || '';
+    if (!email && process.env.NODE_ENV !== 'production') {
+      // Fallback demo identity for non-production
+      email = 'demo@example.com';
+    }
+
+    if (!email) {
+      return NextResponse.redirect(new URL('/login', request.url));
+    }
+
+    const env = (process.env.ADMIN_EMAILS || 'demo@example.com').toLowerCase();
+    const allowed = env.split(',').map(s => s.trim()).filter(Boolean);
+
+    if (!allowed.includes(email)) {
+      return NextResponse.redirect(new URL('/dashboard', request.url));
+    }
+  }
+
+  return NextResponse.next();
+}
+
+export const config = {
+  matcher: ['/admin/:path*']
+};

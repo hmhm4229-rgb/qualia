@@ -1,0 +1,125 @@
+'use client';
+import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams, useRouter } from 'next/navigation';
+
+type Choice = { id: string; label: string; text: string };
+type QItem = { id: string; slug: string; stem: string; explanation: string; choices: Choice[]; subject: string };
+
+export default function DrillClient() {
+  const sp = useSearchParams();
+  const router = useRouter();
+  const subject = (sp.get('subject') || 'law').toLowerCase();
+  const [tag, setTag] = useState<string | undefined>(() => {
+    if (typeof window === 'undefined') return undefined;
+    const u = new URL(location.href);
+    const v = u.searchParams.get('tag') || undefined;
+    return v || undefined;
+  });
+  const [hist, setHist] = useState<QItem[]>([]);
+  const [idx, setIdx] = useState(-1); // -1 means not loaded yet, increments to 0 on first fetch
+  const cur = idx >= 0 ? hist[idx] : undefined;
+  const [selected, setSelected] = useState<string|undefined>();
+  const [feedback, setFeedback] = useState<null|boolean>(null);
+  const [sessionId, setSessionId] = useState<string|undefined>();
+  const [t0, setT0] = useState<number>(Date.now());
+
+  // 蛻晏屓: 繧ｻ繝・す繝ｧ繝ｳ髢句ｧ・  useEffect(() => {
+    (async () => {
+      const r = await fetch('/api/drill/sessions', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ subject }) });
+      const j = await r.json();
+      setSessionId(j.sessionId);
+      setT0(Date.now());
+    })();
+    return () => { if (sessionId) fetch(`/api/drill/sessions/${sessionId}/finish`, { method:'POST' }).catch(()=>{}); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [subject]);
+
+  // 蛻晏屓繝ｭ繝ｼ繝・ 1蝠丞叙蠕・  useEffect(() => {
+    if (!cur) fetchNext();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [subject, tag]);
+
+  async function fetchNext() {
+    const qs = new URLSearchParams({ subject });
+    if (tag) qs.set('tags', tag);
+    const res = await fetch(`/api/drill/next?${qs.toString()}`);
+    const data = await res.json() as { item: QItem | null };
+    if (data?.item) {
+      setHist(prev => [...prev.slice(0, idx + 1), data.item!]);
+      setIdx(prev => prev + 1);
+      setSelected(undefined);
+      setFeedback(null);
+    }
+  }
+
+  async function onNext() {
+    // 蝗樒ｭ秘∽ｿ｡・磯∈謚槭′縺ゅｌ縺ｰ・・    if (selected && sessionId && cur) {
+      const latencyMs = Date.now() - t0;
+      await fetch(`/api/drill/sessions/${sessionId}/answer`, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ questionId: cur.id, choiceId: selected, latencyMs })
+      }).then(r=>r.json()).then(j => setFeedback(j?.correct ?? null)).catch(()=>{});
+    }
+    setT0(Date.now());
+    // 縺昴・縺ｾ縺ｾ谺｡蝠上∈
+    await fetchNext();
+  }
+
+  function onBack() {
+    if (idx > 0) {
+      setIdx(i => i - 1);
+      setSelected(undefined);
+      setFeedback(null);
+    } else {
+      router.push('/result'); // 蜈磯ｭ縺九ｉ謌ｻ繧九→邨先棡縺ｸ・域里蟄櫓2E縺ｮ譚｡莉ｶ繧呈ｺ縺溘☆・・    }
+  }
+
+  const step = useMemo(() => Math.max(1, idx + 1), [idx]);
+
+  return (
+    <main data-page="drill" data-subject={subject} data-tag={tag || ''} className="mx-auto max-w-screen-md p-6">
+      <div data-step={String(step)} className="space-y-4">
+        <h1 className="text-xl font-semibold">Drill</h1>
+        {tag && (
+          <div className="inline-flex items-center gap-2 rounded-full bg-indigo-50 text-indigo-700 px-2 py-1 text-xs">
+            繧ｿ繧ｰ: <span className="font-medium">{tag}</span>
+            <button
+              aria-label="繧ｿ繧ｰ繧偵け繝ｪ繧｢"
+              className="rounded px-2 py-0.5 hover:bg-indigo-100"
+              onClick={() => {
+                setTag(undefined);
+                const u = new URL(location.href); u.searchParams.delete('tag'); history.replaceState({}, '', u.toString());
+              }}
+            >ﾃ・/button>
+          </div>
+        )}
+        {!cur ? (
+          <p className="text-sm text-gray-600">隱ｭ縺ｿ霎ｼ縺ｿ荳ｭ窶ｦ</p>
+        ) : (
+          <section className="rounded-lg border p-4">
+            <div className="font-medium">{cur.stem}</div>
+            <div className="mt-3 grid gap-2">
+              {cur.choices.map((c) => (
+                <label key={c.id} className="flex items-start gap-2 rounded border p-2" data-qa="choice">
+                  <input type="radio" name="choice" value={c.id}
+                         checked={selected === c.id}
+                         onChange={() => setSelected(c.id)} />
+                  <span className="tabular-nums">{c.label}. {c.text}</span>
+                </label>
+              ))}
+            </div>
+            {feedback !== null && (
+              <div className={`mt-3 text-sm ${feedback ? 'text-green-700' : 'text-red-700'}`}>
+                {feedback ? '豁｣隗｣・・ : '荳肴ｭ｣隗｣'}
+              </div>
+            )}
+            <div className="mt-4 flex gap-2">
+              <button data-qa="back" className="rounded border px-3 py-2" onClick={onBack} aria-label="謌ｻ繧・>謌ｻ繧・/button>
+              <button data-qa="next" className="rounded bg-indigo-600 px-3 py-2 text-white" onClick={onNext} aria-label="谺｡縺ｸ">谺｡縺ｸ</button>
+            </div>
+          </section>
+        )}
+      </div>
+    </main>
+  );
+}

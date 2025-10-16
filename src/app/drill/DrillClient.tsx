@@ -593,11 +593,6 @@ export default function DrillClient() {
         <div className="flex items-center justify-between gap-4">
           <div>
             <h1 className="text-xl font-semibold">ドリル</h1>
-            {step > 0 && (
-              <div className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                {drillStrategyLabelJA(strategy)} シード #{step}
-              </div>
-            )}
           </div>
           <label className="inline-flex items-center gap-2 text-sm">
             <input
@@ -633,7 +628,7 @@ export default function DrillClient() {
               <span>{currentQuestion.stem}</span>
               {typeof currentQuestion.difficulty === 'number' && (
                 <span
-                  className="dark:drill-difficulty-badge ml-2 inline-flex items-center rounded-lg bg-gray-100 px-3 py-1 text-xs font-bold whitespace-nowrap min-w-[56px] justify-center"
+                  className="ml-2 inline-flex items-center rounded-lg bg-gray-100 px-3 py-1 text-xs font-bold whitespace-nowrap min-w-[56px] justify-center dark:bg-transparent dark:drill-difficulty-badge"
                   data-qa="q-diff"
                 >
                   {currentQuestion.difficulty === 1 && '初級'}

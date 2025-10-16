@@ -1,0 +1,4 @@
+slug,subjectKey,stem,explanation,difficulty,tags,choiceA,choiceB,choiceC,choiceD,correct
+seed-cli-law-1,law,危険物の定義はどれ？,消防法に基づく定義,2,"定義,法令",可燃性液体,危険物,不燃物,高圧ガス,B
+seed-cli-phys-1,physchem,引火点が最も低いのは？,引火点の基礎,3,"物理,引火点",水,ベンゼン,エタノール,食塩水,B
+seed-cli-prop-1,property_fire,ガソリン火災に適した消火方法は？,泡消火が有効,2,"性質,消火",水散布,泡消火,粉末消火,二酸化炭素,B

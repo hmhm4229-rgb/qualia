@@ -1,8 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Qualia - 資格試験学習アプリ
+
+危険物乙4をはじめとする資格試験の学習を支援するNext.jsアプリケーションです。
+
+## 主な機能
+
+- **ドリル機能**: アダプティブ学習による問題演習
+- **模擬試験**: 本番形式の試験シミュレーション
+- **AI解説 (PRO版)**: GPT-4を使った詳細な解説生成
+- **学習履歴**: 進捗管理と弱点分析
+- **サブスクリプション**: Free/Light/PROの3プラン
 
 ## Getting Started
 
-First, run the development server:
+### 1. 環境設定
+
+`.env`ファイルを作成し、以下の環境変数を設定してください：
+
+```bash
+DATABASE_URL="file:./prisma/dev.db"
+FREE_DAILY_LIMIT=10
+LIGHT_DAILY_LIMIT=100
+
+# PRO版AI解説機能に必要（オプション）
+OPENAI_API_KEY=your-openai-api-key-here
+```
+
+OpenAI APIキーは[こちら](https://platform.openai.com/api-keys)から取得できます。
+
+### 2. データベースのセットアップ
+
+```bash
+npx prisma generate
+npx prisma db push
+```
+
+### 3. 開発サーバーの起動
 
 ```bash
 npm run dev

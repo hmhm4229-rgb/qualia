@@ -1,0 +1,18 @@
+title: "Flashcards: SRS最小実装（Due取得/レビュー記録）"
+goal: |
+  /flashcards を新設。Dueカードの取得（GET /api/flashcards/due）とレビュー記録
+  （POST /api/flashcards/review {questionId, result}) をモックで実装。
+  SM-2変法ロジック（ease∈[1.3,2.5]）は lib/srs.ts に疑似コード準拠で実装。
+acceptance_criteria:
+  - "UI: 今すぐ/あとで の2ボタン + Due件数表示"
+  - "review結果で次のdue_at（擬似）を計算"
+  - "Playwright E2E: Due→レビュー→件数が減る"
+scope_allow:
+  - "src/app/flashcards/**"
+  - "src/components/**"
+  - "src/lib/**"
+  - "src/app/api/flashcards/**"
+  - "tests/e2e/**"
+forbid: ["依存追加","外部API"]
+outputs: ["UI+lib実装+モックAPI", "tests/e2e/flashcards.spec.ts"]
+references: ["QUALIA 仕様 v1.0: 1.3, 2.3, 2.4 'SRS'"]

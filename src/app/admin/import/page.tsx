@@ -1,0 +1,119 @@
+'use client';
+import { useState } from 'react';
+
+type ImportResult = {
+  ok?: boolean;
+  error?: string;
+  message?: string;
+  summary?: {
+    total: number;
+    created: number;
+    updated: number;
+    skipped: number;
+    duplicated: number;
+    errors: number;
+  };
+  dupSamples?: Array<{ stem: string; existId: string }>;
+  errors?: string[];
+};
+
+export default function AdminImportPage() {
+  const [mode, setMode] = useState<'skip' | 'upsert'>('skip');
+  const [file, setFile] = useState<File | null>(null);
+  const [result, setResult] = useState<ImportResult | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function upload() {
+    if (!file) return;
+    setBusy(true);
+    setResult(null);
+    const fd = new FormData();
+    fd.append('file', file);
+    const r = await fetch(`/api/admin/import/csv?mode=${mode}`, { method: 'POST', body: fd });
+    const j = await r.json().catch(() => ({ error: 'parse_failed' }));
+    setResult(j);
+    setBusy(false);
+  }
+
+  return (
+    <main className="mx-auto max-w-screen-md p-6 space-y-4">
+      <h1 className="text-xl font-semibold">CSV一括登録</h1>
+      <section className="rounded border p-4 space-y-3">
+        <div className="text-sm">
+          <div className="font-medium mb-1">モード選択</div>
+          <label className="flex items-center gap-2">
+            <input type="radio" checked={mode === 'skip'} onChange={() => setMode('skip')} />
+            <span>skip（既存は無視）</span>
+          </label>
+          <label className="flex items-center gap-2">
+            <input type="radio" checked={mode === 'upsert'} onChange={() => setMode('upsert')} />
+            <span>upsert（既存は上書き）</span>
+          </label>
+        </div>
+        <div>
+          <label className="block text-sm font-medium mb-1">CSVファイル</label>
+          <input
+            type="file"
+            accept=".csv,text/csv"
+            className="block w-full text-sm border rounded px-2 py-1"
+            onChange={(e) => setFile(e.target.files?.[0] || null)}
+          />
+        </div>
+        <button
+          className="rounded bg-indigo-600 text-white px-4 py-2 disabled:opacity-50"
+          onClick={upload}
+          disabled={busy || !file}
+        >
+          {busy ? 'アップロード中...' : 'アップロード'}
+        </button>
+      </section>
+
+      {result && (
+        <section className="rounded border p-4 space-y-2">
+          <div className="font-medium">結果</div>
+          {result.error ? (
+            <div className="text-red-600 text-sm">{result.error}: {result.message || ''}</div>
+          ) : (
+            <div className="text-sm space-y-1">
+              <div>全行数: {result.summary?.total}</div>
+              <div>新規作成: {result.summary?.created}</div>
+              <div>更新: {result.summary?.updated}</div>
+              <div>スキップ: {result.summary?.skipped}</div>
+              <div>重複検出: {result.summary?.duplicated}</div>
+              <div>エラー: {result.summary?.errors}</div>
+              {result.dupSamples && result.dupSamples.length > 0 && (
+                <div className="mt-2 text-xs text-gray-600">
+                  <div className="font-medium">重複サンプル（最大5件）:</div>
+                  <ul className="list-disc list-inside">
+                    {result.dupSamples.map((d, i) => (
+                      <li key={i}>
+                        {d.stem}... (ID: {d.existId})
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {result.errors && result.errors.length > 0 && (
+                <div className="mt-2 text-xs text-red-700">
+                  <div className="font-medium">エラー詳細（最大5件）:</div>
+                  <ul className="list-disc list-inside">
+                    {result.errors.map((err, i) => (
+                      <li key={i}>{err}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+      )}
+
+      <section className="rounded border p-4 space-y-2 text-xs text-gray-600">
+        <div className="font-medium text-sm">CSVフォーマット</div>
+        <div>必須列: subject_key, stem, choiceA, choiceB, choiceC, choiceD, correct</div>
+        <div>任意列: explanation, tags（パイプ区切り）, difficulty, qualification_code</div>
+        <div>重複は問題文のchecksum（SHA256）で判定します。</div>
+      </section>
+    </main>
+  );
+}

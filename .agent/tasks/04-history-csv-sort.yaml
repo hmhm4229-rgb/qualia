@@ -1,0 +1,17 @@
+title: "History: 一覧 + 並べ替え(score/date) + CSV列追加(subject)"
+goal: |
+  /attempts を拡張し、score/date の昇降ソートと CSV列に subject を追加。
+  CSVは /api/attempts/export で生成（モック）。
+acceptance_criteria:
+  - "UIで score/date 切替ボタン（またはセレクト）で昇降を切替"
+  - "CSV列: id,title,score,date,subject を含む"
+  - "Playwright E2E: /attempts でCSVリンク可視 + CSVの列検証"
+scope_allow:
+  - "src/app/attempts/**"
+  - "src/app/api/attempts/**"
+  - "tests/e2e/**"
+forbid: ["依存追加"]
+outputs:
+  - "UI更新+API更新"
+  - "tests/e2e/history.spec.ts の拡張"
+references: ["QUALIA 仕様 v1.0: 1.3, 2.3, 2.4 'CSV', 4"]

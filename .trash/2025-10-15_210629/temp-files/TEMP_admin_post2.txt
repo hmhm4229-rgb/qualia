@@ -1,0 +1,81 @@
+import { NextResponse } from 'next/server';
+import { prisma } from '@/lib/prisma';
+import { requireAdmin } from '@/lib/admin';
+
+export async function GET(req: Request) {
+  const guard = await requireAdmin(req);
+  if (!guard.ok) return guard.res;
+
+  const url = new URL(req.url);
+  const q = (url.searchParams.get('q') || '').trim();
+  const subject = (url.searchParams.get('subject') || '').trim();
+  const where: { stem?: { contains: string }; subject?: { key: string } } = {};
+  if (q) where.stem = { contains: q };
+  if (subject) where.subject = { key: subject };
+
+  const rows = await prisma.question.findMany({
+    where,
+    orderBy: { createdAt: 'desc' },
+    take: 50,
+    include: { subject: true },
+  });
+  return NextResponse.json({ items: rows.map(r => ({ id: r.id, slug: r.slug, stem: r.stem, subjectKey: r.subject.key })) });
+}
+
+export async function POST(req: Request) {
+  const guard = await requireAdmin(req);
+  if (!guard.ok) return guard.res;
+
+  const body = await req.json().catch(()=> ({}));
+  const {
+    qualificationCode = 'otsu4',
+    subjectKey = 'law',
+    slug,
+    stem,
+    explanation = '',
+    difficulty = 1,
+    choices = [] as Array<{ label: string; text: string; isCorrect?: boolean }>,
+    tags = [] as string[]
+  } = body || {};
+
+  if (!slug || !stem || !Array.isArray(choices) || choices.length < 2) {
+    return NextResponse.json({ error:'bad_request' }, { status: 400 });
+  }
+
+  const qual = await prisma.qualification.findUnique({ where: { code: qualificationCode } });
+  if (!qual) return NextResponse.json({ error:'qualification_not_found' }, { status: 400 });
+  const subj = await prisma.subject.findFirst({ where: { qualificationId: qual.id, key: subjectKey } });
+  if (!subj) return NextResponse.json({ error:'subject_not_found' }, { status: 400 });
+
+  let created;
+  try {
+    created = await prisma.question.create({
+      data: {
+        qualificationId: qual.id,
+        subjectId: subj.id,
+        slug,
+        stem,
+        explanation,
+        difficulty: Number(difficulty) || 1,
+        choices: { create: choices.map(c => ({ label: c.label, text: c.text, isCorrect: !!c.isCorrect })) }
+      },
+      include: { choices: true }
+    });
+  } catch {
+    const hint = Array.isArray(tags) && tags.length ? `\n[tags: ${tags.join('|')}]` : '';
+    created = await prisma.question.create({
+      data: {
+        qualificationId: qual.id,
+        subjectId: subj.id,
+        slug,
+        stem,
+        explanation: explanation + hint,
+        difficulty: Number(difficulty) || 1,
+        choices: { create: choices.map(c => ({ label: c.label, text: c.text, isCorrect: !!c.isCorrect })) }
+      },
+      include: { choices: true }
+    });
+  }
+
+  return NextResponse.json({ id: created.id });
+}

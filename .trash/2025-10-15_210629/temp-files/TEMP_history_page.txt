@@ -1,0 +1,33 @@
+export default function HistoryPage() {
+  const items = [
+    { id: "a_001", title: "Drill / law", score: 72 },
+    { id: "a_002", title: "Mock / physchem", score: 58 },
+  ];
+
+  return (
+    <main data-page="history" className="mx-auto max-w-screen-md p-6">
+      <h1 className="text-xl font-semibold">History</h1>
+
+      <div data-qa="history-list" className="mt-4 space-y-2">
+        {items.map((it) => (
+          <div
+            key={it.id}
+            data-qa="history-item"
+            data-score={it.score}
+            className="rounded-lg border p-3"
+          >
+            <div className="text-sm tabular-nums">{it.title}</div>
+            <div className="text-xs text-gray-500">id: {it.id}</div>
+          </div>
+        ))}
+      </div>
+
+      <a
+        data-qa="csv-export"
+        href="/api/attempts/export"
+        className="mt-6 inline-flex rounded-lg bg-indigo-600 px-4 py-2 text-white"
+      >
+        CSV出劁E      </a>
+    </main>
+  );
+}

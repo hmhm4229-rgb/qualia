@@ -1,0 +1,5 @@
+Line 45追加：
+  const { plan } = await getUserPlan(user.id);
+  if (!canUseSrs(plan)) {
+    return NextResponse.json({ error:'forbidden', message:'この機能は有料プランで利用できます' }, { status:403 });
+  }

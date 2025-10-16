@@ -1226,7 +1226,7 @@ body{ background:var(--bg); color:var(--text); }
     cursor: pointer;
     transition: all 0.2s ease;
   }
-  .drill-choice:hover {
+  .drill-choice:hover:not(.drill-choice-selected):not(.drill-choice-correct):not(.drill-choice-incorrect) {
     background: rgba(255,255,255,0.12) !important;
     border-color: rgba(255,255,255,0.32) !important;
     color: #F9FAFB !important; /* 文字色固定 */
@@ -1238,6 +1238,10 @@ body{ background:var(--bg); color:var(--text); }
     border-color: rgba(79,70,229,0.5) !important;
     font-weight: 700 !important;
     border-width: 2px !important;
+    color: #F9FAFB !important; /* 文字色固定 */
+  }
+  .drill-choice-selected:hover {
+    color: #F9FAFB !important; /* hover時も文字色固定 */
   }
 
   /* 正解 */
@@ -1247,6 +1251,9 @@ body{ background:var(--bg); color:var(--text); }
     color: #F9FAFB !important;
     font-weight: 700 !important;
   }
+  .drill-choice-correct:hover {
+    color: #F9FAFB !important; /* hover時も文字色固定 */
+  }
 
   /* 不正解 */
   .drill-choice-incorrect {
@@ -1255,7 +1262,9 @@ body{ background:var(--bg); color:var(--text); }
     color: #F9FAFB !important;
     font-weight: 700 !important;
   }
-}
+  .drill-choice-incorrect:hover {
+    color: #F9FAFB !important; /* hover時も文字色固定 */
+  }
 
   /* 難易度バッジ（ドリル問題ヘッダー右側） */
   .drill-difficulty-badge {

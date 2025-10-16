@@ -1,0 +1,17 @@
+title: "Pricing: Free/Light/Pro 表 + Checkoutモック + Free制限"
+goal: |
+  /pricing を新設し、Free(10問/日), Light(¥980), Pro(¥1480) を表示。
+  Checkoutはモック（POST /api/stripe/checkout -> {checkoutUrl:'#'}）。
+  Freeプラン制限はクライアントで警告のみ（本実装は別タスク）。
+acceptance_criteria:
+  - "料金表カードに特徴/価格/CTAが表示"
+  - "Checkout押下でモーダル or ダイアログのモック遷移"
+  - "Playwright E2E: /pricing で各カードのCTA可視"
+scope_allow:
+  - "src/app/pricing/**"
+  - "src/app/api/stripe/**"
+  - "src/components/**"
+  - "tests/e2e/**"
+forbid: ["依存追加","実Stripe連携"]
+outputs: ["UI+モックAPI", "tests/e2e/pricing.spec.ts"]
+references: ["QUALIA 仕様 v1.0: 1.3, 2.3, 4, 料金注記"]

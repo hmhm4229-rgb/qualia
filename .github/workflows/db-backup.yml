@@ -1,0 +1,40 @@
+name: Nightly DB Backup
+
+on:
+  schedule:
+    - cron: "15 18 * * *"  # JST 03:15 (UTC 18:15)
+  workflow_dispatch: {}
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install PostgreSQL client & AWS CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client unzip
+          curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+          unzip -q awscliv2.zip
+          sudo ./aws/install
+
+      - name: Dump database
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          export PGPASSWORD=$(node -e "console.log(new URL(process.env.DATABASE_URL).password)")
+          host=$(node -e "const u=new URL(process.env.DATABASE_URL);console.log(u.hostname)")
+          port=$(node -e "const u=new URL(process.env.DATABASE_URL);console.log(u.port||5432)")
+          user=$(node -e "const u=new URL(process.env.DATABASE_URL);console.log(u.username)")
+          db=$(node -e "const u=new URL(process.env.DATABASE_URL);console.log(u.pathname.slice(1).split('?')[0])")
+          pg_dump -h "$host" -p "$port" -U "$user" -F c -d "$db" -f backup.dump
+
+      - name: Upload to S3
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: ${{ secrets.AWS_REGION }}
+          S3_BACKUP_BUCKET: ${{ secrets.S3_BACKUP_BUCKET }}
+        run: |
+          key="qualia/pg/$(date -u +%Y%m%d)/backup-$(date -u +%H%M%S).dump"
+          aws s3 cp backup.dump "s3://$S3_BACKUP_BUCKET/$key" --only-show-errors
+          echo "Backup uploaded to s3://$S3_BACKUP_BUCKET/$key"

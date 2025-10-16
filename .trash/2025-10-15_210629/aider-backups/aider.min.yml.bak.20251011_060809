@@ -1,0 +1,13 @@
+$cfg = @"
+model: openai/gpt-4o-mini
+files:
+  include:
+    - "src/**"
+    - "tests/e2e/**"
+allow_edits:
+  - "src/**"
+  - "tests/e2e/**"
+auto-commits: false
+"@
+$Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+[System.IO.File]::WriteAllText("$pwd\.aider.conf.yml", $cfg, $Utf8NoBom)

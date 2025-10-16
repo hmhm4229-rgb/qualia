@@ -1,0 +1,54 @@
+'use client';
+import { useState } from 'react';
+
+export const dynamic = 'force-dynamic';
+
+const sampleTemplate = `subject,slug,stem,explanation,A,B,C,D,correct
+law,law-TIMESTAMP,謖・ｮ壽焚驥上→縺ｯ・・蝓ｺ貅夜㍼縺ｮ縺薙→,A譯・B譯・C譯・D譯・B
+physchem,phys-TIMESTAMP,蠑慕↓轤ｹ縺ｯ・・譛菴取ｸｩ蠎ｦ,A譯・B譯・C譯・D譯・C`;
+const sample = sampleTemplate.replace(/TIMESTAMP/g, Date.now().toString());
+
+export default function ImportPage() {
+  const [text, setText] = useState(sample);
+  const [msg, setMsg] = useState('');
+
+  async function run() {
+    setMsg('繧､繝ｳ繝昴・繝井ｸｭ窶ｦ');
+    const lines = text.trim().split(/\r?\n/);
+    const heads = lines.shift()?.split(',') || [];
+    const idx = (k:string) => heads.indexOf(k);
+    let ok = 0, ng = 0;
+    for (const line of lines) {
+      const cols = line.split(',');
+      const subjectKey = cols[idx('subject')] || 'law';
+      const slug = cols[idx('slug')];
+      const stem = cols[idx('stem')];
+      const explanation = cols[idx('explanation')] || '';
+      const A = cols[idx('A')]||'', B = cols[idx('B')]||'', C = cols[idx('C')]||'', D = cols[idx('D')]||'';
+      const corr = (cols[idx('correct')] || 'A').toUpperCase();
+      if (!slug || !stem) { ng++; continue; }
+      const choices = [
+        { label:'A', text:A, isCorrect: corr==='A' },
+        { label:'B', text:B, isCorrect: corr==='B' },
+        { label:'C', text:C, isCorrect: corr==='C' },
+        { label:'D', text:D, isCorrect: corr==='D' },
+      ];
+      const r = await fetch('/api/admin/questions', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ subjectKey, slug, stem, explanation, choices }) });
+      if (r.ok) { ok++; } else { ng++; }
+    }
+    setMsg(`螳御ｺ・ 謌仙粥${ok} / 螟ｱ謨・{ng}`);
+  }
+
+  return (
+    <main data-page="admin-import" className="mx-auto max-w-screen-lg p-6 space-y-3">
+      <h1 className="text-xl font-semibold">CSV繧､繝ｳ繝昴・繝茨ｼ育ｰ｡譏難ｼ・/h1>
+      <p className="text-sm text-gray-600">繝倥ャ繝蝗ｺ螳・ subject,slug,stem,explanation,A,B,C,D,correct・・orrect 縺ｯ A/B/C/D・・/p>
+      <textarea className="w-full border rounded p-2 font-mono" rows={10} value={text} onChange={e=>setText(e.target.value)} />
+      <div className="flex gap-2">
+        <button className="rounded border px-3 py-2" onClick={()=>history.back()}>謌ｻ繧・/button>
+        <button data-qa="admin-import-run" className="rounded bg-indigo-600 text-white px-3 py-2" onClick={run}>繧､繝ｳ繝昴・繝・/button>
+        <span className="text-sm ml-2">{msg}</span>
+      </div>
+    </main>
+  );
+}

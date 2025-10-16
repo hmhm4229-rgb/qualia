@@ -1,0 +1,23 @@
+title: "Drill: 4択UI + 解説トグル + バリデーション + クエリフィルタ"
+goal: |
+  /drill に4択問題UIを実装。任意タイマーは今回は省略。
+  - 問題ステム/4択/回答選択/次へ/前へ
+  - 未選択で次へ→警告（a11y: aria-live）
+  - 解説はトグル（Enter/Space操作可）
+  - クエリ: exam, subject で出題セットをモックから取得
+  - 解答時に latency(ms) を記録（メモリ保持）
+acceptance_criteria:
+  - "未選択で次へ→警告テキストが読上げ可能（role/aria適切）"
+  - "解説トグルはキーボードで開閉"
+  - "Playwright E2Eで基本フロー: 表示→選択→次へ→解説→前へ"
+scope_allow:
+  - "src/app/drill/**"
+  - "src/components/**"
+  - "src/lib/**"
+  - "src/app/api/questions/**"
+  - "tests/e2e/**"
+forbid: ["依存追加","外部API"]
+outputs:
+  - "UI実装+モックAPI（GET /api/questions）"
+  - "tests/e2e/drill.spec.ts"
+references: ["QUALIA 仕様 v1.0: 1.3, 2.3, 2.4, 4"]
