@@ -12,12 +12,11 @@ const ratelimit = new Ratelimit({
 });
 
 function getIp(req: NextRequest): string {
-  return (
-    req.ip ||
-    req.headers.get("x-real-ip") ||
-    req.headers.get("x-forwarded-for")?.split(",")[0] ||
-    "unknown"
-  );
+  // Vercel など一部環境では実体として req.ip があるが型定義にない
+  const ipFromAny = (req as any).ip as string | undefined;
+  const ipFromReal = req.headers.get("x-real-ip") || undefined;
+  const ipFromXff = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  return ipFromAny ?? ipFromReal ?? ipFromXff ?? "unknown";
 }
 
 function withSecurityHeaders(res: NextResponse): NextResponse {
