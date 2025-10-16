@@ -78,11 +78,11 @@ function FiltersBar() {
   }
 
   return (
-    <div className="dark:dark-card-default rounded border p-3 space-y-2" data-qa="drill-filters">
+    <div className="dark:dark-card-section rounded border p-3 space-y-2" data-qa="drill-filters">
       <div className="flex flex-wrap gap-2 items-center">
-        <label className="text-sm">資格</label>
+        <label className="text-sm dark:text-gray-400">資格</label>
         <select
-          className="form-field rounded border px-2 py-1 text-sm"
+          className="form-field rounded border px-2 py-1 text-sm dark:bg-white dark:bg-opacity-10"
           value={exam}
           onChange={e => setExam(e.target.value as ExamId)}
         >
@@ -91,7 +91,7 @@ function FiltersBar() {
           ))}
         </select>
 
-        <label className="text-sm ml-2">科目</label>
+        <label className="text-sm ml-2 dark:text-gray-400">科目</label>
         <select
           className="form-field rounded border px-2 py-1 text-sm"
           value={subject}
@@ -232,9 +232,9 @@ function PresetsBar() {
   }
 
   return (
-    <div className="dark:dark-card-default rounded border p-3 space-y-2" data-qa="presets-bar">
+    <div className="dark:dark-card-section rounded border p-3 space-y-2" data-qa="presets-bar">
       <div className="flex flex-wrap gap-2 items-center">
-        <label className="text-sm font-medium">プリセット</label>
+        <label className="text-sm font-medium dark:text-gray-400">プリセット</label>
         {presets.map((preset) => (
           <div key={preset.id} className="inline-flex items-center gap-1 rounded bg-gray-100 px-2 py-1 text-sm">
             <button

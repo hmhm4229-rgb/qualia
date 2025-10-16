@@ -113,12 +113,12 @@ function RoadmapCard(){
   },[]);
   if (daysToExam === null) return null;
   return (
-    <section className="dark:dark-card-default rounded border p-4 flex items-center justify-between" data-qa="roadmap-card">
+    <section className="dark:dark-card-section rounded border p-4 flex items-center justify-between" data-qa="roadmap-card">
       <div>
-        <div className="text-sm font-medium">試験日まで</div>
-        <div className="text-xl font-semibold">{daysToExam} 日</div>
+        <div className="text-sm font-medium dark:text-gray-400">試験日まで</div>
+        <div className="text-xl font-semibold dark:dark-num-emphasis">{daysToExam} 日</div>
       </div>
-      <a href="/roadmap" className="rounded border px-3 py-2 text-sm">ロードマップ</a>
+      <a href="/roadmap" className="rounded border px-3 py-2 text-sm dark:bg-white dark:bg-opacity-10 dark:hover:bg-opacity-15">ロードマップ</a>
     </section>
   );
 }
@@ -219,15 +219,15 @@ function SummaryCards() {
       </div>
 
       {/* 14日スパークライン */}
-      <div className="dark:dark-card-default rounded border p-4">
+      <div className="dark:dark-card-section rounded border p-4">
         <div className="flex items-baseline justify-between">
           <div className="text-sm text-gray-600 dark:text-gray-400">直近14日の回答数</div>
-          <div className="text-sm tabular-nums">7日計：<b>{stats.total7}</b></div>
+          <div className="text-sm tabular-nums dark:dark-num-emphasis">7日計：<b>{stats.total7}</b></div>
         </div>
         <div className="mt-2 text-indigo-600">
           <Sparkline data={last14} />
         </div>
-        <div className="mt-1 text-xs text-gray-500">（JST集計）</div>
+        <div className="mt-1 text-xs text-gray-500 dark:text-gray-400">（JST集計）</div>
       </div>
 
       {/* 連続日数 */}
