@@ -1256,3 +1256,35 @@ body{ background:var(--bg); color:var(--text); }
     font-weight: 700 !important;
   }
 }
+
+  /* 難易度バッジ（ドリル問題ヘッダー右側） */
+  .drill-difficulty-badge {
+    background: rgba(255,255,255,0.12) !important;
+    border: 1px solid rgba(255,255,255,0.24) !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    font-size: 13px;
+    line-height: 28px;
+    letter-spacing: 0.03em;
+    border-radius: 0.625rem;
+    padding: 0 12px;
+    min-width: 56px;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+  .drill-difficulty-badge:hover {
+    background: rgba(255,255,255,0.16) !important;
+    border-color: rgba(255,255,255,0.32) !important;
+    color: #FFFFFF !important; /* 文字色固定 */
+  }
+  .drill-difficulty-badge:focus-visible {
+    outline: 2px solid rgba(79,70,229,0.5);
+    outline-offset: 0;
+  }
+  .drill-difficulty-badge:disabled,
+  .drill-difficulty-badge[disabled] {
+    background: rgba(255,255,255,0.06) !important;
+    border-color: rgba(255,255,255,0.16) !important;
+    color: #9CA3AF !important;
+  }
+}

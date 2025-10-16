@@ -633,10 +633,13 @@ export default function DrillClient() {
               <span>{currentQuestion.stem}</span>
               {typeof currentQuestion.difficulty === 'number' && (
                 <span
-                  className="ml-2 rounded bg-gray-100 px-2 py-0.5 text-xs"
+                  className="dark:drill-difficulty-badge ml-2 inline-flex items-center rounded-lg bg-gray-100 px-3 py-1 text-xs font-bold whitespace-nowrap min-w-[56px] justify-center"
                   data-qa="q-diff"
                 >
-                  難易度: {currentQuestion.difficulty}
+                  {currentQuestion.difficulty === 1 && '初級'}
+                  {currentQuestion.difficulty === 2 && '中級'}
+                  {currentQuestion.difficulty === 3 && '上級'}
+                  {![1, 2, 3].includes(currentQuestion.difficulty) && '—'}
                 </span>
               )}
             </h2>
