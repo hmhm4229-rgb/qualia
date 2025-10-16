@@ -1,14 +1,12 @@
+// src/middleware.ts
 import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
 
-export async function middleware(request: NextRequest) {
-  // Note: /admin routes are protected at the API level via requireAdmin()
-  // UI pages rely on client-side session which is handled by MonitorMount + next-auth
-  // Middleware cannot use Prisma in Edge runtime, so RBAC checks are done in API handlers
-  void request; // Suppress unused variable warning
+export default function middleware() {
+  // 何もせず素通り
   return NextResponse.next();
 }
 
+// _next と拡張子付き静的ファイルは除外して、他パスに適用（従来どおりの matcher）
 export const config = {
-  matcher: []
+  matcher: ['/((?!_next|.*\\..*).*)'],
 };
