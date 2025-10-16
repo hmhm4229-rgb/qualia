@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/auth";
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 
@@ -32,8 +31,8 @@ export async function middleware(req: NextRequest) {
 
   // API rate limiting
   if (url.pathname.startsWith("/api")) {
-    const session = await auth();
-    const identifier = (session?.user as any)?.id || getIp(req);
+    // Edge Runtime では auth() が使えないため、IPベースでrate limitingを実施
+    const identifier = getIp(req);
     const { success, limit, remaining, reset } = await ratelimit.limit(`api:${identifier}`);
 
     if (!success) {
