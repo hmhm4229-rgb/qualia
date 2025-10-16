@@ -236,10 +236,10 @@ function PresetsBar() {
       <div className="flex flex-wrap gap-2 items-center">
         <label className="text-sm font-medium dark:text-gray-400">プリセット</label>
         {presets.map((preset) => (
-          <div key={preset.id} className="inline-flex items-center gap-1 rounded bg-gray-100 px-2 py-1 text-sm">
+          <div key={preset.id} className="inline-flex items-center gap-1 dark:drill-filter-chip rounded bg-gray-100 px-2 py-1 text-sm">
             <button
               type="button"
-              className="hover:underline"
+              className="hover:underline dark:text-white"
               data-qa={`preset-${preset.name}`}
               onClick={() => applyPreset(preset)}
             >
@@ -247,7 +247,7 @@ function PresetsBar() {
             </button>
             <button
               type="button"
-              className="text-red-600 hover:text-red-800"
+              className="text-red-600 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
               data-qa={`preset-delete-${preset.name}`}
               onClick={() => handleDelete(preset.id)}
               aria-label={`${preset.name}を削除`}
@@ -651,22 +651,36 @@ export default function DrillClient() {
               {choices.map((choice, i) => {
                 const isSelected = selectedChoice === choice.id;
                 const computedTabIndex = selectedChoice ? (isSelected ? 0 : -1) : i === 0 ? 0 : -1;
-                const choiceClass =
-                  'min-h-[44px] cursor-pointer rounded border p-3 outline-none transition focus-visible:ring-2 focus-visible:ring-indigo-500';
-                const stateClass = isSelected ? ' border-indigo-500 bg-indigo-50' : ' hover:bg-gray-50';
+
+                // フィードバック後の状態判定
+                const isCorrect = choice.isCorrect;
+                const isIncorrect = feedback !== null && isSelected && !choice.isCorrect;
+                const showCorrect = feedback !== null && isCorrect;
+
+                let choiceClass = 'drill-choice min-h-[44px]';
+                if (isSelected && feedback === null) {
+                  choiceClass += ' drill-choice-selected';
+                }
+                if (showCorrect) {
+                  choiceClass += ' drill-choice-correct';
+                }
+                if (isIncorrect) {
+                  choiceClass += ' drill-choice-incorrect';
+                }
+
                 return (
                   <div
                     key={choice.id}
                     role="radio"
                     aria-checked={isSelected}
                     tabIndex={computedTabIndex}
-                    className={choiceClass + stateClass}
+                    className={choiceClass}
                     data-qa={`choice-${choice.label}`}
                     onClick={() => handleChoiceClick(choice, i)}
                     onKeyDown={(event) => handleChoiceKeyDown(event, choice, i)}
                   >
                     <span
-                      className="mr-2 font-medium tabular-nums"
+                      className="mr-2 font-semibold tabular-nums"
                       data-qa={`label-${choice.label}`}
                     >
                       {choice.label}.
