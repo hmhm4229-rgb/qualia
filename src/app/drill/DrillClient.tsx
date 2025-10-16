@@ -80,9 +80,9 @@ function FiltersBar() {
   return (
     <div className="dark:dark-card-section rounded border p-3 space-y-2" data-qa="drill-filters">
       <div className="flex flex-wrap gap-2 items-center">
-        <label className="text-sm dark:text-gray-400">資格</label>
+        <label className="text-sm dark:text-gray-400 drill-pill-sub">資格</label>
         <select
-          className="form-field rounded border px-2 py-1 text-sm dark:bg-white dark:bg-opacity-10"
+          className="dark:drill-select form-field rounded border px-2 py-1 text-sm"
           value={exam}
           onChange={e => setExam(e.target.value as ExamId)}
         >
@@ -91,9 +91,9 @@ function FiltersBar() {
           ))}
         </select>
 
-        <label className="text-sm ml-2 dark:text-gray-400">科目</label>
+        <label className="text-sm ml-2 dark:text-gray-400 drill-pill-sub">科目</label>
         <select
-          className="form-field rounded border px-2 py-1 text-sm"
+          className="dark:drill-select form-field rounded border px-2 py-1 text-sm"
           value={subject}
           onChange={e => setSubject(e.target.value)}
         >
@@ -102,9 +102,9 @@ function FiltersBar() {
           ))}
         </select>
 
-        <label className="text-sm ml-2">除外タグ（カンマ区切り）</label>
+        <label className="text-sm ml-2 dark:text-gray-400 drill-pill-sub">除外タグ（カンマ区切り）</label>
         <input
-          className="rounded border px-2 py-1 text-sm w-56"
+          className="dark:drill-input rounded border px-2 py-1 text-sm w-56"
           placeholder="引火点, 危険等級"
           value={exclude}
           onChange={e => setExclude(e.target.value)}
@@ -120,9 +120,9 @@ function FiltersBar() {
         <label className="inline-flex items-center gap-1">
           <input type="checkbox" checked={wrongFirst} onChange={e => setWrongFirst(e.target.checked)} /> 誤答優先シード
         </label>
-        <label className="inline-flex items-center gap-1">
+        <label className="inline-flex items-center gap-1 dark:text-gray-400 drill-pill-sub">
           期間
-          <select className="rounded border px-2 py-1" value={period} onChange={e => setPeriod(e.target.value)}>
+          <select className="dark:drill-select rounded border px-2 py-1" value={period} onChange={e => setPeriod(e.target.value)}>
             <option value="0">制限なし</option>
             <option value="7">直近7日</option>
             <option value="14">直近14日</option>
@@ -130,7 +130,7 @@ function FiltersBar() {
           </select>
         </label>
         <button
-          className="ml-auto rounded bg-indigo-600 text-white px-3 py-1"
+          className="dark:drill-btn ml-auto rounded bg-indigo-600 text-white px-3 py-1"
           onClick={apply}
           data-qa="btn-apply-drill-filter"
         >
@@ -260,7 +260,7 @@ function PresetsBar() {
       <div className="flex gap-2 items-center">
         <input
           type="text"
-          className="rounded border px-2 py-1 text-sm w-48"
+          className="dark:drill-input rounded border px-2 py-1 text-sm w-48"
           placeholder="新しいプリセット名"
           value={newName}
           onChange={(e) => setNewName(e.target.value)}
@@ -268,7 +268,7 @@ function PresetsBar() {
         />
         <button
           type="button"
-          className="rounded bg-indigo-600 text-white px-3 py-1 text-sm disabled:opacity-50"
+          className="dark:drill-btn rounded bg-indigo-600 text-white px-3 py-1 text-sm disabled:opacity-50"
           onClick={handleSave}
           disabled={!newName.trim() || loading}
           data-qa="btn-save-preset"

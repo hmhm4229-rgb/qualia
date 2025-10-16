@@ -1040,58 +1040,202 @@ body{ background:var(--bg); color:var(--text); }
     outline-offset: 2px;
   }
 
-  /* ===== ドリル画面専用：白枠ピル・選択肢・ボタン ===== */
-  /* ピル背景：白6-8%、枠：白16%、本文：太く濃く */
+  /* ===== ドリル画面専用：白枠ピル・入力・ボタン（厳密値） ===== */
+  /* 本文: #F9FAFB (ほぼ白) font-weight 600, サブ: #E5E7EB */
+  /* 背景: 白8% → hover 12% → focus 16% */
+  /* 枠: 白24% → hover 32% */
+  /* プレースホルダー: #CBD5E1, キャレット: #FFFFFF */
+
+  /* ピル・チップ基本 */
   .drill-pill {
-    background: rgba(255,255,255,0.07) !important;
-    border: 1px solid rgba(255,255,255,0.16) !important;
-    color: #FFFFFF !important;
+    background: rgba(255,255,255,0.08) !important;
+    border: 1px solid rgba(255,255,255,0.24) !important;
+    color: #F9FAFB !important;
     font-weight: 600 !important;
+    font-size: 15px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
     border-radius: 0.75rem;
     padding: 0.5rem 1rem;
     transition: all 0.2s ease;
   }
   .drill-pill:hover {
-    background: rgba(255,255,255,0.11) !important;
-    border-color: rgba(255,255,255,0.20) !important;
+    background: rgba(255,255,255,0.12) !important;
+    border-color: rgba(255,255,255,0.32) !important;
+    color: #F9FAFB !important; /* 文字色固定 */
   }
+  .drill-pill:focus,
   .drill-pill:focus-visible {
-    outline: 2px solid rgba(99, 102, 241, 0.6);
-    outline-offset: 2px;
+    background: rgba(255,255,255,0.16) !important;
+    border-color: transparent !important;
+    outline: 2px solid rgba(79,70,229,0.5);
+    outline-offset: 0;
+    color: #F9FAFB !important; /* 文字色固定 */
+  }
+  .drill-pill:disabled,
+  .drill-pill[disabled] {
+    background: rgba(255,255,255,0.06) !important;
+    border-color: rgba(255,255,255,0.16) !important;
+    color: #9CA3AF !important;
+    cursor: not-allowed;
   }
 
-  /* サブテキスト */
+  /* サブラベル（アイコン・補助文字） */
   .drill-pill-sub {
     color: #E5E7EB !important;
     font-weight: 600 !important;
   }
 
-  /* disabled状態 */
-  .drill-pill:disabled,
-  .drill-pill[disabled] {
+  /* 入力フィールド（テキスト・セレクト） */
+  .drill-input {
+    background: rgba(255,255,255,0.08) !important;
+    border: 1px solid rgba(255,255,255,0.24) !important;
+    color: #F9FAFB !important;
+    font-weight: 600 !important;
+    font-size: 15px;
+    line-height: 1.5;
+    border-radius: 0.75rem;
+    padding: 0.625rem 1rem;
+    transition: all 0.2s ease;
+    caret-color: #FFFFFF;
+  }
+  .drill-input::placeholder {
+    color: #CBD5E1 !important;
+    font-weight: 500 !important;
+  }
+  .drill-input:hover {
+    background: rgba(255,255,255,0.12) !important;
+    border-color: rgba(255,255,255,0.32) !important;
+    color: #F9FAFB !important; /* 文字色固定 */
+  }
+  .drill-input:focus,
+  .drill-input:focus-visible {
+    background: rgba(255,255,255,0.16) !important;
+    border-color: transparent !important;
+    outline: 2px solid rgba(79,70,229,0.5);
+    outline-offset: 0;
+    color: #F9FAFB !important; /* 文字色固定 */
+  }
+  .drill-input:disabled {
+    background: rgba(255,255,255,0.06) !important;
+    border-color: rgba(255,255,255,0.16) !important;
     color: #9CA3AF !important;
-    opacity: 0.6;
+  }
+
+  /* セレクト（ドロップダウン） */
+  .drill-select {
+    background: rgba(255,255,255,0.08) !important;
+    border: 1px solid rgba(255,255,255,0.24) !important;
+    color: #F9FAFB !important;
+    font-weight: 600 !important;
+    font-size: 15px;
+    line-height: 1.5;
+    border-radius: 0.75rem;
+    padding: 0.5rem 2rem 0.5rem 1rem;
+    transition: all 0.2s ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23F9FAFB' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.25rem;
+  }
+  .drill-select:hover {
+    background-color: rgba(255,255,255,0.12) !important;
+    border-color: rgba(255,255,255,0.32) !important;
+    color: #F9FAFB !important; /* 文字色固定 */
+  }
+  .drill-select:focus,
+  .drill-select:focus-visible {
+    background-color: rgba(255,255,255,0.16) !important;
+    border-color: transparent !important;
+    outline: 2px solid rgba(79,70,229,0.5);
+    outline-offset: 0;
+    color: #F9FAFB !important; /* 文字色固定 */
+  }
+  .drill-select:disabled {
+    background: rgba(255,255,255,0.06) !important;
+    border-color: rgba(255,255,255,0.16) !important;
+    color: #9CA3AF !important;
+  }
+
+  /* 小ボタン（保存・適用など） */
+  .drill-btn {
+    background: rgba(255,255,255,0.08) !important;
+    border: 1px solid rgba(255,255,255,0.24) !important;
+    color: #F9FAFB !important;
+    font-weight: 700 !important;
+    font-size: 15px;
+    line-height: 1.5;
+    letter-spacing: 0.03em; /* 数字/短文は濃く */
+    border-radius: 0.75rem;
+    padding: 0.625rem 1.25rem;
+    min-height: 44px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .drill-btn:hover {
+    background: rgba(255,255,255,0.12) !important;
+    border-color: rgba(255,255,255,0.32) !important;
+    color: #F9FAFB !important; /* 文字色固定 */
+  }
+  .drill-btn:focus,
+  .drill-btn:focus-visible {
+    background: rgba(255,255,255,0.16) !important;
+    border-color: transparent !important;
+    outline: 2px solid rgba(79,70,229,0.5);
+    outline-offset: 0;
+    color: #F9FAFB !important; /* 文字色固定 */
+  }
+  .drill-btn:disabled {
+    background: rgba(255,255,255,0.06) !important;
+    border-color: rgba(255,255,255,0.16) !important;
+    color: #9CA3AF !important;
     cursor: not-allowed;
+  }
+
+  /* フィルタチップ */
+  .drill-filter-chip {
+    background: rgba(255,255,255,0.08) !important;
+    border: 1px solid rgba(255,255,255,0.24) !important;
+    color: #F9FAFB !important;
+    font-weight: 600 !important;
+    font-size: 14px;
+    line-height: 1.45;
+    letter-spacing: 0.02em;
+    border-radius: 0.5rem;
+    padding: 0.375rem 0.875rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  .drill-filter-chip:hover {
+    background: rgba(255,255,255,0.12) !important;
+    border-color: rgba(255,255,255,0.32) !important;
+    color: #F9FAFB !important; /* 文字色固定 */
   }
 
   /* 選択肢（通常） */
   .drill-choice {
-    background: rgba(255,255,255,0.07) !important;
-    border: 1px solid rgba(255,255,255,0.16) !important;
-    color: #FFFFFF !important;
+    background: rgba(255,255,255,0.08) !important;
+    border: 1px solid rgba(255,255,255,0.24) !important;
+    color: #F9FAFB !important;
     font-weight: 600 !important;
+    font-size: 15px;
+    line-height: 1.5;
     border-radius: 0.75rem;
     padding: 1rem;
     cursor: pointer;
     transition: all 0.2s ease;
   }
   .drill-choice:hover {
-    background: rgba(255,255,255,0.11) !important;
-    border-color: rgba(255,255,255,0.20) !important;
+    background: rgba(255,255,255,0.12) !important;
+    border-color: rgba(255,255,255,0.32) !important;
+    color: #F9FAFB !important; /* 文字色固定 */
   }
 
   /* 選択中 */
   .drill-choice-selected {
+    background: rgba(255,255,255,0.16) !important;
+    border-color: rgba(79,70,229,0.5) !important;
     font-weight: 700 !important;
     border-width: 2px !important;
   }
@@ -1100,7 +1244,7 @@ body{ background:var(--bg); color:var(--text); }
   .drill-choice-correct {
     background: rgba(16,185,129,0.18) !important; /* 緑18% */
     border-color: rgba(16,185,129,0.5) !important;
-    color: #FFFFFF !important;
+    color: #F9FAFB !important;
     font-weight: 700 !important;
   }
 
@@ -1108,44 +1252,7 @@ body{ background:var(--bg); color:var(--text); }
   .drill-choice-incorrect {
     background: rgba(239,68,68,0.18) !important; /* 赤18% */
     border-color: rgba(239,68,68,0.5) !important;
-    color: #FFFFFF !important;
+    color: #F9FAFB !important;
     font-weight: 700 !important;
-  }
-
-  /* 小ボタン（CTA） */
-  .drill-btn {
-    background: rgba(255,255,255,0.07) !important;
-    border: 1px solid rgba(255,255,255,0.16) !important;
-    color: #FFFFFF !important;
-    font-weight: 700 !important;
-    border-radius: 0.75rem;
-    padding: 0.5rem 1rem;
-    min-height: 44px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .drill-btn:hover {
-    background: rgba(255,255,255,0.11) !important;
-    border-color: rgba(255,255,255,0.20) !important;
-  }
-  .drill-btn:focus-visible {
-    outline: 2px solid rgba(99, 102, 241, 0.6);
-    outline-offset: 2px;
-  }
-
-  /* フィルタチップ */
-  .drill-filter-chip {
-    background: rgba(255,255,255,0.07) !important;
-    border: 1px solid rgba(255,255,255,0.16) !important;
-    color: #FFFFFF !important;
-    font-weight: 600 !important;
-    border-radius: 0.5rem;
-    padding: 0.25rem 0.75rem;
-    font-size: 0.875rem;
-    transition: all 0.2s ease;
-  }
-  .drill-filter-chip:hover {
-    background: rgba(255,255,255,0.11) !important;
-    border-color: rgba(255,255,255,0.20) !important;
   }
 }
