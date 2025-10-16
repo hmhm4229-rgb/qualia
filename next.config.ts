@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import { withSentryConfig } from "@sentry/nextjs";
 import { dirname } from "path";
 import { fileURLToPath } from "url";
 
@@ -32,7 +31,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     optimizePackageImports: ['lucide-react'],
-    instrumentationHook: true,
+    // instrumentationHook removed - causing issues in Edge runtime
   },
   async headers() {
     return [
@@ -44,8 +43,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withSentryConfig(nextConfig, {
-  silent: true,
-  org: process.env.SENTRY_ORG,
-  project: process.env.SENTRY_PROJECT,
-});
+export default nextConfig;
