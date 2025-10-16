@@ -119,7 +119,7 @@ export default function SignInPage() {
 
       <p className="text-center text-sm text-gray-600 dark:text-gray-400">
         アカウントをお持ちでない方は{" "}
-        <a href="/register" className="text-indigo-600 hover:underline">
+        <a href="/signin" className="text-indigo-600 hover:underline">
           新規登録
         </a>
       </p>
