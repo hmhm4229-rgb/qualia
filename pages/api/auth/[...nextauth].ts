@@ -12,16 +12,21 @@ const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET || "";
 const LINE_CLIENT_ID = process.env.LINE_CLIENT_ID || "";
 const LINE_CLIENT_SECRET = process.env.LINE_CLIENT_SECRET || "";
 
+// Always log credential status on startup
+console.log("[NextAuth] OAuth Credentials Status:");
+console.log("  GOOGLE_CLIENT_ID:", GOOGLE_CLIENT_ID ? `✓ Set (${GOOGLE_CLIENT_ID.length} chars, starts: ${GOOGLE_CLIENT_ID.substring(0, 10)}...)` : "✗ MISSING");
+console.log("  GOOGLE_CLIENT_SECRET:", GOOGLE_CLIENT_SECRET ? `✓ Set (${GOOGLE_CLIENT_SECRET.length} chars)` : "✗ MISSING");
+console.log("  LINE_CLIENT_ID:", LINE_CLIENT_ID ? `✓ Set (${LINE_CLIENT_ID.length} chars)` : "✗ MISSING");
+console.log("  LINE_CLIENT_SECRET:", LINE_CLIENT_SECRET ? `✓ Set (${LINE_CLIENT_SECRET.length} chars)` : "✗ MISSING");
+console.log("  NEXTAUTH_URL:", process.env.NEXTAUTH_URL || "✗ MISSING");
+console.log("  NEXTAUTH_SECRET:", process.env.NEXTAUTH_SECRET ? `✓ Set (${process.env.NEXTAUTH_SECRET.length} chars)` : "✗ MISSING");
+
 if (!GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET) {
-  console.error("[NextAuth] Missing Google OAuth credentials:");
-  console.error("  GOOGLE_CLIENT_ID:", GOOGLE_CLIENT_ID ? `Set (${GOOGLE_CLIENT_ID.length} chars)` : "MISSING");
-  console.error("  GOOGLE_CLIENT_SECRET:", GOOGLE_CLIENT_SECRET ? `Set (${GOOGLE_CLIENT_SECRET.length} chars)` : "MISSING");
+  console.error("[NextAuth] ⚠️  Google OAuth will not work - credentials missing");
 }
 
 if (!LINE_CLIENT_ID || !LINE_CLIENT_SECRET) {
-  console.error("[NextAuth] Missing LINE OAuth credentials:");
-  console.error("  LINE_CLIENT_ID:", LINE_CLIENT_ID ? `Set (${LINE_CLIENT_ID.length} chars)` : "MISSING");
-  console.error("  LINE_CLIENT_SECRET:", LINE_CLIENT_SECRET ? `Set (${LINE_CLIENT_SECRET.length} chars)` : "MISSING");
+  console.error("[NextAuth] ⚠️  LINE OAuth will not work - credentials missing");
 }
 
 const credentialsSchema = z.object({
