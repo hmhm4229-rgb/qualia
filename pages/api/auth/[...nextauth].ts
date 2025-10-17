@@ -6,6 +6,24 @@ import { prisma } from "@/lib/prisma";
 import { verifyPassword } from "@/lib/hash";
 import { z } from "zod";
 
+// Validate required environment variables
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID || "";
+const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET || "";
+const LINE_CLIENT_ID = process.env.LINE_CLIENT_ID || "";
+const LINE_CLIENT_SECRET = process.env.LINE_CLIENT_SECRET || "";
+
+if (!GOOGLE_CLIENT_ID || !GOOGLE_CLIENT_SECRET) {
+  console.error("[NextAuth] Missing Google OAuth credentials:");
+  console.error("  GOOGLE_CLIENT_ID:", GOOGLE_CLIENT_ID ? `Set (${GOOGLE_CLIENT_ID.length} chars)` : "MISSING");
+  console.error("  GOOGLE_CLIENT_SECRET:", GOOGLE_CLIENT_SECRET ? `Set (${GOOGLE_CLIENT_SECRET.length} chars)` : "MISSING");
+}
+
+if (!LINE_CLIENT_ID || !LINE_CLIENT_SECRET) {
+  console.error("[NextAuth] Missing LINE OAuth credentials:");
+  console.error("  LINE_CLIENT_ID:", LINE_CLIENT_ID ? `Set (${LINE_CLIENT_ID.length} chars)` : "MISSING");
+  console.error("  LINE_CLIENT_SECRET:", LINE_CLIENT_SECRET ? `Set (${LINE_CLIENT_SECRET.length} chars)` : "MISSING");
+}
+
 const credentialsSchema = z.object({
   email: z.string().email(),
   password: z.string().min(8)
@@ -43,8 +61,8 @@ export const authOptions: NextAuthOptions = {
       },
     }),
     GoogleProvider({
-      clientId: process.env.GOOGLE_CLIENT_ID!,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+      clientId: GOOGLE_CLIENT_ID,
+      clientSecret: GOOGLE_CLIENT_SECRET,
       authorization: {
         params: {
           prompt: "consent",
@@ -63,8 +81,8 @@ export const authOptions: NextAuthOptions = {
           scope: "profile openid email"
         }
       },
-      clientId: process.env.LINE_CLIENT_ID!,
-      clientSecret: process.env.LINE_CLIENT_SECRET!,
+      clientId: LINE_CLIENT_ID,
+      clientSecret: LINE_CLIENT_SECRET,
       idToken: true,
       checks: ["pkce", "state"],
       profile(profile: any) {
