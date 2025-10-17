@@ -1,0 +1,116 @@
+// src/lib/auth.ts
+import type { NextAuthOptions } from "next-auth";
+import GoogleProvider from "next-auth/providers/google";
+import { PrismaAdapter } from "@next-auth/prisma-adapter";
+import { prisma } from "./prisma";
+
+function required(name: string): string {
+  const v = process.env[name];
+  if (!v) {
+    throw new Error(`Missing env: ${name}`);
+  }
+  return v;
+}
+
+export const authOptions: NextAuthOptions = {
+  adapter: PrismaAdapter(prisma) as any,
+  session: { strategy: "jwt" },
+  pages: {
+    signIn: "/signin",
+    error: "/signin",
+  },
+  providers: [
+    GoogleProvider({
+      clientId: required("GOOGLE_CLIENT_ID"),
+      clientSecret: required("GOOGLE_CLIENT_SECRET"),
+      authorization: {
+        params: {
+          prompt: "consent",
+          access_type: "offline",
+          response_type: "code",
+          scope: "openid email profile",
+        },
+      },
+    }),
+    {
+      id: "line",
+      name: "LINE",
+      type: "oauth",
+      wellKnown: "https://access.line.me/.well-known/openid-configuration",
+      authorization: {
+        params: {
+          scope: "profile openid email",
+        },
+      },
+      clientId: required("LINE_CLIENT_ID"),
+      clientSecret: required("LINE_CLIENT_SECRET"),
+      idToken: true,
+      checks: ["pkce", "state"],
+      profile(profile: any) {
+        return {
+          id: profile.sub,
+          name: profile.name,
+          email: profile.email,
+          image: profile.picture,
+        };
+      },
+    } as any,
+  ],
+  callbacks: {
+    async jwt({ token, user, profile }) {
+      if (user) {
+        token.id = user.id;
+        token.name = user.name ?? token.name ?? null;
+        token.email = user.email ?? token.email ?? null;
+        token.picture = user.image ?? token.picture ?? null;
+      }
+
+      // LINE doesn't always return email
+      if (!token.email && profile && typeof (profile as any).email === "string") {
+        token.email = (profile as any).email;
+      }
+      if (!token.name && profile) {
+        const p = profile as any;
+        token.name = p.name ?? p.displayName ?? token.name ?? null;
+      }
+
+      return token;
+    },
+    async session({ session, token }) {
+      session.user = {
+        id: (token.sub ?? token.id) as string,
+        name: (token.name as string | null) ?? session.user?.name ?? null,
+        email: (token.email as string | null) ?? session.user?.email ?? null,
+        image: (token.picture as string | null) ?? session.user?.image ?? null,
+      };
+      return session;
+    },
+    async redirect({ url, baseUrl }) {
+      if (url.startsWith(baseUrl)) return url;
+      if (url.startsWith("/")) return `${baseUrl}${url}`;
+      return baseUrl;
+    },
+  },
+  events: {
+    async signIn({ user, profile }) {
+      try {
+        const data: { name?: string | null; email?: string | null } = {};
+        const p = (profile ?? {}) as any;
+
+        if (!user.name && (p.name || p.displayName)) {
+          data.name = p.name ?? p.displayName ?? null;
+        }
+        if (!user.email && typeof p.email === "string") {
+          data.email = p.email;
+        }
+
+        if (Object.keys(data).length > 0) {
+          await prisma.user.update({ where: { id: user.id }, data });
+        }
+      } catch {
+        // Non-critical - can be collected during onboarding
+      }
+    },
+  },
+  debug: process.env.NODE_ENV === "development",
+};
