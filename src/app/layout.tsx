@@ -3,7 +3,7 @@ import { Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import Script from "next/script";
-import { SessionProvider } from "next-auth/react";
+import SessionProvider from "@/components/SessionProvider";
 import MonitorMount from "@/components/MonitorMount";
 import { cookies } from 'next/headers';
 import { getLocaleFromCookie, t } from '@/lib/i18n';

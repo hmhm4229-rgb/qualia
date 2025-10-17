@@ -1,8 +1,8 @@
 // app/api/admin/answers/seed/route.ts
-import { NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
-import { getAuthedUser } from '@/lib/authn';
 import { requireAdmin } from '@/lib/admin';
+import { getAuthedUser } from '@/lib/authn';
+import { prisma } from '@/lib/prisma';
+import { NextResponse } from 'next/server';
 
 function atJSTDate(daysAgo: number){
   const d = new Date();

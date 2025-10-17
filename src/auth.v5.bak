@@ -6,21 +6,55 @@ import GitHub from "next-auth/providers/github";
 import Google from "next-auth/providers/google";
 import { verifyPassword } from "@/lib/hash";
 import { z } from "zod";
+import type { OAuthConfig } from "next-auth/providers";
 
 const credentialsSchema = z.object({
   email: z.string().email(),
   password: z.string().min(8)
 });
 
-export const {
-  handlers: { GET, POST },
-  auth,
-  signIn,
-  signOut
-} = NextAuth({
+// Helper to ensure required env vars are present
+function getEnv(key: string): string {
+  const value = process.env[key];
+  if (!value) {
+    console.error(`Missing required environment variable: ${key}`);
+    throw new Error(`Missing required environment variable: ${key}`);
+  }
+  return value;
+}
+
+// LINE Login Provider (simplified OAuth config)
+function LINE(options: { clientId: string; clientSecret: string }): OAuthConfig<any> {
+  return {
+    id: "line",
+    name: "LINE",
+    type: "oidc",
+    issuer: "https://access.line.me",
+    authorization: {
+      params: {
+        scope: "profile openid email"
+      }
+    },
+    clientId: options.clientId,
+    clientSecret: options.clientSecret,
+    profile(profile) {
+      return {
+        id: profile.sub,
+        name: profile.name,
+        email: profile.email,
+        image: profile.picture,
+      };
+    },
+  };
+}
+
+const authConfig = {
   adapter: PrismaAdapter(prisma),
-  session: { strategy: "database" },
+  session: { strategy: "database" as const },
   trustHost: true,
+  pages: {
+    signIn: '/signin',
+  },
   providers: [
     Credentials({
       id: "credentials",
@@ -46,20 +80,23 @@ export const {
         password: { label: "Password", type: "password" }
       }
     }),
-    GitHub({
-      clientId: process.env.GITHUB_CLIENT_ID!,
-      clientSecret: process.env.GITHUB_CLIENT_SECRET!,
-    }),
+    ...(process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET ? [
+      GitHub({
+        clientId: getEnv("GITHUB_CLIENT_ID"),
+        clientSecret: getEnv("GITHUB_CLIENT_SECRET"),
+      })
+    ] : []),
     Google({
-      clientId: process.env.GOOGLE_CLIENT_ID!,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+      clientId: getEnv("GOOGLE_CLIENT_ID"),
+      clientSecret: getEnv("GOOGLE_CLIENT_SECRET"),
+    }),
+    LINE({
+      clientId: getEnv("LINE_CLIENT_ID"),
+      clientSecret: getEnv("LINE_CLIENT_SECRET"),
     })
   ],
-  pages: {
-    signIn: "/signin"
-  },
   callbacks: {
-    async session({ session, user }) {
+    async session({ session, user }: any) {
       if (session.user) {
         (session.user as any).id = user.id;
         // Add role to session
@@ -74,4 +111,6 @@ export const {
       return session;
     }
   }
-});
+};
+
+export const { handlers, auth, signIn, signOut } = NextAuth(authConfig);
