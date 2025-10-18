@@ -67,29 +67,14 @@ export default function SignInPage() {
     window.location.replace(url.toString());
   }
 
-  // 送信先URLを事前生成（フォーム/JS/アンカーの三重送信用）
-  const googleUrl = `${origin}/api/auth/signin/google?callbackUrl=${encodeURIComponent(callbackUrl)}`;
-  const lineUrl = `${origin}/api/auth/signin/line?callbackUrl=${encodeURIComponent(callbackUrl)}`;
-
   // ---- 追加: 強制開始 & 診断 ----
-  async function forceStart(url: string, provider: "google" | "line") {
+  async function forceStart(provider: "google" | "line") {
     try {
       setDiag(`starting ${provider}...`);
-      // 1) まず fetch で 302 先を取得（自動フォロー禁止）
-      const res = await fetch(url, { redirect: "manual", credentials: "include" } as RequestInit);
-      const loc = res.headers.get("location");
-      setDiag(`res ${res.status} ${loc ?? ""}`);
-      // 2) Location があればそこへ遷移（通常フローが詰まっても必ず進む）
-      if (loc) {
-        window.location.assign(loc);
-        return;
-      }
-      // 3) フォールバックでそのまま遷移
-      window.location.assign(url);
+      // NextAuth の signIn 関数を使用（CSRF トークンを自動処理）
+      await signIn(provider, { callbackUrl });
     } catch (e: any) {
       setDiag(`error: ${e?.message ?? e}`);
-      // 最後の最後はフォーム送信と同等のナビゲーション
-      try { window.location.href = url; } catch {}
     }
   }
 
@@ -200,46 +185,30 @@ export default function SignInPage() {
 
         {/* OAuth Buttons */}
         <div className="space-y-3">
-          {/* Google：フォーム + onClick フォールバック + 生アンカー */}
-          <form action={googleUrl} method="GET" className="contents">
-            <input type="hidden" name="callbackUrl" value={callbackUrl} />
-            <button
-              type="submit"
-              onClick={(e) => { e.preventDefault(); forceStart(googleUrl, "google"); }}
-              className="w-full rounded-lg py-2 font-semibold bg-white text-black hover:opacity-90 flex items-center justify-center gap-3 relative z-[999] pointer-events-auto select-none cursor-pointer"
-              aria-label="Googleでサインイン"
-            >
-              <GoogleIcon className="h-5 w-5" />
-              <span>Google でサインイン</span>
-            </button>
-          </form>
-          <a
-            href={googleUrl}
-            onClick={(e) => { e.preventDefault(); forceStart(googleUrl, "google"); }}
-            className="block text-center text-sm underline text-neutral-300"
-            data-test="google-fallback-link"
-          >クリックできない場合は こちら（Google）</a>
+          {/* Google：signIn() 関数で確実に OAuth 開始 */}
+          <button
+            type="button"
+            onClick={() => forceStart("google")}
+            className="w-full rounded-lg py-2 font-semibold bg-white text-black hover:opacity-90 flex items-center justify-center gap-3 relative z-[999] pointer-events-auto select-none cursor-pointer"
+            aria-label="Googleでサインイン"
+            data-test="google-signin-button"
+          >
+            <GoogleIcon className="h-5 w-5" />
+            <span>Google でサインイン</span>
+          </button>
 
-          {/* LINE：フォーム + onClick フォールバック + 生アンカー */}
-          <form action={lineUrl} method="GET" className="contents">
-            <input type="hidden" name="callbackUrl" value={callbackUrl} />
-            <button
-              type="submit"
-              onClick={(e) => { e.preventDefault(); forceStart(lineUrl, "line"); }}
-              className="w-full rounded-lg py-2 font-semibold text-white hover:opacity-90 flex items-center justify-center gap-3 bg-[#06C755] relative z-[999] pointer-events-auto select-none cursor-pointer"
-              style={{ backgroundColor: "#06C755" }}
-              aria-label="LINEでサインイン"
-            >
-              <LineIcon className="h-5 w-5" />
-              <span>LINE でサインイン</span>
-            </button>
-          </form>
-          <a
-            href={lineUrl}
-            onClick={(e) => { e.preventDefault(); forceStart(lineUrl, "line"); }}
-            className="block text-center text-sm underline text-neutral-300"
-            data-test="line-fallback-link"
-          >クリックできない場合は こちら（LINE）</a>
+          {/* LINE：signIn() 関数で確実に OAuth 開始 */}
+          <button
+            type="button"
+            onClick={() => forceStart("line")}
+            className="w-full rounded-lg py-2 font-semibold text-white hover:opacity-90 flex items-center justify-center gap-3 bg-[#06C755] relative z-[999] pointer-events-auto select-none cursor-pointer"
+            style={{ backgroundColor: "#06C755" }}
+            aria-label="LINEでサインイン"
+            data-test="line-signin-button"
+          >
+            <LineIcon className="h-5 w-5" />
+            <span>LINE でサインイン</span>
+          </button>
 
           {/* 画面下に診断ログを常時表示 */}
           {diag && (
