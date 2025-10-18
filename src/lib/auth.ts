@@ -41,17 +41,35 @@ export const authOptions: NextAuthOptions = {
         password: { label: "Password", type: "password" },
       },
       async authorize(creds) {
+        console.log("[authorize] Starting credentials check");
         const email = (creds?.email || "").toLowerCase().trim();
         const password = creds?.password || "";
 
-        if (!email || !password) return null;
+        console.log("[authorize] Email:", email);
+
+        if (!email || !password) {
+          console.log("[authorize] Missing email or password");
+          return null;
+        }
 
         const user = await prisma.user.findUnique({ where: { email } });
-        if (!user) return null;
+        console.log("[authorize] User found:", !!user, user?.email);
 
+        if (!user) {
+          console.log("[authorize] User not found");
+          return null;
+        }
+
+        console.log("[authorize] Has passwordHash:", !!user.passwordHash);
         const ok = await verifyPassword(password, user.passwordHash);
-        if (!ok) return null;
+        console.log("[authorize] Password verified:", ok);
 
+        if (!ok) {
+          console.log("[authorize] Password verification failed");
+          return null;
+        }
+
+        console.log("[authorize] Success! Returning user:", user.id);
         return {
           id: user.id,
           name: user.name ?? "",
