@@ -5,6 +5,18 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import { prisma } from "./prisma";
 import { verifyPassword } from "./password";
 
+interface LINEProfile {
+  sub?: string;
+  userId?: string;
+  id?: string;
+  name?: string;
+  display_name?: string;
+  displayName?: string;
+  email?: string;
+  picture?: string;
+  pictureUrl?: string;
+}
+
 function required(name: string, ...fallbacks: string[]): string {
   const candidates = [name, ...fallbacks];
   for (const key of candidates) {
@@ -43,42 +55,36 @@ export const authOptions: NextAuthOptions = {
         const email = (creds?.email || "").toLowerCase().trim();
         const password = creds?.password || "";
 
-        console.log("[authorize] START - email:", email, "hasPassword:", !!password);
+        console.log("[authorize] Attempt for:", email);
 
         if (!email || !password) {
-          console.log("[authorize] FAIL - Missing email or password");
+          console.log("[authorize] Missing credentials");
           return null;
         }
 
         const user = await prisma.user.findUnique({ where: { email } });
-        console.log("[authorize] DB lookup - found:", !!user, "userId:", user?.id, "hasHash:", !!user?.passwordHash);
+        console.log("[authorize] User found:", !!user, "hasHash:", !!user?.passwordHash);
 
-        if (!user) {
-          console.log("[authorize] FAIL - User not found in database");
-          return null;
-        }
-
-        if (!user.passwordHash) {
-          console.log("[authorize] FAIL - User exists but no passwordHash");
+        if (!user || !user.passwordHash) {
+          console.log("[authorize] User not found or no hash");
           return null;
         }
 
         const ok = await verifyPassword(password, user.passwordHash);
-        console.log("[authorize] Password verify result:", ok);
+        console.log("[authorize] Password check:", ok);
 
         if (!ok) {
-          console.log("[authorize] FAIL - Password verification failed");
+          console.log("[authorize] Password mismatch");
           return null;
         }
 
-        const result = {
+        console.log("[authorize] SUCCESS for user:", user.id);
+        return {
           id: user.id,
           name: user.name ?? "",
           email: user.email ?? "",
           image: user.image ?? null
         };
-        console.log("[authorize] SUCCESS - returning user:", result);
-        return result;
       },
     }),
     GoogleProvider({
@@ -103,14 +109,14 @@ export const authOptions: NextAuthOptions = {
       clientSecret: required("LINE_CLIENT_SECRET"),
       idToken: true,
       checks: ["pkce", "state"],
-      profile(profile: any) {
+      profile(profile: LINEProfile) {
         const id = profile.sub || profile.userId || profile.id;
         const name = profile.name || profile.display_name || profile.displayName || "LINE User";
         const email = profile.email || (id ? `${id}@line.local` : undefined);
         const image = profile.picture || profile.pictureUrl || null;
         return { id, name, email, image };
       },
-    } as any,
+    },
   ],
   callbacks: {
     async jwt({ token, user }) {
@@ -164,7 +170,7 @@ export const authOptions: NextAuthOptions = {
       console.log("[next-auth:debug]", code, JSON.stringify(metadata ?? ""));
     },
   },
-  debug: true,
+  debug: true, // Enable debug logs in production for troubleshooting
   pages: {
     signIn: "/signin",
     error: "/signin",
