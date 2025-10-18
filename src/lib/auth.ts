@@ -17,6 +17,9 @@ function required(name: string): string {
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(prisma) as any,
   session: { strategy: "jwt" },
+  // Vercel のカスタムドメイン/プロキシ環境での URL 判定を安定化
+  secret: process.env.NEXTAUTH_SECRET,
+  trustHost: true,
   cookies: {
     sessionToken: {
       name: process.env.NODE_ENV === "production"
@@ -124,6 +127,20 @@ export const authOptions: NextAuthOptions = {
       // PrismaAdapter handles user creation/update automatically
       // This event is kept for potential future use (e.g., analytics)
       // Events should not return anything (void type)
+    },
+  },
+  // 失敗の内容をログに残す（本番トラブルシュート用）
+  logger: {
+    error(code, metadata) {
+      console.error("[next-auth:error]", code, metadata);
+    },
+    warn(code) {
+      console.warn("[next-auth:warn]", code);
+    },
+    debug(code, metadata) {
+      if (process.env.NEXTAUTH_DEBUG === "true") {
+        console.log("[next-auth:debug]", code, metadata);
+      }
     },
   },
   debug: process.env.NEXTAUTH_DEBUG === "true",

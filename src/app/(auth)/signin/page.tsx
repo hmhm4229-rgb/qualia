@@ -34,7 +34,11 @@ export default function SignInPage() {
   const provider = searchParams.get("provider");
   const errDesc = searchParams.get("error_description");
 
-  const urlMessage = errKey ? ERROR_MESSAGES[errKey] ?? ERROR_MESSAGES.Default : null;
+  // NextAuth の error クエリを人間可読に変換
+  let urlMessage = errKey ? ERROR_MESSAGES[errKey] ?? ERROR_MESSAGES.Default : null;
+  if (urlMessage && errDesc) {
+    urlMessage = `${urlMessage}  詳細: ${decodeURIComponent(errDesc)}`;
+  }
 
   const debug =
     provider || errKey || errDesc
