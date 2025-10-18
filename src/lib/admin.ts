@@ -1,8 +1,13 @@
+/**
+ * Get admin email from request headers.
+ * WARNING: Demo user fallback is ONLY enabled in non-production environments.
+ * In production, valid x-user-email header is required.
+ */
 export async function getAdminEmail(req: Request): Promise<string | null> {
   // Use same auth pattern as getAuthedUser
   let email = req.headers.get('x-user-email')?.toLowerCase() || '';
   if (!email && process.env.NODE_ENV !== 'production') {
-    // Fallback demo identity for non-production
+    // Fallback demo identity for non-production ONLY
     email = 'demo@example.com';
   }
   if (!email) return null;

@@ -6,7 +6,11 @@ const ADMIN_EMAILS = (process.env.ADMIN_EMAILS || '')
   .map(s => s.trim().toLowerCase())
   .filter(Boolean);
 
-// dev では demo@example.com を強制admin（既存E2Eの互換）
+/**
+ * Development-only auto-admin bypass for demo@example.com
+ * WARNING: This is DISABLED in production environments.
+ * Used for E2E testing and local development only.
+ */
 function isDevAutoAdmin(email?: string | null) {
   return process.env.NODE_ENV !== 'production' && (email || '').toLowerCase() === 'demo@example.com';
 }

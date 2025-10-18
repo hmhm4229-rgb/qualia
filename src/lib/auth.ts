@@ -2,7 +2,6 @@
 import type { NextAuthOptions } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
 import CredentialsProvider from "next-auth/providers/credentials";
-import { PrismaAdapter } from "@next-auth/prisma-adapter";
 import { prisma } from "./prisma";
 import { verifyPassword } from "./password";
 
@@ -130,7 +129,7 @@ export const authOptions: NextAuthOptions = {
       };
       return session;
     },
-    async signIn({ user, account, profile }) {
+    async signIn({ user, account }) {
       // Credentials プロバイダーの場合は何もしない（既存ユーザー）
       if (account?.provider === "credentials") {
         return true;
