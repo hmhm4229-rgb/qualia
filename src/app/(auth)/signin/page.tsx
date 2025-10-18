@@ -72,9 +72,23 @@ export default function SignInPage() {
     try {
       setDiag(`starting ${provider}...`);
       // NextAuth の signIn 関数を使用（CSRF トークンを自動処理）
-      await signIn(provider, { callbackUrl });
+      // redirect: false を使わず、デフォルトの動作（自動リダイレクト）を使用
+      const result = await signIn(provider, {
+        callbackUrl,
+        redirect: true, // 明示的にリダイレクトを有効化
+      });
+
+      // もしここに到達したら（リダイレクトされなかった場合）
+      if (result?.error) {
+        setDiag(`error: ${result.error}`);
+        setError(ERROR_MESSAGES[result.error] ?? ERROR_MESSAGES.Default);
+      } else if (result?.url) {
+        setDiag(`redirecting to: ${result.url}`);
+        window.location.href = result.url;
+      }
     } catch (e: any) {
-      setDiag(`error: ${e?.message ?? e}`);
+      setDiag(`exception: ${e?.message ?? e}`);
+      console.error("[forceStart]", e);
     }
   }
 
