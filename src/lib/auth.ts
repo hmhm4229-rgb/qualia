@@ -5,15 +5,20 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import { prisma } from "./prisma";
 import { verifyPassword } from "./password";
 
-function required(name: string): string {
-  const v = process.env[name];
-  if (!v) throw new Error(`Missing env: ${name}`);
-  return v.trim().replace(/[\r\n]/g, "");
+function required(name: string, ...fallbacks: string[]): string {
+  const candidates = [name, ...fallbacks];
+  for (const key of candidates) {
+    const value = process.env[key];
+    if (value && value.trim()) {
+      return value.trim().replace(/[\r\n]/g, "");
+    }
+  }
+  throw new Error(`Missing env: ${candidates.join(" or ")}`);
 }
 
 export const authOptions: NextAuthOptions = {
   session: { strategy: "jwt" },
-  secret: required("NEXTAUTH_SECRET"),
+  secret: required("NEXTAUTH_SECRET", "AUTH_SECRET"),
   cookies: {
     sessionToken: {
       name: process.env.NODE_ENV === "production"
@@ -134,3 +139,4 @@ export const authOptions: NextAuthOptions = {
     error: "/signin",
   },
 };
+

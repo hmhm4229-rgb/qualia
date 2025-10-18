@@ -10,6 +10,10 @@ import {
   type AdminNotificationData
 } from './templates';
 
+// Configuration constants
+const EMAIL_TIMEOUT_MS = 10000; // 10 seconds
+const MAX_SEND_ATTEMPTS = 2;
+
 /**
  * Email send result
  */
@@ -138,15 +142,14 @@ export async function sendUserAutoReply(data: UserAutoReplyData): Promise<EmailR
 
   let result: EmailResult;
   let attempt = 0;
-  const maxAttempts = 2;
 
   // Retry once on timeout/network error
-  while (attempt < maxAttempts) {
+  while (attempt < MAX_SEND_ATTEMPTS) {
     attempt++;
 
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000); // 10s timeout
+      const timeoutId = setTimeout(() => controller.abort(), EMAIL_TIMEOUT_MS);
 
       result = await provider.send({
         from,
@@ -167,7 +170,8 @@ export async function sendUserAutoReply(data: UserAutoReplyData): Promise<EmailR
         break;
       }
     } catch (error) {
-      if (attempt >= maxAttempts) {
+      console.error(`[Mail] Send attempt ${attempt}/${MAX_SEND_ATTEMPTS} failed:`, error);
+      if (attempt >= MAX_SEND_ATTEMPTS) {
         result = {
           success: false,
           error: error instanceof Error ? error.message : 'Unknown error',
@@ -214,15 +218,14 @@ export async function sendAdminNotification(data: AdminNotificationData): Promis
 
   let result: EmailResult;
   let attempt = 0;
-  const maxAttempts = 2;
 
   // Retry once on timeout/network error
-  while (attempt < maxAttempts) {
+  while (attempt < MAX_SEND_ATTEMPTS) {
     attempt++;
 
     try {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000); // 10s timeout
+      const timeoutId = setTimeout(() => controller.abort(), EMAIL_TIMEOUT_MS);
 
       result = await provider.send({
         from,
@@ -243,7 +246,8 @@ export async function sendAdminNotification(data: AdminNotificationData): Promis
         break;
       }
     } catch (error) {
-      if (attempt >= maxAttempts) {
+      console.error(`[Mail] Send attempt ${attempt}/${MAX_SEND_ATTEMPTS} failed:`, error);
+      if (attempt >= MAX_SEND_ATTEMPTS) {
         result = {
           success: false,
           error: error instanceof Error ? error.message : 'Unknown error',
