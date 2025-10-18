@@ -20,7 +20,6 @@ export const authOptions: NextAuthOptions = {
   session: { strategy: "jwt" },
   // Vercel のカスタムドメイン/プロキシ環境での URL 判定を安定化
   secret: required("NEXTAUTH_SECRET"),
-  trustHost: true,
   cookies: {
     sessionToken: {
       name: process.env.NODE_ENV === "production"
@@ -88,11 +87,17 @@ export const authOptions: NextAuthOptions = {
       idToken: true,
       checks: ["pkce", "state"],
       profile(profile: any) {
+        const id = profile.sub || profile.userId || profile.id;
+        const name = profile.name || profile.display_name || profile.displayName || "LINE User";
+        // LINE sometimes doesn't provide email - use fallback
+        const email = profile.email || (id ? `${id}@line.local` : undefined);
+        const image = profile.picture || profile.pictureUrl || null;
+
         return {
-          id: profile.sub,
-          name: profile.name,
-          email: profile.email,
-          image: profile.picture,
+          id,
+          name,
+          email,
+          image,
         };
       },
     } as any,
@@ -124,7 +129,7 @@ export const authOptions: NextAuthOptions = {
     },
   },
   events: {
-    async signIn({ user, profile }) {
+    async signIn() {
       // PrismaAdapter handles user creation/update automatically
       // This event is kept for potential future use (e.g., analytics)
       // Events should not return anything (void type)
