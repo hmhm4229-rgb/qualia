@@ -11,6 +11,14 @@ type SeedBody = {
 };
 
 export async function POST(req: Request) {
+  // Security: Prevent seed data manipulation in production
+  if (process.env.NODE_ENV === 'production') {
+    return NextResponse.json(
+      { error: 'Seed endpoints are disabled in production' },
+      { status: 403 }
+    );
+  }
+
   const user = await getAuthedUser(req).catch(() => null);
   if (!user) {
     return NextResponse.json({ error: 'unauthorized' }, { status: 401 });

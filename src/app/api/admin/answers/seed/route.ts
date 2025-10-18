@@ -12,6 +12,14 @@ function atJSTDate(daysAgo: number){
 }
 
 export async function POST(req: Request) {
+  // Security: Prevent seed data manipulation in production
+  if (process.env.NODE_ENV === 'production') {
+    return NextResponse.json(
+      { error: 'Seed endpoints are disabled in production' },
+      { status: 403 }
+    );
+  }
+
   const guard = await requireAdmin(req);
   if (!guard.ok) return guard.res;
 

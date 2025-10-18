@@ -1,4 +1,4 @@
-// src/lib/auth.ts
+// Simplified auth.ts - remove PrismaAdapter, add signIn callback
 import type { NextAuthOptions } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
 import CredentialsProvider from "next-auth/providers/credentials";
@@ -7,9 +7,7 @@ import { verifyPassword } from "./password";
 
 function required(name: string): string {
   const v = process.env[name];
-  if (!v) {
-    throw new Error(`Missing env: ${name}`);
-  }
+  if (!v) throw new Error(`Missing env: ${name}`);
   return v.trim().replace(/[\r\n]/g, "");
 }
 
@@ -31,47 +29,20 @@ export const authOptions: NextAuthOptions = {
   },
   providers: [
     CredentialsProvider({
-      name: "メールアドレスでログイン",
+      name: "Email",
       credentials: {
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" },
       },
       async authorize(creds) {
-        console.log("[authorize] Starting credentials check");
         const email = (creds?.email || "").toLowerCase().trim();
         const password = creds?.password || "";
-
-        console.log("[authorize] Email:", email);
-
-        if (!email || !password) {
-          console.log("[authorize] Missing email or password");
-          return null;
-        }
-
+        if (!email || !password) return null;
         const user = await prisma.user.findUnique({ where: { email } });
-        console.log("[authorize] User found:", !!user, user?.email);
-
-        if (!user) {
-          console.log("[authorize] User not found");
-          return null;
-        }
-
-        console.log("[authorize] Has passwordHash:", !!user.passwordHash);
+        if (!user) return null;
         const ok = await verifyPassword(password, user.passwordHash);
-        console.log("[authorize] Password verified:", ok);
-
-        if (!ok) {
-          console.log("[authorize] Password verification failed");
-          return null;
-        }
-
-        console.log("[authorize] Success! Returning user:", user.id);
-        return {
-          id: user.id,
-          name: user.name ?? "",
-          email: user.email ?? "",
-          image: user.image ?? null
-        };
+        if (!ok) return null;
+        return { id: user.id, name: user.name ?? "", email: user.email ?? "", image: user.image ?? null };
       },
     }),
     GoogleProvider({
@@ -91,11 +62,7 @@ export const authOptions: NextAuthOptions = {
       name: "LINE",
       type: "oauth",
       wellKnown: "https://access.line.me/.well-known/openid-configuration",
-      authorization: {
-        params: {
-          scope: "profile openid email",
-        },
-      },
+      authorization: { params: { scope: "profile openid email" } },
       clientId: required("LINE_CLIENT_ID"),
       clientSecret: required("LINE_CLIENT_SECRET"),
       idToken: true,
@@ -103,22 +70,14 @@ export const authOptions: NextAuthOptions = {
       profile(profile: any) {
         const id = profile.sub || profile.userId || profile.id;
         const name = profile.name || profile.display_name || profile.displayName || "LINE User";
-        // LINE sometimes doesn't provide email - use fallback
         const email = profile.email || (id ? `${id}@line.local` : undefined);
         const image = profile.picture || profile.pictureUrl || null;
-
-        return {
-          id,
-          name,
-          email,
-          image,
-        };
+        return { id, name, email, image };
       },
     } as any,
   ],
   callbacks: {
     async jwt({ token, user }) {
-      // On signin, user object is provided by adapter
       if (user) {
         token.id = user.id;
         token.name = user.name;
@@ -137,9 +96,7 @@ export const authOptions: NextAuthOptions = {
       return session;
     },
     async signIn({ user, account }) {
-      if (account?.provider === "credentials") {
-        return true;
-      }
+      if (account?.provider === "credentials") return true;
       if (user.email) {
         try {
           await prisma.user.upsert({
@@ -148,7 +105,7 @@ export const authOptions: NextAuthOptions = {
             create: { email: user.email, name: user.name, image: user.image },
           });
         } catch (error) {
-          console.error("[signIn] Error:", error);
+          console.error("[signIn]", error);
           return false;
         }
       }
@@ -160,14 +117,6 @@ export const authOptions: NextAuthOptions = {
       return baseUrl;
     },
   },
-  events: {
-    async signIn() {
-      // PrismaAdapter handles user creation/update automatically
-      // This event is kept for potential future use (e.g., analytics)
-      // Events should not return anything (void type)
-    },
-  },
-  // 失敗の内容をログに残す（本番トラブルシュート用）
   logger: {
     error(code, metadata) {
       console.error("[next-auth:error]", code, JSON.stringify(metadata ?? ""));
@@ -179,7 +128,7 @@ export const authOptions: NextAuthOptions = {
       console.log("[next-auth:debug]", code, JSON.stringify(metadata ?? ""));
     },
   },
-  debug: true, // 本番でもデバッグログを有効化
+  debug: true,
   pages: {
     signIn: "/signin",
     error: "/signin",
