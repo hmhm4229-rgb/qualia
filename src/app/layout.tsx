@@ -22,7 +22,6 @@ const noto = Noto_Sans_JP({
 export const metadata: Metadata = {
   title: "Qualia",
   description: "最短で合格へ。弱点特化のシンプル学習",
-  themeColor: '#2563EB',
   formatDetection: {
     telephone: false,
   },
@@ -39,6 +38,10 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
   interactiveWidget: 'resizes-content',
   colorScheme: 'light dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#0b0b0e' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+  ],
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -47,20 +50,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang={locale}>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `
-(function(){
-  try{
-    var ls = localStorage.getItem('theme') || 'system';
-    var m = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var dark = (ls==='dark') || (ls==='system' && m);
-    var el = document.documentElement;
-    if (dark) el.classList.add('dark'); else el.classList.remove('dark');
-  }catch(e){}
-})();`
-        }}
-      />
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var e=localStorage.getItem('qualia:theme')||'system',t=e==='dark'||(e==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',t)}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className={`${noto.variable} font-sans min-h-screen bg-app text-gray-900 dark:text-gray-100 antialiased`}>
         <SkipLink />
         <ThemeProvider>
@@ -73,7 +69,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <ToastHost />
           </Providers>
         </ThemeProvider>
-        <Script src="/eventlog.js" strategy="afterinteractive" />
+        <Script src="/eventlog.js" strategy="afterInteractive" />
       </body>
     </html>
   );

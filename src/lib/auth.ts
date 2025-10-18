@@ -1,8 +1,10 @@
 // src/lib/auth.ts
 import type { NextAuthOptions } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
+import CredentialsProvider from "next-auth/providers/credentials";
 import { PrismaAdapter } from "@next-auth/prisma-adapter";
 import { prisma } from "./prisma";
+import { verifyPassword } from "./password";
 
 function required(name: string): string {
   const v = process.env[name];
@@ -13,13 +15,35 @@ function required(name: string): string {
 }
 
 export const authOptions: NextAuthOptions = {
-  adapter: PrismaAdapter(prisma) as any,
+  // adapter: PrismaAdapter(prisma) as any, // Temporarily disabled for testing
   session: { strategy: "jwt" },
-  pages: {
-    signIn: "/signin",
-    error: "/signin",
-  },
   providers: [
+    CredentialsProvider({
+      name: "メールアドレスでログイン",
+      credentials: {
+        email: { label: "Email", type: "email" },
+        password: { label: "Password", type: "password" },
+      },
+      async authorize(creds) {
+        const email = (creds?.email || "").toLowerCase().trim();
+        const password = creds?.password || "";
+
+        if (!email || !password) return null;
+
+        const user = await prisma.user.findUnique({ where: { email } });
+        if (!user) return null;
+
+        const ok = await verifyPassword(password, user.passwordHash);
+        if (!ok) return null;
+
+        return {
+          id: user.id,
+          name: user.name ?? "",
+          email: user.email ?? "",
+          image: user.image ?? null
+        };
+      },
+    }),
     GoogleProvider({
       clientId: required("GOOGLE_CLIENT_ID"),
       clientSecret: required("GOOGLE_CLIENT_SECRET"),
@@ -57,12 +81,19 @@ export const authOptions: NextAuthOptions = {
     } as any,
   ],
   callbacks: {
-    async jwt({ token, user, profile }) {
+    async jwt({ token, user, account, profile }) {
       if (user) {
+        // When adapter is disabled, user.id is the OAuth provider's sub/id
+        // For JWT-only sessions, use the OAuth provider's ID directly
         token.id = user.id;
         token.name = user.name ?? token.name ?? null;
         token.email = user.email ?? token.email ?? null;
         token.picture = user.image ?? token.picture ?? null;
+      }
+
+      // If no user.id, use account.providerAccountId (first signin)
+      if (!token.id && account) {
+        token.id = account.providerAccountId;
       }
 
       // LINE doesn't always return email

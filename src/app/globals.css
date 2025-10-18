@@ -1297,3 +1297,31 @@ body{ background:var(--bg); color:var(--text); }
     color: #9CA3AF !important;
   }
 }
+
+/* ===== Anti-flicker toolbelt ===== */
+
+/* ユーザーが「動きを減らす」を選んだ時はアニメ全停止 */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.allow-anim), *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ルート遷移や重処理一時停止用：<body class="no-anim"> を付与すれば一括停止 */
+body.no-anim *, body.no-anim *::before, body.no-anim *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* --- Flicker killers --- */
+.animate-pulse,
+[data-animate="pulse"],
+[data-animate="shimmer"],
+.skeleton,
+.skeleton::before,
+.skeleton::after {
+  animation: none !important;
+  background-image: none !important;
+}

@@ -359,6 +359,11 @@ export default function DashboardPage() {
   }, []);
 
   useEffect(() => {
+    // Guard: Only fetch data when authenticated
+    if (status !== 'authenticated' || !session) {
+      return;
+    }
+
     (async () => {
       try {
         const w = (await fetch("/api/weakness").then((r) => r.json())) as WeakResp;
@@ -373,18 +378,34 @@ export default function DashboardPage() {
         setLoopCount(0);
       }
     })();
-  }, []);
+  }, [status, session]);
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        setOnboarding({
-          examDateISO: typeof parsed.examDateISO === "string" ? parsed.examDateISO : "",
-          goalMinutes: typeof parsed.goalMinutes === "number" ? parsed.goalMinutes : undefined,
-          notif: typeof parsed.notif === "string" ? parsed.notif : undefined,
-        });
+      // Guard: Check for empty or whitespace-only strings before parsing
+      if (raw && raw.trim()) {
+        try {
+          const parsed = JSON.parse(raw);
+          // Validate parsed data is an object
+          if (parsed && typeof parsed === 'object') {
+            setOnboarding({
+              examDateISO: typeof parsed.examDateISO === "string" ? parsed.examDateISO : "",
+              goalMinutes: typeof parsed.goalMinutes === "number" ? parsed.goalMinutes : undefined,
+              notif: typeof parsed.notif === "string" ? parsed.notif : undefined,
+            });
+          } else {
+            // Invalid data structure, clear and reset
+            console.warn("Invalid onboarding data structure, clearing localStorage");
+            localStorage.removeItem(STORAGE_KEY);
+            setOnboarding({});
+          }
+        } catch (parseError) {
+          // JSON parse failed - corrupted data
+          console.error("Corrupted JSON in localStorage, clearing:", parseError);
+          localStorage.removeItem(STORAGE_KEY);
+          setOnboarding({});
+        }
       } else {
         setOnboarding({});
       }
@@ -400,6 +421,25 @@ export default function DashboardPage() {
       router.replace(`/login?from=${from}`);
     }
   }, [status, router]);
+
+  // Guard: Show loading state while checking authentication
+  if (status === "loading") {
+    return (
+      <main data-page="dashboard" className="mx-auto max-w-screen-lg space-y-6 p-6">
+        <div className="flex items-center justify-center min-h-screen">
+          <div className="text-center">
+            <div className="text-lg font-medium">読み込み中...</div>
+            <div className="text-sm text-gray-500 mt-2">認証状態を確認しています</div>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  // Guard: Prevent rendering when not authenticated (redirect will trigger)
+  if (status !== "authenticated" || !session) {
+    return null;
+  }
 
   const top1 = weak[0]?.subject ?? "law";
   const goalMinutes = onboarding?.goalMinutes ?? 0;

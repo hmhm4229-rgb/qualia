@@ -104,7 +104,7 @@ export default function Nav() {
           ) : (
             <Link
               data-qa="nav-login"
-              href="/login"
+              href="/signin"
               className="hidden sm:inline-block rounded border border-slate-700 px-2 py-1 text-sm min-h-[44px] flex items-center text-slate-50 hover:bg-slate-800"
             >
               {locale === 'ja' ? 'ログイン' : 'Login'}
@@ -162,7 +162,7 @@ export default function Nav() {
             ) : (
               <Link
                 data-qa="nav-login-mobile"
-                href="/login"
+                href="/signin"
                 className="block rounded-xl border border-slate-700 px-3 py-3 min-h-[44px] text-slate-50 hover:bg-slate-800"
               >
                 {locale === 'ja' ? 'ログイン' : 'Login'}
