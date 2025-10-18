@@ -11,14 +11,15 @@ function required(name: string): string {
   if (!v) {
     throw new Error(`Missing env: ${name}`);
   }
-  return v;
+  // 改行文字や余分な空白を削除
+  return v.trim().replace(/[\r\n]/g, "");
 }
 
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(prisma) as any,
   session: { strategy: "jwt" },
   // Vercel のカスタムドメイン/プロキシ環境での URL 判定を安定化
-  secret: process.env.NEXTAUTH_SECRET,
+  secret: required("NEXTAUTH_SECRET"),
   trustHost: true,
   cookies: {
     sessionToken: {
@@ -69,6 +70,8 @@ export const authOptions: NextAuthOptions = {
           access_type: "offline",
           response_type: "code",
           scope: "openid email profile",
+          // ★ redirect_uri を明示（Google コンソールのURIと一致させる）
+          redirect_uri: `${process.env.NEXTAUTH_URL?.replace(/\/$/, "")}/api/auth/callback/google`,
         },
       },
     }),
@@ -80,6 +83,8 @@ export const authOptions: NextAuthOptions = {
       authorization: {
         params: {
           scope: "profile openid email",
+          // ★ redirect_uri を明示（LINE Developers の Callback と一致）
+          redirect_uri: `${process.env.NEXTAUTH_URL?.replace(/\/$/, "")}/api/auth/callback/line`,
         },
       },
       clientId: required("LINE_CLIENT_ID"),

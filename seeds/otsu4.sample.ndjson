@@ -1,2 +1,0 @@
-{"slug":"seed-cli-law-2","subjectKey":"law","stem":"指定数量に関する正しい記述は？","explanation":"指定数量の原則","difficulty":2,"tags":["指定数量","法令"],"choices":[{"label":"A","text":"全ての危険物で同一"},{"label":"B","text":"物質ごとに異なる","isCorrect":true},{"label":"C","text":"数量に関係ない"},{"label":"D","text":"定めはない"}]}
-{"slug":"seed-cli-phys-2","subjectKey":"physchem","stem":"発熱反応の例は？","explanation":"反応熱の基礎","difficulty":2,"tags":["化学","熱"],"choices":[{"label":"A","text":"中和反応","isCorrect":true},{"label":"B","text":"吸熱分解"},{"label":"C","text":"溶解"},{"label":"D","text":"蒸発"}]}

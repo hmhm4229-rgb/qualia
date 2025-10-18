@@ -29,6 +29,7 @@ export default function SignInPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [diag, setDiag] = useState<string>("");
 
   const errKey = searchParams.get("error");
   const provider = searchParams.get("provider");
@@ -45,7 +46,54 @@ export default function SignInPage() {
       ? `[debug] provider=${provider ?? "-"}  error=${errKey ?? "-"}  desc=${errDesc ?? "-"}`
       : null;
 
-  const callbackUrl = searchParams.get("from") || "/dashboard";
+  // ❶ 本番ドメインを最優先で採用（プレビューで開かれても常に本番へ）
+  const site = (process.env.NEXT_PUBLIC_SITE_URL || "https://app.qualia-learning.org")
+    .trim()
+    .replace(/[\r\n]/g, "")
+    .replace(/\/$/, "");
+  const origin = site; // ← window.location.origin よりも常に本番を優先
+
+  const rawCb = (searchParams.get("from") || "/dashboard").trim().replace(/[\r\n]/g, "");
+  const callbackUrl =
+    rawCb.startsWith("http://") || rawCb.startsWith("https://")
+      ? rawCb
+      : origin + (rawCb.startsWith("/") ? rawCb : "/" + rawCb);
+
+  // ❷ プレビューURLで /signin を開いた場合は、本番ドメインの /signin に自動遷移
+  if (typeof window !== "undefined" && window.location.origin !== origin) {
+    const url = new URL("/signin", origin);
+    if (searchParams.get("callbackUrl")) {
+      url.searchParams.set("callbackUrl", callbackUrl);
+    }
+    // 1回限りの正規化
+    window.location.replace(url.toString());
+  }
+
+  // 送信先URLを事前生成（フォーム/JS/アンカーの三重送信用）
+  const googleUrl = `${origin}/api/auth/signin/google?callbackUrl=${encodeURIComponent(callbackUrl)}`;
+  const lineUrl = `${origin}/api/auth/signin/line?callbackUrl=${encodeURIComponent(callbackUrl)}`;
+
+  // ---- 追加: 強制開始 & 診断 ----
+  async function forceStart(url: string, provider: "google" | "line") {
+    try {
+      setDiag(`starting ${provider}...`);
+      // 1) まず fetch で 302 先を取得（自動フォロー禁止）
+      const res = await fetch(url, { redirect: "manual", credentials: "include" } as RequestInit);
+      const loc = res.headers.get("location");
+      setDiag(`res ${res.status} ${loc ?? ""}`);
+      // 2) Location があればそこへ遷移（通常フローが詰まっても必ず進む）
+      if (loc) {
+        window.location.assign(loc);
+        return;
+      }
+      // 3) フォールバックでそのまま遷移
+      window.location.assign(url);
+    } catch (e: any) {
+      setDiag(`error: ${e?.message ?? e}`);
+      // 最後の最後はフォーム送信と同等のナビゲーション
+      try { window.location.href = url; } catch {}
+    }
+  }
 
   // Redirect to dashboard if already logged in
   if (status === "authenticated") {
@@ -154,25 +202,33 @@ export default function SignInPage() {
 
         {/* OAuth Buttons */}
         <div className="space-y-3">
-          {/* Google（フォームGET送信で確実に遷移） */}
-          <form action="/api/auth/signin/google" method="GET" className="contents">
+          {/* Google：フォーム + onClick フォールバック + 生アンカー */}
+          <form action={googleUrl} method="GET" className="contents">
             <input type="hidden" name="callbackUrl" value={callbackUrl} />
             <button
               type="submit"
-              className="w-full rounded-lg px-4 py-2.5 font-semibold bg-white text-black hover:opacity-90 transition-opacity flex items-center justify-center gap-3 relative z-50"
+              onClick={(e) => { e.preventDefault(); forceStart(googleUrl, "google"); }}
+              className="w-full rounded-lg py-2 font-semibold bg-white text-black hover:opacity-90 flex items-center justify-center gap-3 relative z-[999] pointer-events-auto select-none cursor-pointer"
               aria-label="Googleでサインイン"
             >
               <GoogleIcon className="h-5 w-5" />
               <span>Google でサインイン</span>
             </button>
           </form>
+          <a
+            href={googleUrl}
+            onClick={(e) => { e.preventDefault(); forceStart(googleUrl, "google"); }}
+            className="block text-center text-sm underline text-neutral-300"
+            data-test="google-fallback-link"
+          >クリックできない場合は こちら（Google）</a>
 
-          {/* LINE（フォームGET送信 + ブランドグリーン固定） */}
-          <form action="/api/auth/signin/line" method="GET" className="contents">
+          {/* LINE：フォーム + onClick フォールバック + 生アンカー */}
+          <form action={lineUrl} method="GET" className="contents">
             <input type="hidden" name="callbackUrl" value={callbackUrl} />
             <button
               type="submit"
-              className="w-full rounded-lg px-4 py-2.5 font-semibold text-white hover:opacity-90 transition-opacity flex items-center justify-center gap-3 bg-[#06C755] relative z-50"
+              onClick={(e) => { e.preventDefault(); forceStart(lineUrl, "line"); }}
+              className="w-full rounded-lg py-2 font-semibold text-white hover:opacity-90 flex items-center justify-center gap-3 bg-[#06C755] relative z-[999] pointer-events-auto select-none cursor-pointer"
               style={{ backgroundColor: "#06C755" }}
               aria-label="LINEでサインイン"
             >
@@ -180,6 +236,17 @@ export default function SignInPage() {
               <span>LINE でサインイン</span>
             </button>
           </form>
+          <a
+            href={lineUrl}
+            onClick={(e) => { e.preventDefault(); forceStart(lineUrl, "line"); }}
+            className="block text-center text-sm underline text-neutral-300"
+            data-test="line-fallback-link"
+          >クリックできない場合は こちら（LINE）</a>
+
+          {/* 画面下に診断ログを常時表示 */}
+          {diag && (
+            <div className="mt-2 text-xs text-center text-amber-300" data-test="signin-diag">{diag}</div>
+          )}
         </div>
 
         <noscript>
