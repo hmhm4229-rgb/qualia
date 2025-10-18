@@ -55,30 +55,47 @@ export const authOptions: NextAuthOptions = {
         const email = (creds?.email || "").toLowerCase().trim();
         const password = creds?.password || "";
 
-        console.log("[authorize] Attempt for:", email);
+        if (process.env.NODE_ENV !== "production") {
+          console.log("[authorize] Attempt for:", email);
+        }
 
         if (!email || !password) {
-          console.log("[authorize] Missing credentials");
+          if (process.env.NODE_ENV !== "production") {
+            console.log("[authorize] Missing credentials");
+          }
           return null;
         }
 
         const user = await prisma.user.findUnique({ where: { email } });
-        console.log("[authorize] User found:", !!user, "hasHash:", !!user?.passwordHash);
+
+        if (process.env.NODE_ENV !== "production") {
+          console.log("[authorize] User found:", !!user, "hasHash:", !!user?.passwordHash);
+        }
 
         if (!user || !user.passwordHash) {
-          console.log("[authorize] User not found or no hash");
+          if (process.env.NODE_ENV !== "production") {
+            console.log("[authorize] User not found or no hash");
+          }
           return null;
         }
 
         const ok = await verifyPassword(password, user.passwordHash);
-        console.log("[authorize] Password check:", ok);
+
+        if (process.env.NODE_ENV !== "production") {
+          console.log("[authorize] Password check:", ok);
+        }
 
         if (!ok) {
-          console.log("[authorize] Password mismatch");
+          if (process.env.NODE_ENV !== "production") {
+            console.log("[authorize] Password mismatch");
+          }
           return null;
         }
 
-        console.log("[authorize] SUCCESS for user:", user.id);
+        if (process.env.NODE_ENV !== "production") {
+          console.log("[authorize] SUCCESS for user:", user.id);
+        }
+
         return {
           id: user.id,
           name: user.name ?? "",
@@ -170,7 +187,7 @@ export const authOptions: NextAuthOptions = {
       console.log("[next-auth:debug]", code, JSON.stringify(metadata ?? ""));
     },
   },
-  debug: true, // Enable debug logs in production for troubleshooting
+  debug: process.env.NODE_ENV !== "production",
   pages: {
     signIn: "/signin",
     error: "/signin",
