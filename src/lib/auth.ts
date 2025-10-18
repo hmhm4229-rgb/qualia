@@ -42,12 +42,43 @@ export const authOptions: NextAuthOptions = {
       async authorize(creds) {
         const email = (creds?.email || "").toLowerCase().trim();
         const password = creds?.password || "";
-        if (!email || !password) return null;
+
+        console.log("[authorize] START - email:", email, "hasPassword:", !!password);
+
+        if (!email || !password) {
+          console.log("[authorize] FAIL - Missing email or password");
+          return null;
+        }
+
         const user = await prisma.user.findUnique({ where: { email } });
-        if (!user) return null;
+        console.log("[authorize] DB lookup - found:", !!user, "userId:", user?.id, "hasHash:", !!user?.passwordHash);
+
+        if (!user) {
+          console.log("[authorize] FAIL - User not found in database");
+          return null;
+        }
+
+        if (!user.passwordHash) {
+          console.log("[authorize] FAIL - User exists but no passwordHash");
+          return null;
+        }
+
         const ok = await verifyPassword(password, user.passwordHash);
-        if (!ok) return null;
-        return { id: user.id, name: user.name ?? "", email: user.email ?? "", image: user.image ?? null };
+        console.log("[authorize] Password verify result:", ok);
+
+        if (!ok) {
+          console.log("[authorize] FAIL - Password verification failed");
+          return null;
+        }
+
+        const result = {
+          id: user.id,
+          name: user.name ?? "",
+          email: user.email ?? "",
+          image: user.image ?? null
+        };
+        console.log("[authorize] SUCCESS - returning user:", result);
+        return result;
       },
     }),
     GoogleProvider({
