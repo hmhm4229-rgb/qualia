@@ -16,9 +16,9 @@ function required(name: string): string {
 }
 
 export const authOptions: NextAuthOptions = {
-  adapter: PrismaAdapter(prisma) as any,
+  // NOTE: PrismaAdapter と Credentials プロバイダーの同時使用は問題を起こすため
+  // adapter を削除し、jwt のみを使用。OAuth サインインは signIn callback で手動処理
   session: { strategy: "jwt" },
-  // Vercel のカスタムドメイン/プロキシ環境での URL 判定を安定化
   secret: required("NEXTAUTH_SECRET"),
   cookies: {
     sessionToken: {
@@ -41,35 +41,25 @@ export const authOptions: NextAuthOptions = {
         password: { label: "Password", type: "password" },
       },
       async authorize(creds) {
-        console.log("[authorize] Starting credentials check");
         const email = (creds?.email || "").toLowerCase().trim();
         const password = creds?.password || "";
 
-        console.log("[authorize] Email:", email);
-
         if (!email || !password) {
-          console.log("[authorize] Missing email or password");
           return null;
         }
 
         const user = await prisma.user.findUnique({ where: { email } });
-        console.log("[authorize] User found:", !!user, user?.email);
 
         if (!user) {
-          console.log("[authorize] User not found");
           return null;
         }
 
-        console.log("[authorize] Has passwordHash:", !!user.passwordHash);
         const ok = await verifyPassword(password, user.passwordHash);
-        console.log("[authorize] Password verified:", ok);
 
         if (!ok) {
-          console.log("[authorize] Password verification failed");
           return null;
         }
 
-        console.log("[authorize] Success! Returning user:", user.id);
         return {
           id: user.id,
           name: user.name ?? "",
@@ -165,7 +155,7 @@ export const authOptions: NextAuthOptions = {
       console.log("[next-auth:debug]", code, JSON.stringify(metadata ?? ""));
     },
   },
-  debug: true, // 本番でもデバッグログを有効化
+  debug: process.env.NODE_ENV !== "production",
   pages: {
     signIn: "/signin",
     error: "/signin",
