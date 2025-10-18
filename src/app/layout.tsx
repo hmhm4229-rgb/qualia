@@ -1,16 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import { Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
-import Nav from "@/components/Nav";
 import Script from "next/script";
-import SessionProvider from "@/components/SessionProvider";
+import Providers from "./providers";
+import AppShell from "@/components/shell/AppShell";
 import MonitorMount from "@/components/MonitorMount";
 import { cookies } from 'next/headers';
 import { getLocaleFromCookie, t } from '@/lib/i18n';
 import { ThemeProvider } from '@/lib/theme';
 import ServiceWorkerRegister from '@/components/ServiceWorkerRegister';
 import SkipLink from '@/components/SkipLink';
-import AppChrome from '@/components/AppChrome';
 import { ToastHost } from '@/components/Toast';
 
 const noto = Noto_Sans_JP({
@@ -66,16 +65,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <SkipLink />
         <ThemeProvider>
           <ServiceWorkerRegister />
-          <SessionProvider>
-            <Nav />
+          <Providers>
             <MonitorMount />
-            <AppChrome>
-              <main id="main">{children}</main>
-            </AppChrome>
+            <AppShell>
+              {children}
+            </AppShell>
             <ToastHost />
-          </SessionProvider>
+          </Providers>
         </ThemeProvider>
-        <Script src="/eventlog.js" strategy="afterInteractive" />
+        <Script src="/eventlog.js" strategy="afterinteractive" />
       </body>
     </html>
   );
