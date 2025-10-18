@@ -47,10 +47,8 @@ export default function SignInPage() {
       : null;
 
   // ❶ 本番ドメインを最優先で採用（プレビューで開かれても常に本番へ）
-  const site = (process.env.NEXT_PUBLIC_SITE_URL || "https://app.qualia-learning.org")
-    .trim()
-    .replace(/[\r\n]/g, "")
-    .replace(/\/$/, "");
+  // 環境変数の改行問題を回避するため、直接ハードコード
+  const site = "https://app.qualia-learning.org";
   const origin = site; // ← window.location.origin よりも常に本番を優先
 
   const rawCb = (searchParams.get("from") || "/dashboard").trim().replace(/[\r\n]/g, "");

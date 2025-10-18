@@ -71,7 +71,7 @@ export const authOptions: NextAuthOptions = {
           response_type: "code",
           scope: "openid email profile",
           // ★ redirect_uri を明示（Google コンソールのURIと一致させる）
-          redirect_uri: `${process.env.NEXTAUTH_URL?.replace(/\/$/, "")}/api/auth/callback/google`,
+          redirect_uri: `${required("NEXTAUTH_URL").replace(/\/$/, "")}/api/auth/callback/google`,
         },
       },
     }),
@@ -84,7 +84,7 @@ export const authOptions: NextAuthOptions = {
         params: {
           scope: "profile openid email",
           // ★ redirect_uri を明示（LINE Developers の Callback と一致）
-          redirect_uri: `${process.env.NEXTAUTH_URL?.replace(/\/$/, "")}/api/auth/callback/line`,
+          redirect_uri: `${required("NEXTAUTH_URL").replace(/\/$/, "")}/api/auth/callback/line`,
         },
       },
       clientId: required("LINE_CLIENT_ID"),
