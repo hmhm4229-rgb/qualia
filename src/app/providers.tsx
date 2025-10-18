@@ -6,11 +6,7 @@ import { SWRConfig } from "swr";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <SessionProvider
-      refetchOnWindowFocus={false}
-      refetchInterval={0}
-      refetchWhenOffline={false}
-    >
+    <SessionProvider>
       <SWRConfig
         value={{
           fetcher: (url: string) =>
