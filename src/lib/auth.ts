@@ -123,7 +123,7 @@ export const authOptions: NextAuthOptions = {
     async signIn({ user, profile }) {
       // PrismaAdapter handles user creation/update automatically
       // This event is kept for potential future use (e.g., analytics)
-      return true;
+      // Events should not return anything (void type)
     },
   },
   debug: process.env.NEXTAUTH_DEBUG === "true",
