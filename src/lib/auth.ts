@@ -5,33 +5,17 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import { prisma } from "./prisma";
 import { verifyPassword } from "./password";
 
-interface LINEProfile {
-  sub?: string;
-  userId?: string;
-  id?: string;
-  name?: string;
-  display_name?: string;
-  displayName?: string;
-  email?: string;
-  picture?: string;
-  pictureUrl?: string;
-}
-
-function required(name: string, ...fallbacks: string[]): string {
-  const candidates = [name, ...fallbacks];
-  for (const key of candidates) {
-    const value = process.env[key];
-    if (value && value.trim()) {
-      return value.trim().replace(/[\r\n]/g, "");
-    }
+function required(name: string): string {
+  const v = process.env[name];
+  if (!v) {
+    throw new Error(`Missing env: ${name}`);
   }
-  throw new Error(`Missing env: ${candidates.join(" or ")}`);
+  return v.trim().replace(/[\r\n]/g, "");
 }
 
 export const authOptions: NextAuthOptions = {
-  // NOTE: PrismaAdapter と Credentials プロバイダーの同時使用は問題を起こすため
-  // adapter を削除し、jwt のみを使用。OAuth サインインは signIn callback で手動処琁E  session: { strategy: "jwt" },
-  secret: required("NEXTAUTH_SECRET", "AUTH_SECRET"),
+  session: { strategy: "jwt" },
+  secret: required("NEXTAUTH_SECRET"),
   cookies: {
     sessionToken: {
       name: process.env.NODE_ENV === "production"
@@ -53,25 +37,35 @@ export const authOptions: NextAuthOptions = {
         password: { label: "Password", type: "password" },
       },
       async authorize(creds) {
+        console.log("[authorize] Starting credentials check");
         const email = (creds?.email || "").toLowerCase().trim();
         const password = creds?.password || "";
 
+        console.log("[authorize] Email:", email);
+
         if (!email || !password) {
+          console.log("[authorize] Missing email or password");
           return null;
         }
 
         const user = await prisma.user.findUnique({ where: { email } });
+        console.log("[authorize] User found:", !!user, user?.email);
 
         if (!user) {
+          console.log("[authorize] User not found");
           return null;
         }
 
+        console.log("[authorize] Has passwordHash:", !!user.passwordHash);
         const ok = await verifyPassword(password, user.passwordHash);
+        console.log("[authorize] Password verified:", ok);
 
         if (!ok) {
+          console.log("[authorize] Password verification failed");
           return null;
         }
 
+        console.log("[authorize] Success! Returning user:", user.id);
         return {
           id: user.id,
           name: user.name ?? "",
@@ -106,7 +100,7 @@ export const authOptions: NextAuthOptions = {
       clientSecret: required("LINE_CLIENT_SECRET"),
       idToken: true,
       checks: ["pkce", "state"],
-      profile(profile: LINEProfile) {
+      profile(profile: any) {
         const id = profile.sub || profile.userId || profile.id;
         const name = profile.name || profile.display_name || profile.displayName || "LINE User";
         // LINE sometimes doesn't provide email - use fallback
@@ -120,7 +114,7 @@ export const authOptions: NextAuthOptions = {
           image,
         };
       },
-    },
+    } as any,
   ],
   callbacks: {
     async jwt({ token, user }) {
@@ -143,31 +137,21 @@ export const authOptions: NextAuthOptions = {
       return session;
     },
     async signIn({ user, account }) {
-      // Credentials プロバイダーの場合�E何もしなぁE�E��E�既存ユーザー�E�E�E�E      if (account?.provider === "credentials") {
+      if (account?.provider === "credentials") {
         return true;
       }
-
-      // OAuth プロバイダー�E�E�E�Eoogle, LINE�E�E�E��E�E場合、DBにユーザーを作�E/更新
       if (user.email) {
         try {
           await prisma.user.upsert({
             where: { email: user.email },
-            update: {
-              name: user.name,
-              image: user.image,
-            },
-            create: {
-              email: user.email,
-              name: user.name,
-              image: user.image,
-            },
+            update: { name: user.name, image: user.image },
+            create: { email: user.email, name: user.name, image: user.image },
           });
         } catch (error) {
-          console.error("[signIn callback] Error upserting user:", error);
+          console.error("[signIn] Error:", error);
           return false;
         }
       }
-
       return true;
     },
     async redirect({ url, baseUrl }) {
@@ -176,7 +160,15 @@ export const authOptions: NextAuthOptions = {
       return baseUrl;
     },
   },
-  // 失敗�E冁E�E��E�をログに残す�E�E�E�本番トラブルシュート用�E�E�E�E  logger: {
+  events: {
+    async signIn() {
+      // PrismaAdapter handles user creation/update automatically
+      // This event is kept for potential future use (e.g., analytics)
+      // Events should not return anything (void type)
+    },
+  },
+  // 失敗の内容をログに残す（本番トラブルシュート用）
+  logger: {
     error(code, metadata) {
       console.error("[next-auth:error]", code, JSON.stringify(metadata ?? ""));
     },
@@ -187,11 +179,9 @@ export const authOptions: NextAuthOptions = {
       console.log("[next-auth:debug]", code, JSON.stringify(metadata ?? ""));
     },
   },
-  debug: process.env.NODE_ENV !== "production",
+  debug: true, // 本番でもデバッグログを有効化
   pages: {
     signIn: "/signin",
     error: "/signin",
   },
 };
-
-
