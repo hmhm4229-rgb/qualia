@@ -133,18 +133,16 @@ export const authOptions: NextAuthOptions = {
   // 失敗の内容をログに残す（本番トラブルシュート用）
   logger: {
     error(code, metadata) {
-      console.error("[next-auth:error]", code, metadata ?? "");
+      console.error("[next-auth:error]", code, JSON.stringify(metadata ?? ""));
     },
     warn(code) {
       console.warn("[next-auth:warn]", code);
     },
     debug(code, metadata) {
-      if (process.env.NEXTAUTH_DEBUG === "true") {
-        console.log("[next-auth:debug]", code, metadata ?? "");
-      }
+      console.log("[next-auth:debug]", code, JSON.stringify(metadata ?? ""));
     },
   },
-  debug: process.env.NEXTAUTH_DEBUG === "true",
+  debug: true, // 本番でもデバッグログを有効化
   pages: {
     signIn: "/signin",
     error: "/signin",
