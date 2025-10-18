@@ -130,17 +130,39 @@ export const authOptions: NextAuthOptions = {
       };
       return session;
     },
+    async signIn({ user, account, profile }) {
+      // Credentials プロバイダーの場合は何もしない（既存ユーザー）
+      if (account?.provider === "credentials") {
+        return true;
+      }
+
+      // OAuth プロバイダー（Google, LINE）の場合、DBにユーザーを作成/更新
+      if (user.email) {
+        try {
+          await prisma.user.upsert({
+            where: { email: user.email },
+            update: {
+              name: user.name,
+              image: user.image,
+            },
+            create: {
+              email: user.email,
+              name: user.name,
+              image: user.image,
+            },
+          });
+        } catch (error) {
+          console.error("[signIn callback] Error upserting user:", error);
+          return false;
+        }
+      }
+
+      return true;
+    },
     async redirect({ url, baseUrl }) {
       if (url.startsWith(baseUrl)) return url;
       if (url.startsWith("/")) return `${baseUrl}${url}`;
       return baseUrl;
-    },
-  },
-  events: {
-    async signIn() {
-      // PrismaAdapter handles user creation/update automatically
-      // This event is kept for potential future use (e.g., analytics)
-      // Events should not return anything (void type)
     },
   },
   // 失敗の内容をログに残す（本番トラブルシュート用）
