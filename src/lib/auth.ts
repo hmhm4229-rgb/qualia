@@ -15,8 +15,21 @@ function required(name: string): string {
 }
 
 export const authOptions: NextAuthOptions = {
-  // adapter: PrismaAdapter(prisma) as any, // Temporarily disabled for testing
+  adapter: PrismaAdapter(prisma) as any,
   session: { strategy: "jwt" },
+  cookies: {
+    sessionToken: {
+      name: process.env.NODE_ENV === "production"
+        ? "__Secure-next-auth.session-token"
+        : "next-auth.session-token",
+      options: {
+        httpOnly: true,
+        sameSite: "lax",
+        path: "/",
+        secure: process.env.NODE_ENV === "production",
+      },
+    },
+  },
   providers: [
     CredentialsProvider({
       name: "メールアドレスでログイン",
@@ -143,5 +156,9 @@ export const authOptions: NextAuthOptions = {
       }
     },
   },
-  debug: process.env.NODE_ENV === "development",
+  debug: process.env.NEXTAUTH_DEBUG === "true",
+  pages: {
+    signIn: "/signin",
+    error: "/signin",
+  },
 };
