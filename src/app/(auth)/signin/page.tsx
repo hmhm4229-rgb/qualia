@@ -154,26 +154,32 @@ export default function SignInPage() {
 
         {/* OAuth Buttons */}
         <div className="space-y-3">
-          <a
-            href={`/api/auth/signin/google?callbackUrl=${encodeURIComponent(callbackUrl)}`}
-            className="w-full flex items-center justify-center gap-3 rounded-lg bg-white px-4 py-2.5 font-semibold text-black hover:opacity-90 transition-opacity"
-            aria-label="Googleでサインイン"
-            role="button"
-          >
-            <GoogleIcon className="h-5 w-5" />
-            <span>Google でサインイン</span>
-          </a>
+          {/* Google（フォームGET送信で確実に遷移） */}
+          <form action="/api/auth/signin/google" method="GET" className="contents">
+            <input type="hidden" name="callbackUrl" value={callbackUrl} />
+            <button
+              type="submit"
+              className="w-full rounded-lg px-4 py-2.5 font-semibold bg-white text-black hover:opacity-90 transition-opacity flex items-center justify-center gap-3 relative z-50"
+              aria-label="Googleでサインイン"
+            >
+              <GoogleIcon className="h-5 w-5" />
+              <span>Google でサインイン</span>
+            </button>
+          </form>
 
-          <a
-            href={`/api/auth/signin/line?callbackUrl=${encodeURIComponent(callbackUrl)}`}
-            className="w-full flex items-center justify-center gap-3 rounded-lg bg-[#06C755] px-4 py-2.5 font-semibold text-white hover:opacity-90 transition-opacity"
-            style={{ backgroundColor: "#06C755" }}
-            aria-label="LINEでサインイン"
-            role="button"
-          >
-            <LineIcon className="h-5 w-5" />
-            <span>LINE でサインイン</span>
-          </a>
+          {/* LINE（フォームGET送信 + ブランドグリーン固定） */}
+          <form action="/api/auth/signin/line" method="GET" className="contents">
+            <input type="hidden" name="callbackUrl" value={callbackUrl} />
+            <button
+              type="submit"
+              className="w-full rounded-lg px-4 py-2.5 font-semibold text-white hover:opacity-90 transition-opacity flex items-center justify-center gap-3 bg-[#06C755] relative z-50"
+              style={{ backgroundColor: "#06C755" }}
+              aria-label="LINEでサインイン"
+            >
+              <LineIcon className="h-5 w-5" />
+              <span>LINE でサインイン</span>
+            </button>
+          </form>
         </div>
 
         <noscript>
