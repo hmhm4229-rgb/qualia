@@ -5,18 +5,6 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import { prisma } from "./prisma";
 import { verifyPassword } from "./password";
 
-interface LINEProfile {
-  sub?: string;
-  userId?: string;
-  id?: string;
-  name?: string;
-  display_name?: string;
-  displayName?: string;
-  email?: string;
-  picture?: string;
-  pictureUrl?: string;
-}
-
 function required(name: string, ...fallbacks: string[]): string {
   const candidates = [name, ...fallbacks];
   for (const key of candidates) {
@@ -126,14 +114,14 @@ export const authOptions: NextAuthOptions = {
       clientSecret: required("LINE_CLIENT_SECRET"),
       idToken: true,
       checks: ["pkce", "state"],
-      profile(profile: LINEProfile) {
-        const id = profile.sub || profile.userId || profile.id;
+      profile(profile: any) {
+        const id = profile.sub || profile.userId || profile.id || "unknown";
         const name = profile.name || profile.display_name || profile.displayName || "LINE User";
-        const email = profile.email || (id ? `${id}@line.local` : undefined);
+        const email = profile.email || `${id}@line.local`;
         const image = profile.picture || profile.pictureUrl || null;
         return { id, name, email, image };
       },
-    },
+    } as any,
   ],
   callbacks: {
     async jwt({ token, user }) {
