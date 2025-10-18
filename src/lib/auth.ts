@@ -15,7 +15,7 @@ function required(name: string): string {
 }
 
 export const authOptions: NextAuthOptions = {
-  // adapter: PrismaAdapter(prisma) as any, // Disabled for production: Vercel doesn't support SQLite
+  adapter: PrismaAdapter(prisma) as any,
   session: { strategy: "jwt" },
   cookies: {
     sessionToken: {
@@ -137,9 +137,6 @@ export const authOptions: NextAuthOptions = {
   },
   events: {
     async signIn({ user, profile }) {
-      // Skip database updates in production (SQLite not supported on Vercel)
-      if (process.env.NODE_ENV === "production") return;
-
       try {
         const data: { name?: string | null; email?: string | null } = {};
         const p = (profile ?? {}) as any;
