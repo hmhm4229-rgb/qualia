@@ -5,11 +5,7 @@ import { ReactNode } from "react";
 
 export default function SessionProvider({ children }: { children: ReactNode }) {
   return (
-    <NextAuthSessionProvider
-      basePath="/api/auth"
-      refetchInterval={0}
-      refetchOnWindowFocus={true}
-    >
+    <NextAuthSessionProvider>
       {children}
     </NextAuthSessionProvider>
   );
