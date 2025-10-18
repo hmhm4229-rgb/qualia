@@ -23,6 +23,13 @@ yarn-error.log*
 # Misc
 .DS_Store
 
+# Backup files
+*.backup
+*.bak
+*~
+*.swp
+*.swo
+
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
