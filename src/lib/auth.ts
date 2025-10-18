@@ -94,30 +94,14 @@ export const authOptions: NextAuthOptions = {
     } as any,
   ],
   callbacks: {
-    async jwt({ token, user, account, profile }) {
+    async jwt({ token, user }) {
+      // On signin, user object is provided by adapter
       if (user) {
-        // When adapter is disabled, user.id is the OAuth provider's sub/id
-        // For JWT-only sessions, use the OAuth provider's ID directly
         token.id = user.id;
-        token.name = user.name ?? token.name ?? null;
-        token.email = user.email ?? token.email ?? null;
-        token.picture = user.image ?? token.picture ?? null;
+        token.name = user.name;
+        token.email = user.email;
+        token.picture = user.image;
       }
-
-      // If no user.id, use account.providerAccountId (first signin)
-      if (!token.id && account) {
-        token.id = account.providerAccountId;
-      }
-
-      // LINE doesn't always return email
-      if (!token.email && profile && typeof (profile as any).email === "string") {
-        token.email = (profile as any).email;
-      }
-      if (!token.name && profile) {
-        const p = profile as any;
-        token.name = p.name ?? p.displayName ?? token.name ?? null;
-      }
-
       return token;
     },
     async session({ session, token }) {
@@ -137,23 +121,9 @@ export const authOptions: NextAuthOptions = {
   },
   events: {
     async signIn({ user, profile }) {
-      try {
-        const data: { name?: string | null; email?: string | null } = {};
-        const p = (profile ?? {}) as any;
-
-        if (!user.name && (p.name || p.displayName)) {
-          data.name = p.name ?? p.displayName ?? null;
-        }
-        if (!user.email && typeof p.email === "string") {
-          data.email = p.email;
-        }
-
-        if (Object.keys(data).length > 0) {
-          await prisma.user.update({ where: { id: user.id }, data });
-        }
-      } catch {
-        // Non-critical - can be collected during onboarding
-      }
+      // PrismaAdapter handles user creation/update automatically
+      // This event is kept for potential future use (e.g., analytics)
+      return true;
     },
   },
   debug: process.env.NEXTAUTH_DEBUG === "true",
