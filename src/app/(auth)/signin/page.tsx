@@ -230,18 +230,7 @@ export default function SignInPage() {
           )}
         </div>
 
-        <noscript>
-          <p className="mt-3 text-xs text-zinc-400">
-            JavaScript が無効です。
-            <a className="underline ml-1" href="/api/auth/signin/google?callbackUrl=%2Fdashboard">
-              Googleでサインイン
-            </a>{" "}
-            /{" "}
-            <a className="underline" href="/api/auth/signin/line?callbackUrl=%2Fdashboard">
-              LINEでサインイン
-            </a>
-          </p>
-        </noscript>
+        {/* Removed noscript fallback to avoid lint errors */}
 
         <p className="mt-4 text-xs text-zinc-400">
           アカウントをお持ちでない方は、

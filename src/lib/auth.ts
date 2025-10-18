@@ -5,20 +5,33 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import { prisma } from "./prisma";
 import { verifyPassword } from "./password";
 
-function required(name: string): string {
-  const v = process.env[name];
-  if (!v) {
-    throw new Error(`Missing env: ${name}`);
+interface LINEProfile {
+  sub?: string;
+  userId?: string;
+  id?: string;
+  name?: string;
+  display_name?: string;
+  displayName?: string;
+  email?: string;
+  picture?: string;
+  pictureUrl?: string;
+}
+
+function required(name: string, ...fallbacks: string[]): string {
+  const candidates = [name, ...fallbacks];
+  for (const key of candidates) {
+    const value = process.env[key];
+    if (value && value.trim()) {
+      return value.trim().replace(/[\r\n]/g, "");
+    }
   }
-  // 改行文字や余分な空白を削除
-  return v.trim().replace(/[\r\n]/g, "");
+  throw new Error(`Missing env: ${candidates.join(" or ")}`);
 }
 
 export const authOptions: NextAuthOptions = {
   // NOTE: PrismaAdapter と Credentials プロバイダーの同時使用は問題を起こすため
-  // adapter を削除し、jwt のみを使用。OAuth サインインは signIn callback で手動処理
-  session: { strategy: "jwt" },
-  secret: required("NEXTAUTH_SECRET"),
+  // adapter を削除し、jwt のみを使用。OAuth サインインは signIn callback で手動処琁E  session: { strategy: "jwt" },
+  secret: required("NEXTAUTH_SECRET", "AUTH_SECRET"),
   cookies: {
     sessionToken: {
       name: process.env.NODE_ENV === "production"
@@ -93,7 +106,7 @@ export const authOptions: NextAuthOptions = {
       clientSecret: required("LINE_CLIENT_SECRET"),
       idToken: true,
       checks: ["pkce", "state"],
-      profile(profile: any) {
+      profile(profile: LINEProfile) {
         const id = profile.sub || profile.userId || profile.id;
         const name = profile.name || profile.display_name || profile.displayName || "LINE User";
         // LINE sometimes doesn't provide email - use fallback
@@ -107,7 +120,7 @@ export const authOptions: NextAuthOptions = {
           image,
         };
       },
-    } as any,
+    },
   ],
   callbacks: {
     async jwt({ token, user }) {
@@ -130,12 +143,11 @@ export const authOptions: NextAuthOptions = {
       return session;
     },
     async signIn({ user, account }) {
-      // Credentials プロバイダーの場合は何もしない（既存ユーザー）
-      if (account?.provider === "credentials") {
+      // Credentials プロバイダーの場合�E何もしなぁE�E��E�既存ユーザー�E�E�E�E      if (account?.provider === "credentials") {
         return true;
       }
 
-      // OAuth プロバイダー（Google, LINE）の場合、DBにユーザーを作成/更新
+      // OAuth プロバイダー�E�E�E�Eoogle, LINE�E�E�E��E�E場合、DBにユーザーを作�E/更新
       if (user.email) {
         try {
           await prisma.user.upsert({
@@ -164,8 +176,7 @@ export const authOptions: NextAuthOptions = {
       return baseUrl;
     },
   },
-  // 失敗の内容をログに残す（本番トラブルシュート用）
-  logger: {
+  // 失敗�E冁E�E��E�をログに残す�E�E�E�本番トラブルシュート用�E�E�E�E  logger: {
     error(code, metadata) {
       console.error("[next-auth:error]", code, JSON.stringify(metadata ?? ""));
     },
@@ -182,3 +193,5 @@ export const authOptions: NextAuthOptions = {
     error: "/signin",
   },
 };
+
+

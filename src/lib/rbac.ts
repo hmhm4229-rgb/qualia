@@ -29,8 +29,7 @@ export async function ensureAdminByUserId(userId: string) {
     ADMIN_EMAILS.includes(email) ||
     isDevAutoAdmin(email);
   if (!ok) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const err: any = new Error('forbidden');
+    const err = new Error('forbidden') as Error & { status?: number };
     err.status = 403;
     throw err;
   }
