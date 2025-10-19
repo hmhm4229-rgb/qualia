@@ -656,7 +656,7 @@ export default function DrillClient() {
                 const isSelected = selectedChoice === choice.id;
                 const computedTabIndex = selectedChoice ? (isSelected ? 0 : -1) : i === 0 ? 0 : -1;
 
-                // フィードバック後の状態判定                const isCorrect = choice.isCorrect;
+                const isCorrect = choice.isCorrect;
                 const isIncorrect = feedback !== null && isSelected && !choice.isCorrect;
                 const showCorrect = feedback !== null && isCorrect;
 
