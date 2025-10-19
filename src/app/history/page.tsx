@@ -46,7 +46,7 @@ function CsvExportBar() {
             value={from}
             onChange={(e) => setFrom(e.target.value)}
           />
-          <span className="self-center text-xs text-muted-foreground">、E/span>
+          <span className="self-center text-xs text-muted-foreground">〜</span>
           <input
             type="date"
             className="rounded border px-2 py-1"
@@ -66,8 +66,8 @@ function CsvExportBar() {
           >
             <option value="all">全科目</option>
             <option value="law">法令</option>
-            <option value="physchem">物匁E/option>
-            <option value="property_fire">性涁E/option>
+            <option value="physchem">物理</option>
+            <option value="property_fire">性質</option>
           </select>
         </div>
         <div className="text-sm">
@@ -105,7 +105,8 @@ function CsvExportBar() {
         className="block w-full rounded bg-primary text-primary-foreground px-4 py-2 text-sm text-center"
         data-qa="btn-download"
       >
-        CSV出劁E      </a>
+        CSV出力
+      </a>
     </div>
   );
 }
@@ -165,13 +166,13 @@ export default function HistoryPage() {
             <div className="text-sm tabular-nums">
               {it.kind.toUpperCase()} / {it.qualificationCode} / {it.scoreOverall ?? 0}%
             </div>
-            <div className="text-xs text-muted-foreground dark:text-gray-400">{fmtDate(it.endedAt, locale)}</div>
+            <div className="text-xs text-muted-foreground">{fmtDate(it.endedAt, locale)}</div>
           </div>
         ))}
         {items.length === 0 && !loading && (
           <div data-qa="history-item" data-score={0} className="dark:dark-card-default rounded-lg border p-3">
             <div className="text-sm tabular-nums">履歴はまだありません</div>
-            <div className="text-xs text-muted-foreground dark:text-gray-400">問題を解くと履歴が表示されまぁE/div>
+            <div className="text-xs text-muted-foreground">問題を解くと履歴が表示されます。</div>
           </div>
         )}
         <div ref={ref} className="h-10" />

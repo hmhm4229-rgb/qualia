@@ -200,7 +200,7 @@ export default function SignInPage() {
               disabled={loading}
               className="w-full flex items-center justify-center gap-3 px-4 py-3
                 bg-[#06C755] hover:bg-[#05B04A] active:bg-[#049A3E]
-                text-white rounded-lg hover:shadow-md
+                text-foreground rounded-lg hover:shadow-md
                 disabled:opacity-50 disabled:cursor-not-allowed
                 transition-all duration-200 shadow-sm font-medium"
             >
@@ -212,9 +212,9 @@ export default function SignInPage() {
           {/* Footer */}
           <p className="mt-8 text-center text-xs text-muted-foreground leading-relaxed">
             サインインすることで、
-            <a href="/terms" className="underline hover:text-slate-700 dark:hover:text-slate-300 transition-colors">利用規約</a>
+            <a href="/terms" className="underline hover:text-foreground transition-colors">利用規約</a>
             および
-            <a href="/privacy" className="underline hover:text-slate-700 dark:hover:text-slate-300 transition-colors">プライバシーポリシー</a>
+            <a href="/privacy" className="underline hover:text-foreground transition-colors">プライバシーポリシー</a>
             に同意したものとみなします。
           </p>
         </div>

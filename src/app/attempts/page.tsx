@@ -54,7 +54,7 @@ export default function AttemptsPage() {
             <div className="card-body flex items-center justify-between">
               <div>
                 <div className="font-medium">{x.title}</div>
-                <div className="text-xs text-gray-500">{x.date}</div>
+                <div className="text-xs text-muted-foreground">{x.date}</div>
                 <span className="sr-only">{x.tags.join(" ")}</span>
               </div>
               <div className="text-lg font-bold">{x.score} 点</div>

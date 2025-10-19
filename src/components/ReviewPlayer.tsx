@@ -41,7 +41,7 @@ export default function ReviewPlayer({ sessionId }: { sessionId: string }) {
   }, [sessionId, jumpIndex, jumpQ]);
 
   if (!items.length) {
-    return <div className="text-sm text-gray-600 dark:text-gray-400">見直し対象の問題はありません。</div>;
+    return <div className="text-sm text-muted-foreground">見直し対象の問題はありません。</div>;
   }
 
   const q = items[idx];
@@ -50,10 +50,10 @@ export default function ReviewPlayer({ sessionId }: { sessionId: string }) {
 
   return (
     <div data-qa="review-player" className="space-y-4">
-      <div className="text-sm text-gray-600 dark:text-gray-400">
+      <div className="text-sm text-muted-foreground">
         見直し {idx + 1} / {items.length}
         {q?.difficulty ? (
-          <span className="ml-2 text-xs rounded bg-gray-100 px-2 py-0.5">
+          <span className="ml-2 text-xs rounded bg-muted px-2 py-0.5">
             難易度: {q.difficulty}
           </span>
         ) : null}
@@ -64,14 +64,14 @@ export default function ReviewPlayer({ sessionId }: { sessionId: string }) {
         ) : null}
       </div>
 
-      <div className="dark:dark-card-default rounded border p-4 bg-white">
+      <div className="dark:dark-card-default rounded border p-4 bg-card">
         <div className="whitespace-pre-wrap">{q.stem}</div>
         <ul className="mt-3 space-y-2">
           {q.choices.map((c) => (
             <li
               key={c.id}
               className={`rounded border px-3 py-2 ${
-                c.isCorrect ? 'border-green-500 bg-green-50' : 'border-gray-200'
+                c.isCorrect ? 'border-green-500 bg-green-50' : 'border'
               }`}
             >
               <span className="font-medium mr-2">{c.label}.</span>
@@ -90,7 +90,7 @@ export default function ReviewPlayer({ sessionId }: { sessionId: string }) {
         </button>
 
         {showExp && (
-          <div className="dark:dark-card-section mt-2 rounded bg-gray-50 p-3 text-sm text-gray-800">
+          <div className="dark:dark-card-section mt-2 rounded bg-secondary p-3 text-sm text-foreground">
             {q.explanation || '解説はありません。'}
           </div>
         )}

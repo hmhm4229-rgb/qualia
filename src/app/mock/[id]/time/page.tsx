@@ -13,7 +13,7 @@ export default function MockTimePage() {
       {sessionId ? (
         <SectionTimeBars sessionId={sessionId} />
       ) : (
-        <div className="text-sm text-gray-500">セッションIDが見つかりません。</div>
+        <div className="text-sm text-muted-foreground">セッションIDが見つかりません。</div>
       )}
     </main>
   );

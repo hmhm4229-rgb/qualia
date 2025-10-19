@@ -23,7 +23,7 @@ export default function MockPage() {
     })();
   }, []);
 
-  // タイマ�E
+  // タイマー
   useEffect(() => {
     if (!left) return;
     const t = setInterval(() => setLeft(x => Math.max(0, x - 1)), 1000);
@@ -42,7 +42,7 @@ export default function MockPage() {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
     });
     setBusy(false);
-    if (!res.ok) { alert('提�Eに失敗しました'); return; }
+    if (!res.ok) { alert('提出に失敗しました'); return; }
     r.push(`/mock/result/${sid}`);
   }
 
@@ -51,19 +51,19 @@ export default function MockPage() {
 
   return (
     <main data-page="mock" className="mx-auto max-w-5xl px-4 md:px-6 py-6">
-      {/* 2カラム�E�左=本斁E 右=タイマ�E。親に overflow を付けなぁE��E*/}
+      {/* 2カラム（左=本文, 右=タイマー。親に overflow を付けない）*/}
       <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-4 items-start">
-        {/* 左�E�タイトル�E�E��チE*/}
+        {/* 左：タイトルと進捗 */}
         <div>
-          <h1 className="text-2xl font-bold text-white">模試�E�Eitems.length}問！E/h1>
+          <h1 className="text-2xl font-bold text-foreground">模試（{items.length}問）</h1>
           <div className="q-subtle mt-1">進捗：{answered} / {items.length}</div>
         </div>
 
-        {/* 右�E�タイマ�Eピル�E�ECは sticky、モバイルは fixed�E�E*/}
+        {/* 右：タイマーピル（PCは sticky、モバイルは fixed）*/}
         <aside className="md:col-start-2 md:row-span-2 not-prose">
-          {/* モバイル�E�Emd�E�：fixed で右上表示 */}
+          {/* モバイル（md未満）：fixed で右上表示 */}
           <div className="md:hidden fixed top-3 right-3 z-40">
-            <div className={`q-pill !text-slate-900 [&_*]:!text-slate-900 !opacity-100 ${left < 300 ? 'bg-red-100 border-red-300' : ''}`} data-qa="timer">
+            <div className={`q-pill !text-foreground [&_*]:!text-foreground !opacity-100 ${left < 300 ? 'bg-red-100 border-red-300' : ''}`} data-qa="timer">
               <span>残り</span>
               <strong className="font-semibold">
                 {mm}:{ss}
@@ -71,10 +71,10 @@ export default function MockPage() {
             </div>
           </div>
 
-          {/* PC�E�Ed+�E�：sticky */}
+          {/* PC（md+以上）：sticky */}
           <div className="hidden md:block">
             <div className="sticky top-6 z-30">
-              <div className={`q-pill !text-slate-900 [&_*]:!text-slate-900 !opacity-100 ${left < 300 ? 'bg-red-100 border-red-300' : ''}`} data-qa="timer-desktop">
+              <div className={`q-pill !text-foreground [&_*]:!text-foreground !opacity-100 ${left < 300 ? 'bg-red-100 border-red-300' : ''}`} data-qa="timer-desktop">
                 <span>残り</span>
                 <strong className="font-semibold">
                   {mm}:{ss}
@@ -85,11 +85,11 @@ export default function MockPage() {
         </aside>
       </div>
 
-      {/* 問題リスチE*/}
+      {/* 問題リスト */}
       <ol className="space-y-4 mt-6">
         {items.map((it, idx) => (
           <li key={it.id} className="rounded border p-4">
-            <div className="text-xs text-gray-500 mb-1">Q{idx + 1} [{it.subjectKey}]</div>
+            <div className="text-xs text-muted-foreground mb-1">Q{idx + 1} [{it.subjectKey}]</div>
             <div className="">{it.stem}</div>
             <ul className="mt-2 grid md:grid-cols-2 gap-2">
               {it.choices.map(c => (
@@ -107,7 +107,7 @@ export default function MockPage() {
         ))}
       </ol>
 
-      {/* 提�Eボタン�E��Eージ最下部 */}
+      {/* 提出ボタン（ページ最下部） */}
       <div className="mt-8 mb-12 flex justify-end">
         <button
           className="q-btn disabled:opacity-50"
@@ -115,7 +115,7 @@ export default function MockPage() {
           disabled={busy}
           data-qa="btn-submit"
         >
-          提�Eする
+          提出する
         </button>
       </div>
     </main>

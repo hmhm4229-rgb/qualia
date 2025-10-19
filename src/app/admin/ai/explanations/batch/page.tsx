@@ -107,7 +107,7 @@ export default function BatchExplainPage(){
                 </tr>
               );
             })}
-            {items.length===0 && <tr><td className="p-3 text-gray-600" colSpan={3}>承認待ちのドラフトはありません。</td></tr>}
+            {items.length===0 && <tr><td className="p-3 text-muted-foreground" colSpan={3}>承認待ちのドラフトはありません。</td></tr>}
           </tbody>
         </table>
       </section>

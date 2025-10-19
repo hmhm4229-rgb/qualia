@@ -31,7 +31,7 @@ export default function AdminUsersPage(){
       <h1 className="text-lg font-semibold">Users & Roles</h1>
       <div className="rounded border overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-gray-50 text-gray-600">
+          <thead className="bg-secondary text-muted-foreground">
             <tr>
               <th className="p-2 text-left">作成</th>
               <th className="p-2 text-left">メール</th>
@@ -60,11 +60,11 @@ export default function AdminUsersPage(){
                 </td>
               </tr>
             ))}
-            {rows.length===0 && <tr><td className="p-2 text-sm text-gray-600" colSpan={5}>ユーザーなし</td></tr>}
+            {rows.length===0 && <tr><td className="p-2 text-sm text-muted-foreground" colSpan={5}>ユーザーなし</td></tr>}
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-gray-500">※ 自分を user に変更する操作は保護されています。</p>
+      <p className="text-xs text-muted-foreground">※ 自分を user に変更する操作は保護されています。</p>
     </main>
   );
 }

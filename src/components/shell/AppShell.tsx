@@ -38,7 +38,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   if (isAuthless) return <>{children}</>;
 
   return (
-    <div className="min-h-screen bg-[#0b0f17] text-zinc-50">
+    <div className="min-h-screen bg-[#0b0f17] text-foreground">
       {!online && (
         <div className="fixed top-0 inset-x-0 z-[80] text-center text-xs bg-amber-100 text-amber-900 py-1">
           オフラインです。回答はキューに保存され、回線復帰後に自動送信されます。
@@ -52,7 +52,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       >
         {children}
       </main>
-      <footer className="mt-12 border-t border-white/5 py-8 text-center text-xs text-zinc-400">
+      <footer className="mt-12 border-t border-white/5 py-8 text-center text-xs text-muted-foreground">
         © {new Date().getFullYear()} Qualia
       </footer>
       {withBottom && <BottomNav />}

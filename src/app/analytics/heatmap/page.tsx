@@ -14,7 +14,7 @@ export default function HeatmapPage() {
     <main data-page="analytics-heatmap" className="mx-auto max-w-screen-xl p-6 space-y-4">
       <h1 className="text-xl font-semibold">弱点タグのヒートマップ</h1>
       {!data || data.tags.length===0 ? (
-        <div className="text-sm text-gray-500">まだデータがありません。ドリルに回答すると表示されます。</div>
+        <div className="text-sm text-muted-foreground">まだデータがありません。ドリルに回答すると表示されます。</div>
       ) : (
         <HeatmapGrid subjects={data.subjects} tags={data.tags} matrix={data.matrix} />
       )}

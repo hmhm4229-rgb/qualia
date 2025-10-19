@@ -25,7 +25,7 @@ const STORAGE_KEY = "qualia.onboarding.v1";
 
 const SUBJECT_LABEL: Record<Subject, string> = {
   law: "法令",
-  physchem: "物琁E��学",
+  physchem: "物理・化学",
   property_fire: "性質・消火",
 };
 
@@ -138,7 +138,7 @@ function RoadmapCard(){
         <div className="text-sm font-medium text-muted-foreground">試験日まで</div>
         <div className="text-xl font-semibold dark:dark-num-emphasis">{daysToExam} 日</div>
       </div>
-      <a href="/roadmap" className="rounded border px-3 py-2 text-sm dark:bg-white dark:bg-opacity-10 dark:hover:bg-opacity-15">ロード�EチE�E</a>
+      <a href="/roadmap" className="rounded border px-3 py-2 text-sm dark:bg-card dark:bg-opacity-10 dark:hover:bg-opacity-15">ロードマップ</a>
     </section>
   );
 }
@@ -155,13 +155,13 @@ function PlanCard(){
     <div className="dark:dark-card-default rounded border p-4" data-qa="plan-card">
       <div className="text-sm text-muted-foreground">現在のプラン</div>
       <div className="mt-2 flex flex-wrap items-center gap-2 not-prose">
-        {plan === 'pro' && <div className="stat-pill !text-foreground [&_*]:!text-foreground !opacity-100"><span className="stat-pill-strong">Pro</span><span>�E�無制限！E/span></div>}
-        {plan === 'light' && <div className="stat-pill !text-foreground [&_*]:!text-foreground !opacity-100"><span className="stat-pill-strong">Light</span><span>�E�E日100問！E/span></div>}
-        {plan === 'free' && <div className="stat-pill !text-foreground [&_*]:!text-foreground !opacity-100"><span className="stat-pill-strong">Free</span><span>�E�E日10問！E/span></div>}
+        {plan === 'pro' && <div className="stat-pill !text-foreground [&_*]:!text-foreground !opacity-100"><span className="stat-pill-strong">Pro</span><span>（無制限）</span></div>}
+        {plan === 'light' && <div className="stat-pill !text-foreground [&_*]:!text-foreground !opacity-100"><span className="stat-pill-strong">Light</span><span>（1日100問）</span></div>}
+        {plan === 'free' && <div className="stat-pill !text-foreground [&_*]:!text-foreground !opacity-100"><span className="stat-pill-strong">Free</span><span>（1日10問）</span></div>}
         {plan === 'loading' && <div className="stat-pill !text-foreground [&_*]:!text-foreground !opacity-100"><span>読込中...</span></div>}
         {me?.role === 'admin' && <span className="rounded bg-foreground text-background px-2 py-0.5 text-xs">ADMIN</span>}
       </div>
-      {plan !== 'pro' && plan !== 'loading' && <a href="/pricing" className="mt-2 inline-block rounded bg-primary text-primary-foreground px-3 py-1 text-sm">アチE�EグレーチE/a>}
+      {plan !== 'pro' && plan !== 'loading' && <a href="/pricing" className="mt-2 inline-block rounded bg-primary text-primary-foreground px-3 py-1 text-sm">アップグレード</a>}
     </div>
   );
 }
@@ -175,26 +175,26 @@ function OnboardingCard(){
   if (needs) {
     return (
       <div className="callout dark:dark-card-glass rounded-2xl p-6" data-qa="ob-card">
-        <p className="font-semibold text-foreground">まず�E受験日と1日目標を設定しましょぁE/p>
-        <a href="/onboarding" className="inline-block mt-3 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 text-sm font-medium">設定すめE/a>
+        <p className="font-semibold text-foreground">まず、受験日と1日目標を設定しましょう。</p>
+        <a href="/onboarding" className="inline-block mt-3 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 text-sm font-medium">設定する</a>
       </div>
     );
   }
 
   return (
     <div className="dark:dark-card-default rounded border p-4" data-qa="ob-card">
-      <div className="text-sm text-gray-600 dark:text-gray-400">受験日: {me.examDate ? new Date(me.examDate).toLocaleDateString('ja-JP') : ' E}</div>
+      <div className="text-sm text-muted-foreground">受験日: {me.examDate ? new Date(me.examDate).toLocaleDateString('ja-JP') : ' E}</div>
       <div className="text-lg font-semibold mt-1">試験まで {typeof me.daysLeft==='number' ? `残り ${me.daysLeft} 日` : ' E} </div>
       <div className="mt-2 flex flex-wrap gap-2 not-prose">
-        <div className="stat-pill !text-slate-900 [&_*]:!text-slate-900 !opacity-100">
-          <span>今日の回答！E/span>
+        <div className="stat-pill !text-foreground [&_*]:!text-foreground !opacity-100">
+          <span>今日の回答</span>
           <strong className="stat-pill-strong">{me.answersToday ?? 0}</strong>
           <span>件</span>
         </div>
-        <div className="stat-pill !text-slate-900 [&_*]:!text-slate-900 !opacity-100">
-          <span>目標！E/span>
+        <div className="stat-pill !text-foreground [&_*]:!text-foreground !opacity-100">
+          <span>目標</span>
           <strong className="stat-pill-strong">{me.dailyTargetMinutes ?? 0}</strong>
-          <span>刁E/span>
+          <span>分</span>
         </div>
       </div>
       <a href="/onboarding" className="inline-block mt-2 rounded border px-3 py-1 text-sm">目標を変更</a>
@@ -214,18 +214,19 @@ function SummaryCards() {
   if (!me || !stats) return null;
 
   const today = me.answersToday ?? 0;
-  const target = me.dailyTargetMinutes ?? 20; // 仮: 1刁E1啁E  const last14 = stats.perDay?.map(x => x.answers) ?? [];
+  const target = me.dailyTargetMinutes ?? 20; // 仮: 1分1問
+  const last14 = stats.perDay?.map(x => x.answers) ?? [];
   const yesterday = stats.perDay?.slice(-2, -1)[0]?.answers ?? 0;
 
   return (
     <section className="grid md:grid-cols-3 gap-4 mt-4" data-qa="summary-cards">
-      {/* 今日の進捁E*/}
+      {/* 今日の進捗 */}
       <div className="dark:dark-card-default rounded border p-4 flex items-center gap-4">
         <div className="text-primary">
           <ProgressRing value={today} max={Math.max(1, target)} />
         </div>
         <div className="text-sm space-y-1">
-          <div className="text-muted-foreground">今日の回筁E/div>
+          <div className="text-muted-foreground">今日の回答</div>
           <div className="not-prose">
             <div className="stat-pill !text-foreground [&_*]:!text-foreground !opacity-100">
               <strong className="stat-pill-strong">{today}</strong>
@@ -233,27 +234,27 @@ function SummaryCards() {
               <strong className="stat-pill-strong">{target}</strong>
             </div>
           </div>
-          <div className="text-xs text-muted-foreground">昨日�E�{yesterday} 件</div>
+          <div className="text-xs text-muted-foreground">昨日は {yesterday} 件</div>
         </div>
       </div>
 
-      {/* 14日スパ�Eクライン */}
+      {/* 14日スパークライン */}
       <div className="dark:dark-card-section rounded border p-4">
         <div className="flex items-baseline justify-between">
-          <div className="text-sm text-muted-foreground">直迁E4日の回答数</div>
-          <div className="text-sm tabular-nums dark:dark-num-emphasis">7日計！Eb>{stats.total7}</b></div>
+          <div className="text-sm text-muted-foreground">直近14日の回答数</div>
+          <div className="text-sm tabular-nums dark:dark-num-emphasis">7日計: <b>{stats.total7}</b></div>
         </div>
         <div className="mt-2 text-primary">
           <Sparkline data={last14} />
         </div>
-        <div className="mt-1 text-xs text-muted-foreground">�E�EST雁E��！E/div>
+        <div className="mt-1 text-xs text-muted-foreground">（最新が右）</div>
       </div>
 
       {/* 連続日数 */}
       <div className="dark:dark-card-default rounded border p-4" data-qa="badge-streak">
         <div className="text-sm text-muted-foreground">連続学習日数</div>
         <div className="text-2xl font-semibold tabular-nums dark:dark-num-emphasis" data-qa="streak-days">{me?.streakDays ?? 0} 日</div>
-        {(me?.streakDays ?? 0) >= 3 ? <div className="mt-1 text-xs text-emerald-700">ぁE��ペ�Eス�E�E/div> : <div className="mt-1 text-xs text-muted-foreground">まず�E3日継続を目持E��ぁE/div>}
+        {(me?.streakDays ?? 0) >= 3 ? <div className="mt-1 text-xs text-emerald-700">いいペース！</div> : <div className="mt-1 text-xs text-muted-foreground">まず、3日継続を目指そう！</div>}
       </div>
     </section>
   );
@@ -276,8 +277,8 @@ function WeaknessCard() {
   if (!data.totalAnswers || (data.topSubjects?.length || 0) === 0) {
     return (
       <div className="dark:dark-card-default rounded border p-4" data-qa="weakness-empty">
-        <div className="text-sm text-gray-600 dark:text-gray-400">チE�Eタはまだありません</div>
-        <a className="inline-block mt-2 rounded bg-primary text-primary-foreground px-3 py-1 text-sm" href="/drill">最初�Eドリルを開姁E/a>
+        <div className="text-sm text-muted-foreground">データはまだありません</div>
+        <a className="inline-block mt-2 rounded bg-primary text-primary-foreground px-3 py-1 text-sm" href="/drill">最初のドリルを開始</a>
       </div>
     );
   }
@@ -285,15 +286,15 @@ function WeaknessCard() {
   return (
     <div className="dark:dark-card-default rounded border p-4" data-qa="weakness-card">
       <div className="flex items-center justify-between">
-        <div className="text-sm text-gray-600 dark:text-gray-400">弱点トッチE�E�直近{data.totalAnswers}問！E/div>
-        <a href="/drill?wrongFirst=1" className="text-xs underline">すべての誤答を練翁E/a>
+        <div className="text-sm text-muted-foreground">弱点トップ3（直近{data.totalAnswers}問）</div>
+        <a href="/drill?wrongFirst=1" className="text-xs underline">すべての誤答を練習</a>
       </div>
       <div className="mt-3 grid sm:grid-cols-3 gap-3">
         {(data.topSubjects || []).map((s) => (
           <div key={s.key} className="dark:dark-card-section rounded border p-3">
             <div className="text-sm"><SubjectName value={s.name} /></div>
             <div className={`text-lg font-semibold tabular-nums dark:dark-num-emphasis ${s.pct < 40 ? 'text-red-600 dark:text-red-400' : ''}`}>{s.pct}%</div>
-            <div className="text-xs text-gray-500">({s.correct}/{s.total})</div>
+            <div className="text-xs text-muted-foreground">({s.correct}/{s.total})</div>
             <button
               className="mt-2 inline-block rounded bg-primary text-primary-foreground px-3 py-1 text-xs"
               data-qa={`cta-${s.key}`}
@@ -302,22 +303,23 @@ function WeaknessCard() {
                 window.location.href = `/drill?subject=${s.key}&wrongFirst=1`;
               }}
             >
-              弱点を練翁E            </button>
+              弱点を練習
+            </button>
           </div>
         ))}
       </div>
 
       {Array.isArray(data.topTags) && data.topTags.length > 0 && (
         <div className="mt-3">
-          <div className="text-xs text-gray-600">弱点タグ:</div>
+          <div className="text-xs text-muted-foreground">弱点タグ:</div>
           <div className="mt-1 flex flex-wrap gap-2">
             {data.topTags.map((t) => (
               <a key={t.tag}
-                className="rounded-full border px-2 py-0.5 text-xs hover:bg-gray-50"
+                className="rounded-full border px-2 py-0.5 text-xs hover:bg-muted"
                 href={`/drill?tags=${encodeURIComponent(t.tag)}&wrongFirst=1`}
                 data-qa={`tag-${t.tag}`}
               >
-                #{t.tag} (誤筁E{t.wrong}/{t.total})
+                #{t.tag} (誤答: {t.wrong}/{t.total})
               </a>
             ))}
           </div>
@@ -352,13 +354,13 @@ function SrsTile() {
   return (
     <a
       href="/flashcards/today"
-      className="block dark:dark-card-default rounded border p-4 transition hover:bg-gray-50 dark:hover:bg-opacity-0"
+      className="block dark:dark-card-default rounded border p-4 transition hover:bg-muted dark:hover:bg-opacity-0"
       data-qa="tile-srs"
       onClick={() => track('cta:open_flashcards', { from: 'dashboard' })}
     >
-      <div className="text-sm text-gray-500 dark:text-gray-400">今日のカーチE/div>
+      <div className="text-sm text-muted-foreground dark:text-muted-foreground">今日のカード</div>
       <div className="text-2xl font-semibold tabular-nums dark:dark-num-emphasis">{count}</div>
-      <div className="mt-1 text-xs text-primary">開姁E/div>
+      <div className="mt-1 text-xs text-primary">開始</div>
     </a>
   );
 }
@@ -447,7 +449,7 @@ export default function DashboardPage() {
         <div className="flex items-center justify-center min-h-screen">
           <div className="text-center">
             <div className="text-lg font-medium">読み込み中...</div>
-            <div className="text-sm text-gray-500 mt-2">認証状態を確認してぁE��ぁE/div>
+            <div className="text-sm text-muted-foreground mt-2">認証状態を確認しています。</div>
           </div>
         </div>
       </main>
@@ -466,7 +468,7 @@ export default function DashboardPage() {
   return (
     <main data-page="dashboard" className="mx-auto max-w-screen-lg space-y-6 p-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">ダチE��ュボ�EチE/h1>
+        <h1 className="text-xl font-semibold">ダッシュボード</h1>
         <Bell />
       </div>
       <UsageCapBanner />
@@ -487,25 +489,26 @@ export default function DashboardPage() {
       </section>
 
       <section className="dark:dark-card-section space-y-2 rounded-lg border p-4">
-        <h2 className="font-medium">学習設宁E/h2>
-        <div className="text-xs text-gray-600 dark:text-gray-400">
+        <h2 className="font-medium">学習設定</h2>
+        <div className="text-xs text-muted-foreground">
           <span data-qa="user-email">{session?.user?.email ?? ""}</span>
         </div>
-        <div className="text-xs text-gray-600 dark:text-gray-400">
+        <div className="text-xs text-muted-foreground">
           総ループ数 <span data-qa="loop-count" className="tabular-nums dark:dark-num-emphasis">{loopCount}</span>
         </div>
-        <div className="text-sm text-gray-600 dark:text-gray-400">
+        <div className="text-sm text-muted-foreground">
           1日の学習時間{" "}
           <span data-qa="goal-minutes-val" className="font-medium tabular-nums dark:dark-num-emphasis">
             {goalMinutes}
-          </span> 刁E        </div>
-        <div className="text-sm text-gray-600 dark:text-gray-400">
-          受験日: <span className="font-medium dark:text-white">{examDate || "--"}</span>
+          </span> 分
+        </div>
+        <div className="text-sm text-muted-foreground">
+          受験日: <span className="font-medium dark:text-foreground">{examDate || "--"}</span>
         </div>
       </section>
 
-      <section aria-label="弱点トッチE" className="dark:dark-card-section rounded-lg border p-4">
-        <h2 className="font-medium">弱点トッチE</h2>
+      <section aria-label="弱点トップ3" className="dark:dark-card-section rounded-lg border p-4">
+        <h2 className="font-medium">弱点トップ3</h2>
         <div data-qa="weakness-top3" className="mt-2 grid gap-2">
           {weak.map((w, i) => (
             <div
@@ -520,7 +523,7 @@ export default function DashboardPage() {
               <span className="text-sm tabular-nums dark:dark-num-emphasis">{w.score}%</span>
             </div>
           ))}
-          {weak.length === 0 && <div className="text-sm text-gray-500">チE�Eタはまだありません</div>}
+          {weak.length === 0 && <div className="text-sm text-muted-foreground">データはまだありません</div>}
         </div>
         <a
           data-qa="weakness-cta"

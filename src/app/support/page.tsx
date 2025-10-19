@@ -42,10 +42,10 @@ export default function SupportPage(){
           {faq.map(x=>(
             <li key={x.id} className="py-2">
               <div className="font-medium">{x.q}</div>
-              <div className="text-sm text-gray-600 dark:text-gray-400 mt-1">{x.a}</div>
+              <div className="text-sm text-muted-foreground mt-1">{x.a}</div>
             </li>
           ))}
-          {faq.length===0 && <li className="text-sm text-gray-600 dark:text-gray-400">準備中です、E/li>}
+          {faq.length===0 && <li className="text-sm text-muted-foreground">準備中です、E/li>}
         </ul>
       </section>
 
@@ -72,7 +72,7 @@ export default function SupportPage(){
       <section className="dark:dark-card-default rounded border p-4">
         <div className="text-sm font-medium mb-2">あなた�E問い合わせ履歴</div>
         <table className="w-full text-sm">
-          <thead className="text-gray-500"><tr><th className="text-left p-2">作�E日晁E/th><th className="text-left p-2">件吁E/th><th className="text-right p-2">状慁E/th></tr></thead>
+          <thead className="text-muted-foreground"><tr><th className="text-left p-2">作�E日晁E/th><th className="text-left p-2">件吁E/th><th className="text-right p-2">状慁E/th></tr></thead>
         <tbody>
           {tickets.map(t=>(
             <tr key={t.id} className="border-t">
@@ -81,7 +81,7 @@ export default function SupportPage(){
               <td className="p-2 text-right">{t.status}</td>
             </tr>
           ))}
-          {tickets.length===0 && <tr><td className="p-2 text-sm text-gray-600 dark:text-gray-400" colSpan={3}>まだ問い合わせ�Eありません</td></tr>}
+          {tickets.length===0 && <tr><td className="p-2 text-sm text-muted-foreground" colSpan={3}>まだ問い合わせ�Eありません</td></tr>}
         </tbody>
         </table>
       </section>

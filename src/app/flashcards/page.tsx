@@ -84,16 +84,16 @@ export default function FlashcardsPage() {
   if (forbidden) {
     return (
       <main className="p-6">
-        <PlanGate title="フラチE��ュカード�E有料機�EでぁE message="Light/Pro でご利用ぁE��だけます、E />
+        <PlanGate title="フラッシュカードは有料機能です" message="Light/Pro でご利用いただけます。" />
       </main>
     );
   }
 
   return (
     <main data-page="flashcards" className="mx-auto max-w-screen-md p-6 space-y-4">
-      <h1 className="text-lg font-semibold">フラチE��ュカーチE/h1>
+      <h1 className="text-lg font-semibold">フラッシュカード</h1>
       <div className="dark:dark-card-default rounded border p-3 flex items-center justify-between">
-        <div className="text-sm text-gray-600 dark:text-gray-400">期日カーチE/div>
+        <div className="text-sm text-muted-foreground">期日カード</div>
         <div className="text-lg font-semibold tabular-nums" data-qa="due-count">
           {dueCount}
         </div>
@@ -102,9 +102,9 @@ export default function FlashcardsPage() {
       {allDone ? (
         <div className="dark:dark-card-default rounded border p-6 text-center">
           <div className="text-lg font-medium" data-qa="done">
-            本日のカード�Eありません 🎉
+            本日のカードはありません 🎉
           </div>
-          <div className="mt-2 text-sm text-gray-600 dark:text-gray-400">ドリルで間違えた問題�E自動でここに入ります、E/div>
+          <div className="mt-2 text-sm text-muted-foreground">ドリルで間違えた問題が自動でここに入ります。</div>
           <a className="mt-4 inline-block rounded border px-3 py-2 text-sm" href="/drill">
             ドリルへ
           </a>
@@ -117,7 +117,7 @@ export default function FlashcardsPage() {
         </div>
       ) : (
         <section className="dark:dark-card-default rounded border p-4">
-          <div className="mb-1 text-xs text-gray-500 dark:text-gray-400">
+          <div className="mb-1 text-xs text-muted-foreground">
             [{current.subjectKey}] slug: {current.slug}
           </div>
           <div className="whitespace-pre-wrap text-base" data-qa="card-question">
@@ -140,8 +140,8 @@ export default function FlashcardsPage() {
           ) : (
             <div className="mt-4 space-y-3" data-qa="answer-area">
               {current.explanation && (
-                <div className="dark:dark-card-section rounded bg-gray-50 p-3">
-                  <div className="text-sm text-gray-600 dark:text-gray-400">解説</div>
+                <div className="dark:dark-card-section rounded bg-muted p-3">
+                  <div className="text-sm text-muted-foreground">解説</div>
                   <div className="mt-1">{current.explanation}</div>
                 </div>
               )}
@@ -164,8 +164,8 @@ export default function FlashcardsPage() {
             </div>
           )}
 
-          <div className="mt-3 text-xs text-gray-500 dark:text-gray-400" data-qa="card-progress">
-            カーチE{idx + 1} / {cards.length}
+          <div className="mt-3 text-xs text-muted-foreground" data-qa="card-progress">
+            カード {idx + 1} / {cards.length}
           </div>
         </section>
       )}

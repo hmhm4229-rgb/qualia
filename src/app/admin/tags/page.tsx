@@ -88,11 +88,11 @@ export default function TagsAdminPage() {
       </div>
 
       {!rows.length ? (
-        <div className="text-sm text-gray-500">タグがありません。</div>
+        <div className="text-sm text-muted-foreground">タグがありません。</div>
       ) : (
         <div className="rounded border overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-gray-50">
+            <thead className="bg-secondary">
               <tr>
                 <th className="text-left p-2">タグ</th>
                 <th className="text-right p-2">件数</th>
@@ -105,7 +105,7 @@ export default function TagsAdminPage() {
                 <tr key={r.tag} className="border-t">
                   <td className="p-2">{r.tag}</td>
                   <td className="p-2 text-right tabular-nums">{r.count}</td>
-                  <td className="p-2 text-right text-xs text-gray-600">
+                  <td className="p-2 text-right text-xs text-muted-foreground">
                     {Object.entries(r.by).map(([k, v]) => (
                       <span key={k} className="ml-2">
                         {k}:{v}

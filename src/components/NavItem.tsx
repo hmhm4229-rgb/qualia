@@ -25,16 +25,16 @@ export function NavItem({
       onClick={onClick}
       className={clsx(
         "group flex items-center gap-3 rounded-xl px-3 py-2",
-        // ベ�Eス�E�読みめE��ぁE��ントラスチE        "text-slate-200 hover:text-slate-50",
-        // hover/active は白にしなぁE��ダーク面で視認性UP�E�E        "bg-transparent hover:bg-slate-800/70 active:bg-slate-700",
-        // キーボ�Eド操作�E可視化
+        // ベ�Eス�E�読みめE��ぁE��ントラスチE        "text-muted-foreground hover:text-foreground",
+        // hover/active は白にしなぁE��ダーク面で視認性UP�E�E        "bg-transparent hover:bg-muted active:bg-muted",
+        // キーボ�Eド操作�E可視化
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-        // 現在ペ�Eジ
-        active && "bg-slate-800 ring-1 ring-ring text-slate-50"
+        // 現在ペ�Eジ
+        active && "bg-muted ring-1 ring-ring text-foreground"
       )}
     >
       {Icon && (
-        <Icon className="size-4 text-slate-400 group-hover:text-slate-300" />
+        <Icon className="size-4 text-muted-foreground group-hover:text-foreground" />
       )}
       <span className="truncate">{children}</span>
     </Link>

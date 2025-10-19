@@ -31,22 +31,22 @@ export default function KpiPage() {
 
       <section className="grid md:grid-cols-3 gap-4">
         <div className="rounded border p-4">
-          <div className="text-sm text-gray-600">TTFD p50（中央値）</div>
+          <div className="text-sm text-muted-foreground">TTFD p50（中央値）</div>
           <div className="text-3xl font-bold tabular-nums">
             {data.ttfd?.overall?.p50 ?? 0}s
           </div>
-          <div className="text-xs text-gray-500">
+          <div className="text-xs text-muted-foreground">
             サンプル {data.ttfd?.overall?.count ?? 0}
           </div>
         </div>
         <div className="rounded border p-4">
-          <div className="text-sm text-gray-600">TTFD p95</div>
+          <div className="text-sm text-muted-foreground">TTFD p95</div>
           <div className="text-3xl font-bold tabular-nums">
             {data.ttfd?.overall?.p95 ?? 0}s
           </div>
         </div>
         <div className="rounded border p-4">
-          <div className="text-sm text-gray-600">目標（≤30s）達成</div>
+          <div className="text-sm text-muted-foreground">目標（≤30s）達成</div>
           <div
             className={`text-2xl font-semibold ${
               (data.ttfd?.overall?.p50 ?? 999) <= 30
@@ -61,8 +61,8 @@ export default function KpiPage() {
 
       <section className="rounded border p-4">
         <div className="flex items-center justify-between">
-          <div className="text-sm text-gray-600">TTFD 日次 p50（直近14日）</div>
-          <div className="text-xs text-gray-500">小さいほど良い</div>
+          <div className="text-sm text-muted-foreground">TTFD 日次 p50（直近14日）</div>
+          <div className="text-xs text-muted-foreground">小さいほど良い</div>
         </div>
         <div className="mt-2 text-primary">
           <Sparkline data={spark} />
@@ -70,10 +70,10 @@ export default function KpiPage() {
       </section>
 
       <section className="rounded border p-4">
-        <div className="text-sm text-gray-600 mb-2">CTA クリック数（直近7日）</div>
+        <div className="text-sm text-muted-foreground mb-2">CTA クリック数（直近7日）</div>
         <table className="w-full text-sm">
           <thead>
-            <tr className="text-left text-gray-500">
+            <tr className="text-left text-muted-foreground">
               <th>イベント</th>
               <th>回数</th>
             </tr>

@@ -83,22 +83,23 @@ export default function FlashcardsTodayPage() {
 
   return (
     <main data-page="flashcards-today" className="mx-auto max-w-screen-sm space-y-4 p-6">
-      <h1 className="text-xl font-semibold">今日めE���E�ERS�E�E/h1>
-      <div className="text-sm text-gray-600 dark:text-gray-400">
+      <h1 className="text-xl font-semibold">今日のSRS復習</h1>
+      <div className="text-sm text-muted-foreground">
         本日の残り:{' '}
         <span data-qa="due-count" className="font-medium tabular-nums">
           {totalDue}
         </span>{' '}
-        极E      </div>
+        枚
+      </div>
 
       {!current ? (
-        <div className="dark:dark-card-default rounded border p-4 text-sm text-gray-500 dark:text-gray-400">今日はもうありません。おつかれさま�E�E/div>
+        <div className="dark:dark-card-default rounded border p-4 text-sm text-muted-foreground">今日はもうありません。おつかれさまでした！</div>
       ) : (
-        <div className="dark:dark-card-default rounded border bg-white p-4">
-          <div className="mb-2 text-xs text-gray-500 dark:text-gray-400">
+        <div className="dark:dark-card-default rounded border bg-card p-4">
+          <div className="mb-2 text-xs text-muted-foreground">
             {index + 1} / {items.length}
           </div>
-          <div className="whitespace-pre-wrap text-sm">{current.stem || '(問題文なぁE'}</div>
+          <div className="whitespace-pre-wrap text-sm">{current.stem || '(問題文なし)'}</div>
 
           {!showAnswer ? (
             <button
@@ -111,7 +112,7 @@ export default function FlashcardsTodayPage() {
             </button>
           ) : (
             <>
-              <div className="dark:dark-card-section mt-3 rounded bg-gray-50 p-3 text-sm">
+              <div className="dark:dark-card-section mt-3 rounded bg-secondary p-3 text-sm">
                 {current.explanation ?? '解説はありません'}
               </div>
               <div className="mt-3 flex gap-2">

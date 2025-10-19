@@ -15,7 +15,7 @@ export default function HeatmapGrid({ subjects, tags, matrix }:{
           <tr>
             <th className="text-left text-sm px-2 py-1">タグ＼科目</th>
             {subjects.map(s=>(
-              <th key={s} className="text-xs text-gray-600 px-2 py-1">{s}</th>
+              <th key={s} className="text-xs text-muted-foreground px-2 py-1">{s}</th>
             ))}
           </tr>
         </thead>
@@ -50,7 +50,7 @@ export default function HeatmapGrid({ subjects, tags, matrix }:{
           ))}
         </tbody>
       </table>
-      <div className="mt-2 text-xs text-gray-600">色は「弱点度(=100-正答率)」に比例（赤いほど弱い）。</div>
+      <div className="mt-2 text-xs text-muted-foreground">色は「弱点度(=100-正答率)」に比例（赤いほど弱い）。</div>
     </div>
   );
 }

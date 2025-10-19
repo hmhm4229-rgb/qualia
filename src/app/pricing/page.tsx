@@ -52,7 +52,7 @@ export default function PricingPage() {
         <div className="dark:dark-card-glass rounded border p-3 text-sm" data-qa="current-plan">
           現在のプラン: <strong>{me.plan}</strong> ({me.status})
           {me.currentPeriodEnd && (
-            <span className="ml-2 text-muted-foreground dark:text-gray-400">
+            <span className="ml-2 text-muted-foreground">
               次回更新日 {new Date(me.currentPeriodEnd).toLocaleDateString('ja-JP')}
             </span>
           )}
@@ -69,7 +69,7 @@ export default function PricingPage() {
               <div className="text-lg font-semibold">{plan.name}</div>
               <div className="mt-1 text-2xl font-bold tabular-nums">
                 ¥{plan.priceJpy}
-                <span className="text-sm font-normal"> / 朁E/span>
+                <span className="text-sm font-normal"> / 月</span>
               </div>
               <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
                 {plan.features.map((feature) => (

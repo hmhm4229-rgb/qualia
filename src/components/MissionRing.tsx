@@ -30,7 +30,7 @@ export default function MissionRing({ label, value, target, qa }: MissionRingPro
       <div className="text-sm tabular-nums">
         {value}/{target}
       </div>
-      <div className="text-xs text-gray-600">{label}</div>
+      <div className="text-xs text-muted-foreground">{label}</div>
     </div>
   );
 }

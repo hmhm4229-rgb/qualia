@@ -43,7 +43,7 @@ export default async function ResultPage({ searchParams }: { searchParams: Promi
                 >
                   <h2 className="text-base">{SUBJECT_LABELS[k]}</h2>
                   <p className="mt-1 text-3xl tabular-nums">{val}%</p>
-                  {isBad && <p className="mt-1 text-sm">40%未満�E�要復習！E/p>}
+                  {isBad && <p className="mt-1 text-sm">40%未満：要復習</p>}
                 </section>
               );
             })}
@@ -68,7 +68,7 @@ export default async function ResultPage({ searchParams }: { searchParams: Promi
                 弱点ドリルへ
               </Link>
             ) : (
-              <p className="text-sm text-muted-foreground">全科目クリアです。次の模試に進みましょぁE��E/p>
+              <p className="text-sm text-muted-foreground">全科目クリアです。次の模試に進みましょう！</p>
             )}
             {sessionId && (
               <Link
@@ -76,7 +76,8 @@ export default async function ResultPage({ searchParams }: { searchParams: Promi
                 data-qa="cta-review"
                 className="inline-flex rounded-lg border border-primary text-primary px-4 py-2"
               >
-                間違えた問題だけ復翁E              </Link>
+                間違えた問題だけ復習
+              </Link>
             )}
           </div>
         </CardContent>

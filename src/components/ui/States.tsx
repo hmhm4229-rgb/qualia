@@ -10,7 +10,7 @@ export function SkeletonCard() {
 export function Empty({ title = "データがありません", hint }: { title?: string; hint?: string }) {
   return (
     <div className="q-card p-6 text-center">
-      <div className="text-slate-300">{title}</div>
+      <div className="text-muted-foreground">{title}</div>
       {hint && <div className="q-subtle mt-1">{hint}</div>}
     </div>
   );

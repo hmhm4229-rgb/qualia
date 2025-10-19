@@ -66,7 +66,7 @@ export default function DrillHotkeys({ enabled = true }: Props) {
   if (!help) return null;
 
   return (
-    <div className="fixed inset-x-2 bottom-2 z-40 rounded-xl border bg-white/95 shadow p-3 text-sm">
+    <div className="fixed inset-x-2 bottom-2 z-40 rounded-xl border bg-card/95 shadow p-3 text-sm">
       <b>ショートカット</b>：
       <span className="ml-2">1–4  / A–D：選択</span>
       <span className="ml-2">Enter：回答/次へ</span>

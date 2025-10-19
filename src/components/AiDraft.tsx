@@ -88,22 +88,22 @@ export default function AiDraft({ questionId, chosenLabel, userId }: AiDraftProp
       <div className="font-semibold text-blue-900 dark:text-blue-100 mb-2">
         🤖 AI解説（ドラフト）
       </div>
-      <div className="text-gray-800 dark:text-gray-200 whitespace-pre-wrap mb-3">
+      <div className="text-foreground whitespace-pre-wrap mb-3">
         {draft}
       </div>
       <div className="flex items-center gap-2 text-xs">
-        <span className="text-gray-600 dark:text-gray-400">役に立ちましたか？</span>
+        <span className="text-muted-foreground">役に立ちましたか？</span>
         {!feedbackGiven ? (
           <>
             <button
-              className="rounded bg-green-600 text-white px-2 py-1 min-h-[32px] hover:bg-green-700 disabled:opacity-50"
+              className="rounded bg-green-600 text-foreground px-2 py-1 min-h-[32px] hover:bg-green-700 disabled:opacity-50"
               onClick={() => submitFeedback(5)}
               data-qa="feedback-helpful"
             >
               役に立った
             </button>
             <button
-              className="rounded bg-gray-400 text-white px-2 py-1 min-h-[32px] hover:bg-secondary0 disabled:opacity-50"
+              className="rounded bg-muted text-foreground px-2 py-1 min-h-[32px] hover:bg-secondary0 disabled:opacity-50"
               onClick={() => submitFeedback(2)}
               data-qa="feedback-not-helpful"
             >

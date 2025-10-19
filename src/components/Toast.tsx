@@ -54,8 +54,8 @@ export function ToastHost() {
 }
 
 function getBgClass(kind: ToastKind): string {
-  if (kind === 'ok') return 'bg-emerald-600 text-white';
-  if (kind === 'warn') return 'bg-amber-500 text-white';
-  if (kind === 'err') return 'bg-red-600 text-white';
+  if (kind === 'ok') return 'bg-emerald-600 text-foreground';
+  if (kind === 'warn') return 'bg-amber-500 text-foreground';
+  if (kind === 'err') return 'bg-red-600 text-foreground';
   return 'bg-muted text-foreground';
 }

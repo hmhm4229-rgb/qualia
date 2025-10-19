@@ -105,7 +105,7 @@ export default function Nav() {
             <Link
               data-qa="nav-login"
               href="/signin"
-              className="hidden sm:inline-block rounded border border-slate-700 px-2 py-1 text-sm min-h-[44px] flex items-center text-slate-50 hover:bg-slate-800"
+              className="hidden sm:inline-block rounded border border px-2 py-1 text-sm min-h-[44px] flex items-center text-foreground hover:bg-muted"
             >
               {locale === 'ja' ? '繝ｭ繧ｰ繧､繝ｳ' : 'Login'}
             </Link>

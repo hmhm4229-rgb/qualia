@@ -13,7 +13,7 @@ function Pill({ href, children, active }: { href: string; children: React.ReactN
       href={href}
       className={[
         "rounded-full px-3 py-1.5 text-sm font-medium transition",
-        active ? "bg-white/10 text-white" : "text-zinc-300 hover:text-white hover:bg-white/5",
+        active ? "bg-card/10 text-foreground" : "text-muted-foreground hover:text-foreground hover:bg-card/5",
       ].join(" ")}
     >
       {children}
@@ -35,7 +35,7 @@ export default function TopNav() {
     <div className="relative">
       <button
         onClick={() => setOpen(open === id ? null : id)}
-        className="rounded-full px-3 py-1.5 text-sm font-medium text-zinc-300 hover:bg-white/5 hover:text-white"
+        className="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-card/5 hover:text-foreground"
         aria-expanded={open === id}
       >
         {label}
@@ -49,7 +49,7 @@ export default function TopNav() {
   );
 
   const Item = ({ href, label }: { href: string; label: string }) => (
-    <Link href={href} className="block rounded-lg px-3 py-2 text-sm text-zinc-200 hover:bg-white/10" onClick={() => setOpen(null)}>
+    <Link href={href} className="block rounded-lg px-3 py-2 text-sm text-foreground hover:bg-card/10" onClick={() => setOpen(null)}>
       {label}
     </Link>
   );
@@ -69,7 +69,7 @@ export default function TopNav() {
             <Drop id="admin" label="管理" items={<>
               <Item href="/admin/ai/explanations" label="AI解説" />
               <Item href="/admin/ai/explanations/batch" label="AI一括（ドラフト）" />
-              <div className="mx-2 my-1 h-px bg-white/10" />
+              <div className="mx-2 my-1 h-px bg-card/10" />
               <Item href="/users" label="ユーザー管理" />
               <Item href="/settings" label="設定" />
             </>} />
@@ -83,17 +83,17 @@ export default function TopNav() {
             <div className="relative">
               <button
                 onClick={() => setOpen(open === "user" ? null : "user")}
-                className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-zinc-200 hover:bg-white/10"
+                className="rounded-full border border-white/10 bg-card/5 px-3 py-1.5 text-sm text-foreground hover:bg-card/10"
                 aria-expanded={open === "user"}
               >
                 アカウント
               </button>
               {open === "user" && (
                 <div className="absolute right-0 mt-2 w-56 rounded-xl border border-white/10 bg-[#0f1420] p-1 text-sm shadow-lg">
-                  <div className="px-3 py-2 text-zinc-400">{data.user.email ?? "未設定"}</div>
+                  <div className="px-3 py-2 text-muted-foreground">{data.user.email ?? "未設定"}</div>
                   <Item href="/settings" label="設定" />
                   <Item href="/support" label="ヘルプ" />
-                  <div className="mx-2 my-1 h-px bg-white/10" />
+                  <div className="mx-2 my-1 h-px bg-card/10" />
                   <Item href="/dashboard?lang=en" label="EN / 日本語" />
                   <button onClick={() => signOut()} className="mt-1 block w-full rounded-lg px-3 py-2 text-left text-red-300 hover:bg-red-500/10">
                     ログアウト

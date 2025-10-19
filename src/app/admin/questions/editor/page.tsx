@@ -221,7 +221,7 @@ export default function EditorPage(){
             <option value="physchem">物理・化学</option>
             <option value="property_fire">性質・消火</option>
           </select>
-          <label className="text-xs text-gray-600">件数
+          <label className="text-xs text-muted-foreground">件数
             <select className="ml-1 rounded border px-2 py-1 text-sm" value={pageSize} onChange={e=>setPageSize(Number(e.target.value))} data-qa="sel-pagesize">
               <option value="20">20</option>
               <option value="30">30</option>
@@ -229,7 +229,7 @@ export default function EditorPage(){
               <option value="100">100</option>
             </select>
           </label>
-          <div className="text-xs text-gray-600">合計 <span className="tabular-nums">{total}</span> 件</div>
+          <div className="text-xs text-muted-foreground">合計 <span className="tabular-nums">{total}</span> 件</div>
           <button className="ml-auto rounded border px-3 py-1 text-sm" onClick={newForm} data-qa="btn-new">新規</button>
         </div>
         <div className="rounded border overflow-auto max-h-[60vh]">
@@ -245,7 +245,7 @@ export default function EditorPage(){
                   <td className="p-2 truncate cursor-pointer" onClick={()=>pickRow(r)}>{r.stem}</td>
                   <td className="p-2 text-xs text-muted-foreground cursor-pointer" onClick={()=>pickRow(r)}>{new Date(r.updatedAt).toLocaleString('ja-JP')}</td>
                   <td className="p-2 text-right">
-                    <button className="rounded border px-2 py-1 text-xs hover:bg-gray-100" onClick={(e)=>{ e.stopPropagation(); setDetailId(r.id); }} data-qa="btn-detail">詳細</button>
+                    <button className="rounded border px-2 py-1 text-xs hover:bg-muted" onClick={(e)=>{ e.stopPropagation(); setDetailId(r.id); }} data-qa="btn-detail">詳細</button>
                   </td>
                 </tr>
               ))}
@@ -273,10 +273,10 @@ export default function EditorPage(){
           {!showPreview ? (
             <div className="space-y-2">
               <div className="grid grid-cols-2 gap-2">
-                <label className="text-xs text-gray-600">slug
+                <label className="text-xs text-muted-foreground">slug
                   <input className="mt-1 w-full rounded border px-2 py-1 text-sm font-mono" value={form.slug} onChange={e=>setForm({...form, slug:e.target.value})} data-qa="in-slug" />
                 </label>
-                <label className="text-xs text-gray-600">科目
+                <label className="text-xs text-muted-foreground">科目
                   <select className="mt-1 w-full rounded border px-2 py-1 text-sm" value={form.subjectKey} onChange={e=>setForm({...form, subjectKey: e.target.value as 'law'|'physchem'|'property_fire'})} data-qa="in-subject">
                     <option value="law">法令</option>
                     <option value="physchem">物理・化学</option>
@@ -285,22 +285,22 @@ export default function EditorPage(){
                 </label>
               </div>
 
-              <label className="text-xs text-gray-600 block">本文
+              <label className="text-xs text-muted-foreground block">本文
                 <textarea className="mt-1 w-full rounded border p-2 text-sm h-28" value={form.stem} onChange={e=>setForm({...form, stem:e.target.value})} data-qa="in-stem" />
               </label>
 
-              <label className="text-xs text-gray-600 block">解説
+              <label className="text-xs text-muted-foreground block">解説
                 <textarea className="mt-1 w-full rounded border p-2 text-sm h-24" value={form.explanation} onChange={e=>setForm({...form, explanation:e.target.value})} data-qa="in-expl" />
               </label>
 
               <div className="flex gap-3 items-center">
-                <label className="text-xs text-gray-600">難易度
+                <label className="text-xs text-muted-foreground">難易度
                   <input type="number" min={1} max={5} className="ml-1 w-16 rounded border px-2 py-1 text-sm" value={form.difficulty||2} onChange={e=>setForm({...form, difficulty:Number(e.target.value)})} data-qa="in-diff"/>
                 </label>
-                <div className="text-xs text-gray-600">タグ</div>
+                <div className="text-xs text-muted-foreground">タグ</div>
                 <div className="flex flex-wrap gap-1">
                   {(form.tags||[]).map(t=>(
-                    <span key={t} className="inline-flex items-center gap-1 rounded-full bg-gray-100 border px-2 py-0.5 text-xs">
+                    <span key={t} className="inline-flex items-center gap-1 rounded-full bg-muted border px-2 py-0.5 text-xs">
                       {t}<button onClick={()=>removeTag(t)} aria-label="remove">×</button>
                     </span>
                   ))}
@@ -328,25 +328,25 @@ export default function EditorPage(){
 
               <div className="flex items-center gap-2">
                 <button className="rounded bg-primary text-primary-foreground px-4 py-2 disabled:opacity-50" onClick={save} disabled={!valid || busy} data-qa="btn-save">{busy?'保存中…':'保存'}</button>
-                {msg && <span className="text-sm text-gray-600" data-qa="save-msg">{msg}</span>}
+                {msg && <span className="text-sm text-muted-foreground" data-qa="save-msg">{msg}</span>}
                 {!valid && <span className="text-xs text-red-600">slug/本文/正解1つ は必須です</span>}
               </div>
             </div>
           ) : (
             <div className="space-y-2" data-qa="preview">
-              <div className="text-sm text-gray-600">プレビュー</div>
+              <div className="text-sm text-muted-foreground">プレビュー</div>
               <div className="rounded border p-4">
                 <div className="text-xs text-muted-foreground mb-1">[{form.subjectKey}] slug: {form.slug} / 難易度{form.difficulty||2}</div>
-                <div className="mb-3">{form.stem || <span className="text-gray-400">（本文なし）</span>}</div>
+                <div className="mb-3">{form.stem || <span className="text-muted-foreground">（本文なし）</span>}</div>
                 <ul className="space-y-2">
                   {form.choices.map(c=>(
                     <li key={c.label} className={`rounded border p-2 ${c.isCorrect?'border-green-300 bg-green-50':''}`}>
-                      <b>{c.label}.</b> {c.text||<span className="text-gray-400">（空）</span>}
+                      <b>{c.label}.</b> {c.text||<span className="text-muted-foreground">（空）</span>}
                       {c.isCorrect && <span className="ml-2 text-xs text-green-700">正解</span>}
                     </li>
                   ))}
                 </ul>
-                {form.explanation && <div className="mt-3 text-sm text-gray-700"><b>解説：</b>{form.explanation}</div>}
+                {form.explanation && <div className="mt-3 text-sm text-foreground"><b>解説：</b>{form.explanation}</div>}
                 {(form.tags||[]).length>0 && (
                   <div className="mt-2 text-xs text-muted-foreground">タグ： {form.tags?.join(', ')}</div>
                 )}

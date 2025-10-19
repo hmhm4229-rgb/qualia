@@ -48,7 +48,7 @@ export default function MissionWidget() {
       <div id="today-mission" className="text-sm font-medium mb-2">今日のミッション</div>
       <div className="grid sm:grid-cols-3 gap-3">
         <div className="rounded border p-3">
-          <div className="text-xs text-muted-foreground dark:text-gray-400">質問数�E�目標！E/div>
+          <div className="text-xs text-muted-foreground">質問数�E�目標！E/div>
           <div className="flex items-center gap-2 mt-1">
             <input type="number" min={5} max={100} value={q} onChange={e=>setQ(Number(e.target.value))}
               className="w-24 rounded border px-2 py-1" data-qa="input-questions" />
@@ -57,7 +57,7 @@ export default function MissionWidget() {
           </div>
         </div>
         <div className="rounded border p-3">
-          <div className="text-xs text-muted-foreground dark:text-gray-400">学習時間（�E�E�E/div>
+          <div className="text-xs text-muted-foreground">学習時間（�E�E�E/div>
           <div className="flex items-center gap-2 mt-1">
             <input type="number" min={5} max={120} value={m} onChange={e=>setM(Number(e.target.value))}
               className="w-24 rounded border px-2 py-1" data-qa="input-minutes" />
@@ -66,11 +66,11 @@ export default function MissionWidget() {
           </div>
         </div>
         <div className="rounded border p-3">
-          <div className="text-xs text-muted-foreground dark:text-gray-400 mb-1">提案理由</div>
-          <ul className="text-xs text-gray-700 list-disc pl-4">
+          <div className="text-xs text-muted-foreground mb-1">提案理由</div>
+          <ul className="text-xs text-foreground list-disc pl-4">
             {(reco?.reasons||[]).map((r:string,i:number)=><li key={i}>{r}</li>)}
           </ul>
-          <div className="text-[11px] text-muted-foreground dark:text-gray-400 mt-1">プラン�E�{reco?.plan} / 上限�E�{reco?.limit}啁E/div>
+          <div className="text-[11px] text-muted-foreground mt-1">プラン�E�{reco?.plan} / 上限�E�{reco?.limit}啁E/div>
         </div>
       </div>
       <div className="mt-3 flex gap-2">

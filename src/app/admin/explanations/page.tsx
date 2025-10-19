@@ -90,7 +90,7 @@ export default function AdminExplanationsPage() {
 
       <TableWrap>
         <table className="w-full text-sm border-collapse">
-          <thead className="bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-300">
+          <thead className="bg-secondary text-muted-foreground">
             <tr>
               <th className="p-2 text-left border">作成日時</th>
               <th className="p-2 text-left border">問題</th>
@@ -109,13 +109,13 @@ export default function AdminExplanationsPage() {
                   <div className="max-w-[300px] truncate" title={d.question.stem}>
                     {d.question.stem}
                   </div>
-                  <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                  <div className="text-xs text-muted-foreground mt-1">
                     {d.question.slug}
                   </div>
                 </td>
                 <td className="p-2 border">
                   <div className="font-semibold">{d.chosenLabel}</div>
-                  <div className="text-xs text-gray-600 dark:text-gray-400">
+                  <div className="text-xs text-muted-foreground">
                     {d.question.choices.find(c => c.label === d.chosenLabel)?.text}
                   </div>
                 </td>
@@ -126,37 +126,37 @@ export default function AdminExplanationsPage() {
                 </td>
                 <td className="p-2 border text-xs">
                   {d.sourceModel || '-'}
-                  {d.tokens && <div className="text-gray-500">({d.tokens} tokens)</div>}
+                  {d.tokens && <div className="text-muted-foreground">({d.tokens} tokens)</div>}
                 </td>
                 <td className="p-2 border text-center">
                   {d.avgRating !== null ? (
                     <div>
                       <div className="font-semibold">{d.avgRating.toFixed(1)}</div>
-                      <div className="text-xs text-gray-500">({d.feedbackCount}件)</div>
+                      <div className="text-xs text-muted-foreground">({d.feedbackCount}件)</div>
                     </div>
                   ) : (
-                    <span className="text-gray-400">-</span>
+                    <span className="text-muted-foreground">-</span>
                   )}
                 </td>
                 <td className="p-2 border text-right space-x-1">
                   {status === 'pending' && (
                     <>
                       <button
-                        className="rounded bg-green-600 text-white px-2 py-1 text-xs min-h-[44px] disabled:opacity-50"
+                        className="rounded bg-green-600 text-foreground px-2 py-1 text-xs min-h-[44px] disabled:opacity-50"
                         disabled={busyId === d.id}
                         onClick={() => review(d.id, 'approve')}
                       >
                         承認
                       </button>
                       <button
-                        className="rounded bg-yellow-600 text-white px-2 py-1 text-xs min-h-[44px] disabled:opacity-50"
+                        className="rounded bg-yellow-600 text-foreground px-2 py-1 text-xs min-h-[44px] disabled:opacity-50"
                         disabled={busyId === d.id}
                         onClick={() => review(d.id, 'reject')}
                       >
                         却下
                       </button>
                       <button
-                        className="rounded bg-red-600 text-white px-2 py-1 text-xs min-h-[44px] disabled:opacity-50"
+                        className="rounded bg-red-600 text-foreground px-2 py-1 text-xs min-h-[44px] disabled:opacity-50"
                         disabled={busyId === d.id}
                         onClick={() => review(d.id, 'spam')}
                       >
@@ -169,7 +169,7 @@ export default function AdminExplanationsPage() {
             ))}
             {drafts.length === 0 && (
               <tr>
-                <td className="p-2 text-sm text-gray-600 dark:text-gray-400 border" colSpan={7}>
+                <td className="p-2 text-sm text-muted-foreground border" colSpan={7}>
                   ドラフトなし
                 </td>
               </tr>

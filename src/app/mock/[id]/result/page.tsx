@@ -36,12 +36,12 @@ export default function MockResultPage() {
     <main data-page="mock-result" className="mx-auto max-w-screen-md p-6 space-y-4">
       <h1 className="text-lg font-semibold">模試の結果</h1>
       <div className="rounded border p-4">
-        <div className="text-sm text-gray-500">総合スコア</div>
+        <div className="text-sm text-muted-foreground">総合スコア</div>
         <div className="text-3xl font-bold tabular-nums">{overall}%</div>
       </div>
 
       <section className="rounded border p-4">
-        <div className="text-sm text-gray-500 mb-2">科目別</div>
+        <div className="text-sm text-muted-foreground mb-2">科目別</div>
         <ul className="space-y-3">
           {rows.map(r => {
             const over = r.percent >= 40;
@@ -51,14 +51,14 @@ export default function MockResultPage() {
                   <div className="font-medium">{r.name}</div>
                   <div className={`tabular-nums font-semibold ${over ? '' : 'text-red-700'}`}>{r.percent}%</div>
                 </div>
-                <div className="mt-2 h-3 w-full rounded bg-gray-100 relative overflow-hidden" aria-label={`${r.name}のスコア`}>
+                <div className="mt-2 h-3 w-full rounded bg-muted relative overflow-hidden" aria-label={`${r.name}のスコア`}>
                   <div className={`${over ? 'bg-indigo-500' : 'bg-red-500'} h-3`} style={{ width: `${Math.min(100, Math.max(0, r.percent))}%` }} />
                 </div>
-                <div className="mt-1 text-xs text-gray-600 tabular-nums">{r.correct}/{r.answered} 正解</div>
+                <div className="mt-1 text-xs text-muted-foreground tabular-nums">{r.correct}/{r.answered} 正解</div>
                 {!over && (
                   <div className="mt-2">
                     <a
-                      className="inline-block rounded bg-red-600 text-white px-3 py-1 text-sm"
+                      className="inline-block rounded bg-red-600 text-foreground px-3 py-1 text-sm"
                       href={`/drill?subject=${encodeURIComponent(r.key)}`}
                       data-qa={`cta-weak-${r.key}`}
                     >弱点ドリルへ</a>
@@ -73,7 +73,7 @@ export default function MockResultPage() {
 
       {flagged?.length ? (
         <div className="text-sm">
-          <span className="text-gray-500 mr-2">足切り科目：</span>
+          <span className="text-muted-foreground mr-2">足切り科目：</span>
           {flagged.map(s => (
             <span key={s} className="inline-block rounded-full bg-red-100 text-red-700 px-2 py-0.5 text-xs mr-1">
               {subjectName(s as SubjectKey)}

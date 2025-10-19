@@ -34,7 +34,7 @@ export default function AdminSupportPage(){
       </div>
       <div className="rounded border overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-gray-50 text-gray-600"><tr><th className="p-2 text-left">作成</th><th className="p-2 text-left">メール</th><th className="p-2 text-left">件名</th><th className="p-2 text-left">内容</th><th className="p-2 text-right">操作</th></tr></thead>
+          <thead className="bg-secondary text-muted-foreground"><tr><th className="p-2 text-left">作成</th><th className="p-2 text-left">メール</th><th className="p-2 text-left">件名</th><th className="p-2 text-left">内容</th><th className="p-2 text-right">操作</th></tr></thead>
           <tbody>
             {rows.map(r=>(
               <tr key={r.id} className="border-t align-top">
@@ -49,7 +49,7 @@ export default function AdminSupportPage(){
                 </td>
               </tr>
             ))}
-            {rows.length===0 && <tr><td className="p-2 text-sm text-gray-600" colSpan={5}>チケットなし</td></tr>}
+            {rows.length===0 && <tr><td className="p-2 text-sm text-muted-foreground" colSpan={5}>チケットなし</td></tr>}
           </tbody>
         </table>
       </div>

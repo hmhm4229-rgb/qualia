@@ -81,7 +81,7 @@ function FiltersBar() {
   return (
     <div className="dark:dark-card-section rounded border p-3 space-y-2" data-qa="drill-filters">
       <div className="flex flex-wrap gap-2 items-center">
-        <label className="text-sm dark:text-gray-400 drill-pill-sub">賁E��</label>
+        <label className="text-sm dark:text-muted-foreground drill-pill-sub">賁E��</label>
         <select
           className="dark:drill-select form-field rounded border px-2 py-1 text-sm"
           value={exam}
@@ -92,7 +92,7 @@ function FiltersBar() {
           ))}
         </select>
 
-        <label className="text-sm ml-2 dark:text-gray-400 drill-pill-sub">科目</label>
+        <label className="text-sm ml-2 dark:text-muted-foreground drill-pill-sub">科目</label>
         <select
           className="dark:drill-select form-field rounded border px-2 py-1 text-sm"
           value={subject}
@@ -103,7 +103,7 @@ function FiltersBar() {
           ))}
         </select>
 
-        <label className="text-sm ml-2 dark:text-gray-400 drill-pill-sub">除外タグ�E�カンマ区刁E���E�E/label>
+        <label className="text-sm ml-2 dark:text-muted-foreground drill-pill-sub">除外タグ（カンマ区切り）</label>
         <input
           className="dark:drill-input rounded border px-2 py-1 text-sm w-56"
           placeholder="引火点, 危険等紁E
@@ -119,7 +119,7 @@ function FiltersBar() {
           <input type="checkbox" checked={preferWrong} onChange={e => setPreferWrong(e.target.checked)} /> 誤答優允E        </label>
         <label className="inline-flex items-center gap-1">
           <input type="checkbox" checked={wrongFirst} onChange={e => setWrongFirst(e.target.checked)} /> 誤答優先シーチE        </label>
-        <label className="inline-flex items-center gap-1 dark:text-gray-400 drill-pill-sub">
+        <label className="inline-flex items-center gap-1 dark:text-muted-foreground drill-pill-sub">
           期間
           <select className="dark:drill-select rounded border px-2 py-1" value={period} onChange={e => setPeriod(e.target.value)}>
             <option value="0">制限なぁE/option>
@@ -153,7 +153,7 @@ function QuotaModal({ onClose }:{ onClose:()=>void }) {
       <div className="relative w-full max-w-md dark:dark-card-default rounded-2xl bg-card p-5 shadow-xl">
         <PlanGate title="本日の上限に達しました" message="無料�Eランは1日10問までです。アチE�Eグレードで上限なく学習できます、E />
         <div className="mt-3 text-right">
-          <button className="text-sm text-gray-600 dark:text-gray-400" onClick={onClose}>閉じめE/button>
+          <button className="text-sm text-muted-foreground dark:text-muted-foreground" onClick={onClose}>閉じめE/button>
         </div>
       </div>
     </div>
@@ -233,12 +233,12 @@ function PresetsBar() {
   return (
     <div className="dark:dark-card-section rounded border p-3 space-y-2" data-qa="presets-bar">
       <div className="flex flex-wrap gap-2 items-center">
-        <label className="text-sm font-medium dark:text-gray-400">プリセチE��</label>
+        <label className="text-sm font-medium dark:text-muted-foreground">プリセチE��</label>
         {presets.map((preset) => (
-          <div key={preset.id} className="inline-flex items-center gap-1 dark:drill-filter-chip rounded bg-gray-100 px-2 py-1 text-sm">
+          <div key={preset.id} className="inline-flex items-center gap-1 dark:drill-filter-chip rounded bg-muted px-2 py-1 text-sm">
             <button
               type="button"
-              className="hover:underline dark:text-white"
+              className="hover:underline dark:text-foreground"
               data-qa={`preset-${preset.name}`}
               onClick={() => applyPreset(preset)}
             >
@@ -616,7 +616,7 @@ export default function DrillClient() {
             <span>タグ: {tag}</span>
             <button
               type="button"
-              className="rounded px-2 py-0.5 hover:bg-indigo-100"
+              className="rounded px-2 py-0.5 hover:bg-muted"
               onClick={clearTag}
             >
               解除
@@ -625,14 +625,14 @@ export default function DrillClient() {
         )}
 
         {!currentQuestion ? (
-          <p className="text-sm text-gray-600 dark:text-gray-400">読み込み中…</p>
+          <p className="text-sm text-muted-foreground dark:text-muted-foreground">読み込み中…</p>
         ) : (
           <section className="dark:dark-card-default rounded-lg border p-4">
             <h2 id={questionTitleId} className="font-medium" data-qa="question-title">
               <span>{currentQuestion.stem}</span>
               {typeof currentQuestion.difficulty === 'number' && (
                 <span
-                  className="ml-2 inline-flex items-center rounded-lg bg-gray-100 px-3 py-1 text-xs font-bold whitespace-nowrap min-w-[56px] justify-center dark:bg-transparent dark:drill-difficulty-badge"
+                  className="ml-2 inline-flex items-center rounded-lg bg-muted px-3 py-1 text-xs font-bold whitespace-nowrap min-w-[56px] justify-center dark:bg-transparent dark:drill-difficulty-badge"
                   data-qa="q-diff"
                 >
                   {currentQuestion.difficulty === 1 && '初紁E}

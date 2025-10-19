@@ -59,7 +59,7 @@ export default function TagsPage(){
                 <td className="p-2">
                   <input className="w-full rounded border px-2 py-1" value={it.displayName} onChange={e=>setName(idx, e.target.value)} />
                 </td>
-                <td className="p-2 text-xs text-gray-600">{it.canonicalTag}</td>
+                <td className="p-2 text-xs text-muted-foreground">{it.canonicalTag}</td>
                 <td className="p-2 text-center">
                   <label className="inline-flex items-center gap-2">
                     <input type="checkbox" checked={it.hidden} onChange={()=>toggle(idx)} />
@@ -72,7 +72,7 @@ export default function TagsPage(){
                 </td>
               </tr>
             ))}
-            {items.length===0 && <tr><td className="p-3 text-sm text-gray-600" colSpan={4}>タグが見つかりません</td></tr>}
+            {items.length===0 && <tr><td className="p-3 text-sm text-muted-foreground" colSpan={4}>タグが見つかりません</td></tr>}
           </tbody>
         </table>
       </div>

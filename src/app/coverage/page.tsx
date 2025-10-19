@@ -147,11 +147,11 @@ export default function CoveragePage() {
       {loading ? (
         <div>読み込み中…</div>
       ) : filtered.length === 0 ? (
-        <div className="dark:dark-card-default rounded border p-6 text-sm text-gray-600 dark:text-gray-400">該当タグがありません。</div>
+        <div className="dark:dark-card-default rounded border p-6 text-sm text-muted-foreground">該当タグがありません。</div>
       ) : (
         <div className="dark:dark-card-default rounded border overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-secondary text-gray-600">
+            <thead className="bg-secondary text-muted-foreground">
               <tr>
                 <th className="p-2 text-left">タグ</th>
                 <th className="p-2 text-right">総数</th>
@@ -167,7 +167,7 @@ export default function CoveragePage() {
                   <td className="p-2">
                     <div>{r.displayName}</div>
                     {r.displayName !== r.tag && (
-                      <div className="text-xs text-muted-foreground dark:text-gray-400">{r.tag}</div>
+                      <div className="text-xs text-muted-foreground">{r.tag}</div>
                     )}
                   </td>
                   <td className="p-2 text-right tabular-nums">{r.totalQuestions}</td>

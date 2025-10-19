@@ -38,7 +38,7 @@ export default function UsageCapBanner() {
         <strong className="stat-pill-strong">{u.count}</strong>
         <span>/</span>
         <strong className="stat-pill-strong">{u.cap ?? '-'}</strong>
-        <span className="text-slate-700">（{u.plan}）</span>
+        <span className="text-foreground">（{u.plan}）</span>
         {u.remaining !== 0 && (
           <>
             <span className="ml-2">残り</span>
