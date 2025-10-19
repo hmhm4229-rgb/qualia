@@ -5,14 +5,14 @@ import PrefetchLink from './PrefetchLink';
 
 type Item = { href:string; label:string; key:string; icon: LucideIcon };
 const ITEMS: Item[] = [
-  { href: '/dashboard', label: 'ホ�Eム', key:'dashboard', icon: Home },
+  { href: '/dashboard', label: 'ホーム', key:'dashboard', icon: Home },
   { href: '/drill',     label: 'ドリル', key:'drill',     icon: PencilLine },
   { href: '/mock',      label: '模試',   key:'mock',      icon: FlaskConical },
   { href: '/history',   label: '履歴',   key:'history',   icon: BarChart3 },
   { href: '/settings',  label: '設定',   key:'settings',  icon: Cog },
 ];
 
-// ドリルペ�EジのチE�Eタを事前読み込み
+// ドリルページのデータを事前読み込み
 function prewarmDrill() {
   if (typeof window === 'undefined') return;
   fetch('/api/drill/next').catch(() => {});

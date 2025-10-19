@@ -36,7 +36,7 @@ export default function WeaknessCtas() {
             data-qa="weak-cta"
             href={`/drill?subject=${encodeURIComponent(it.subject)}&tag=${encodeURIComponent(it.tag)}`}
             className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm hover:bg-muted"
-            title={`弱点度 ${it.weakness}/100�E�E=${it.total}�E�`}
+            title={`弱点度 ${it.weakness}/100 (総数=${it.total}問)`}
           >
             <span className="rounded bg-primary text-primary-foreground px-2 py-0.5 text-xs">
               <SubjectName value={it.subject} />

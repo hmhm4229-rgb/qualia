@@ -11,7 +11,7 @@ export default async function SuccessPage({ searchParams }: Props) {
       data-plan={plan}
       className="mx-auto max-w-screen-md p-6"
     >
-      <h1 className="text-xl font-semibold">決済が完亁E��ました</h1>
+      <h1 className="text-xl font-semibold">決済が完了しました</h1>
       <p className="mt-2">
         ご利用プラン: <strong>{plan || "-"}</strong>
       </p>
@@ -19,7 +19,7 @@ export default async function SuccessPage({ searchParams }: Props) {
         href="/"
         className="mt-4 inline-flex rounded bg-primary px-3 py-2 text-primary-foreground"
       >
-        ダチE��ュボ�Eドへ
+        ダッシュボードへ
       </Link>
     </main>
   );

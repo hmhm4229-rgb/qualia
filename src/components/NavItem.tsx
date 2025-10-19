@@ -25,11 +25,13 @@ export function NavItem({
       onClick={onClick}
       className={clsx(
         "group flex items-center gap-3 rounded-xl px-3 py-2",
-        // ベ�Eス�E�読みめE��ぁE��ントラスチE        "text-muted-foreground hover:text-foreground",
-        // hover/active は白にしなぁE��ダーク面で視認性UP�E�E        "bg-transparent hover:bg-muted active:bg-muted",
-        // キーボ�Eド操作�E可視化
+        // ベース：読みやすいコントラスト
+        "text-muted-foreground hover:text-foreground",
+        // hover/active は白にしない、ダーク面で視認性UP
+        "bg-transparent hover:bg-muted active:bg-muted",
+        // キーボード操作の可視化
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-        // 現在ペ�Eジ
+        // 現在ページ
         active && "bg-muted ring-1 ring-ring text-foreground"
       )}
     >

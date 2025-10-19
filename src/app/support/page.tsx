@@ -55,11 +55,12 @@ export default function SupportPage(){
           <label className="text-sm">メール
             <input className="mt-1 w-full rounded border px-2 py-1" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" />
           </label>
-          <label className="text-sm">件吁E            <input className="mt-1 w-full rounded border px-2 py-1" value={subject} onChange={e=>setSubject(e.target.value)} placeholder="例：支払いにつぁE��" />
+          <label className="text-sm">件名
+            <input className="mt-1 w-full rounded border px-2 py-1" value={subject} onChange={e=>setSubject(e.target.value)} placeholder="例：支払いについて" />
           </label>
         </div>
-        <label className="text-sm block">冁E��
-          <textarea className="mt-1 w-full rounded border px-2 py-2 h-32" value={body} onChange={e=>setBody(e.target.value)} placeholder="できるだけ詳しくご記�Eください" />
+        <label className="text-sm block">内容
+          <textarea className="mt-1 w-full rounded border px-2 py-2 h-32" value={body} onChange={e=>setBody(e.target.value)} placeholder="できるだけ詳しくご記入ください" />
         </label>
         <div className="flex items-center gap-2">
           <button className="rounded bg-primary text-primary-foreground px-4 py-2 text-sm disabled:opacity-50" onClick={submit} disabled={busy || !email || !subject || !body} data-qa="btn-send-support">
@@ -81,7 +82,7 @@ export default function SupportPage(){
               <td className="p-2 text-right">{t.status}</td>
             </tr>
           ))}
-          {tickets.length===0 && <tr><td className="p-2 text-sm text-muted-foreground" colSpan={3}>まだ問い合わせ�Eありません</td></tr>}
+          {tickets.length===0 && <tr><td className="p-2 text-sm text-muted-foreground" colSpan={3}>まだ問い合わせはありません</td></tr>}
         </tbody>
         </table>
       </section>
