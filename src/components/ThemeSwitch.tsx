@@ -1,30 +1,34 @@
 'use client';
+import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
 
 export default function ThemeSwitch(){
-  const [mode, setMode] = useState<'light'|'dark'|'system'>('system');
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
 
+  // useEffect only runs on the client, so now we can safely show the UI
   useEffect(() => {
-    const saved = (localStorage.getItem('theme') as 'light'|'dark'|'system') || 'system';
-    setMode(saved);
+    setMounted(true);
   }, []);
 
-  function apply(next: 'light'|'dark'|'system') {
-    setMode(next);
-    localStorage.setItem('theme', next);
-    const el = document.documentElement;
-    const prefers = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const dark = (next === 'dark') || (next === 'system' && prefers);
-    el.classList.toggle('dark', dark);
+  if (!mounted) {
+    return (
+      <div className="flex items-center gap-2 text-sm">
+        <span className="text-muted-foreground">テーマ</span>
+        <select className="rounded border px-2 py-1 bg-muted" disabled>
+          <option>読込中...</option>
+        </select>
+      </div>
+    );
   }
 
   return (
     <div className="flex items-center gap-2 text-sm">
-      <span className="text-muted">テーマ</span>
+      <span className="text-muted-foreground">テーマ</span>
       <select
-        value={mode}
-        onChange={e => apply(e.target.value as 'light'|'dark'|'system')}
-        className="rounded border-subtle border px-2 py-1 bg-surface2"
+        value={theme}
+        onChange={e => setTheme(e.target.value)}
+        className="rounded border px-2 py-1 bg-card hover:bg-muted transition-colors"
         data-qa="theme-select"
       >
         <option value="light">ライト</option>
