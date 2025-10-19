@@ -146,7 +146,7 @@ export default function Nav() {
               onClick={toggleLocale}
               className="w-full text-left rounded-xl border border px-3 py-3 min-h-[44px] text-foreground hover:bg-muted"
             >
-              {locale === 'ja' ? 'English 縺ｫ蛻・崛' : 'Switch to 譌･譛ｬ隱・}
+              {locale === 'ja' ? 'English に切替' : 'Switch to 日本語'}
             </button>
             {data?.user?.email ? (
               <>
