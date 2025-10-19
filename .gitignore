@@ -1,51 +1,5 @@
-# Node/Next
 node_modules/
 .next/
-out/
-dist/
-.eslintcache
-
-# Vercel
-.vercel/
-
-# Env
 .env
 .env.*
 !.env.example
-
-# Logs
-npm-debug.log*
-pnpm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-*.log
-
-# Misc
-.DS_Store
-
-# Backup files
-*.backup
-*.bak
-*~
-*.swp
-*.swo
-
-# TypeScript
-*.tsbuildinfo
-next-env.d.ts
-
-# Editor
-.aider*
-.vercel
-nul
-
-# Claude Code
-.claude/settings.local.json
-
-# Documentation with secrets (should be recreated without secrets)
-OAUTH_SETUP_INSTRUCTIONS.md
-OAUTH_CALLBACK_URLS.md
-VERIFY_PRODUCTION_ENV.md
-PRODUCTION_ENV_CHECK.md
-PRODUCTION_ENV_FIXED.md
-SECURITY.md
