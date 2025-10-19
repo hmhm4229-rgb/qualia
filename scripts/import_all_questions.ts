@@ -57,7 +57,7 @@ async function importFile(filePath: string, examSlug: string) {
     const subject = await prisma.subject.findFirst({
       where: {
         qualificationId: qualification.id,
-        code: subjectCode,
+        key: subjectCode,
       },
     });
 
