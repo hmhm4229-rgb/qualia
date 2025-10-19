@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hmhm4229-rgb/qualia.git"
+  },
+  "description": "資格学習SaaS「Qualia」— AI×SRSで弱点を可視化し、模試・分析で合格まで最短化（Next.js 15 / Prisma / PostgreSQL）",
   "prisma": {
     "seed": "node prisma/seed.js"
   },
