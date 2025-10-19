@@ -17,11 +17,11 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
     include: { choices: true, subject: { select: { key: true, name: true } } }
   });
 
-  // &s� questionIds k
+  // questionIds の順序を保持
   const order = new Map(questionIds.map((id, i) => [id, i]));
   qs.sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
 
-  // c���o�Y
+  // レスポンス形式
   const items = qs.map(q => ({
     id: q.id,
     subjectKey: q.subject?.key,
