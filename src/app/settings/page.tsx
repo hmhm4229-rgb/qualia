@@ -108,7 +108,7 @@ export default function SettingsPage() {
       alert(j?.error || '失敗しました');
       return;
     }
-    setMsg('解紁E��取り消しました、E);
+    setMsg('解約を取り消しました。');
     refreshMe();
   }
 

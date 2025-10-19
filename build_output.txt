@@ -1,0 +1,11 @@
+
+> qualia@0.1.0 build C:\Users\PC_User\qualia
+> next build
+
+   ▲ Next.js 15.5.4
+   - Environments: .env.local, .env.production, .env
+   - Experiments (use with caution):
+     · optimizePackageImports
+
+   Creating an optimized production build ...
+ ELIFECYCLE  Command failed with exit code 1.

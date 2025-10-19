@@ -81,7 +81,7 @@ function FiltersBar() {
   return (
     <div className="dark:dark-card-section rounded border p-3 space-y-2" data-qa="drill-filters">
       <div className="flex flex-wrap gap-2 items-center">
-        <label className="text-sm dark:text-muted-foreground drill-pill-sub">賁E��</label>
+        <label className="text-sm dark:text-muted-foreground drill-pill-sub">試験</label>
         <select
           className="dark:drill-select form-field rounded border px-2 py-1 text-sm"
           value={exam}
@@ -106,7 +106,7 @@ function FiltersBar() {
         <label className="text-sm ml-2 dark:text-muted-foreground drill-pill-sub">除外タグ（カンマ区切り）</label>
         <input
           className="dark:drill-input rounded border px-2 py-1 text-sm w-56"
-          placeholder="引火点, 危険等級
+          placeholder="引火点, 危険等級"
           value={exclude}
           onChange={e => setExclude(e.target.value)}
         />
@@ -122,7 +122,7 @@ function FiltersBar() {
         <label className="inline-flex items-center gap-1 dark:text-muted-foreground drill-pill-sub">
           期間
           <select className="dark:drill-select rounded border px-2 py-1" value={period} onChange={e => setPeriod(e.target.value)}>
-            <option value="0">制限なし/option>
+            <option value="0">制限なし</option>
             <option value="7">直近7日</option>
             <option value="14">直近14日</option>
             <option value="30">直近30日</option>
@@ -151,9 +151,9 @@ function QuotaModal({ onClose }:{ onClose:()=>void }) {
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
       <div className="relative w-full max-w-md dark:dark-card-default rounded-2xl bg-card p-5 shadow-xl">
-        <PlanGate title="本日の上限に達しました" message="無料プランは1日10問までです。アップグレードで上限なく学習できます。 />
+        <PlanGate title="本日の上限に達しました" message="無料プランは1日10問までです。アップグレードで上限なく学習できます。" />
         <div className="mt-3 text-right">
-          <button className="text-sm text-muted-foreground dark:text-muted-foreground" onClick={onClose}>閉じる/button>
+          <button className="text-sm text-muted-foreground dark:text-muted-foreground" onClick={onClose}>閉じる</button>
         </div>
       </div>
     </div>
@@ -259,7 +259,7 @@ function PresetsBar() {
         <input
           type="text"
           className="dark:drill-input rounded border px-2 py-1 text-sm w-48"
-          placeholder="新しいプリセット吁E
+          placeholder="新しいプリセット名"
           value={newName}
           onChange={(e) => setNewName(e.target.value)}
           data-qa="preset-name-input"
@@ -338,7 +338,8 @@ export default function DrillClient() {
         if (!params.get('subject')) params.set('subject', subject);
         if (!params.get('limit')) params.set('limit', '1');
         if (tag && !params.get('tags')) params.set('tags', tag);
-        // excludeパラメータで既出問題を除外        if (loadedIds.length > 0) {
+        // excludeパラメータで既出問題を除外
+        if (loadedIds.length > 0) {
           params.set('exclude', loadedIds.join(','));
         }
         const res = await fetch(`/api/questions?${params.toString()}`);
@@ -396,7 +397,7 @@ export default function DrillClient() {
     setShowExplanation(false);
     setSrMsg('');
     setCursor(0);
-    setLoadedIds([]); // セチE��ョン開始時にリセチE��
+    setLoadedIds([]); // セッション開始時にリセット
     (async () => {
       try {
         const res = await fetch('/api/drill/sessions', {
@@ -540,13 +541,14 @@ export default function DrillClient() {
           setQuotaOpen(true);
           return;
         }
-        // ネットワークエラー: オフラインキューに保存        if (!navigator.onLine || e.status === undefined) {
+        // ネットワークエラー: オフラインキューに保存
+        if (!navigator.onLine || e.status === undefined) {
           enqueue(url, body);
           // 楽観的UI: ローカル判定で即座に表示
           const correctChoice = currentQuestion.choices.find(c => c.isCorrect);
           const isCorrect = selectedChoice === correctChoice?.id;
           setFeedback(isCorrect);
-          setSrMsg((isCorrect ? '正解' : '不正解') + '（オフライン保存）);
+          setSrMsg((isCorrect ? '正解' : '不正解') + '（オフライン保存）');
         } else {
           setSrMsg('回答を送信できませんでした');
           setFeedback(null);
@@ -635,10 +637,10 @@ export default function DrillClient() {
                   className="ml-2 inline-flex items-center rounded-lg bg-muted px-3 py-1 text-xs font-bold whitespace-nowrap min-w-[56px] justify-center dark:bg-transparent dark:drill-difficulty-badge"
                   data-qa="q-diff"
                 >
-                  {currentQuestion.difficulty === 1 && '初級}
-                  {currentQuestion.difficulty === 2 && '中級}
-                  {currentQuestion.difficulty === 3 && '上級}
-                  {![1, 2, 3].includes(currentQuestion.difficulty) && ' E}
+                  {currentQuestion.difficulty === 1 && '初級'}
+                  {currentQuestion.difficulty === 2 && '中級'}
+                  {currentQuestion.difficulty === 3 && '上級'}
+                  {![1, 2, 3].includes(currentQuestion.difficulty) && '-'}
                 </span>
               )}
             </h2>
@@ -754,17 +756,18 @@ export default function DrillClient() {
                 data-qa="btn-back"
                 className="min-h-[44px] rounded border px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 onClick={handleBack}
-                aria-label="前の問題に戻る
+                aria-label="前の問題に戻る"
               >
-                戻る              </button>
+                戻る
+              </button>
               <button
                 type="button"
                 data-qa={feedback === null ? 'btn-answer' : 'btn-next'}
                 className="no-double-tap min-h-[44px] rounded bg-primary px-3 py-2 text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 onClick={handleAdvance}
-                aria-label={feedback === null ? '回答すめE : '次の問題へ進む'}
+                aria-label={feedback === null ? '回答する' : '次の問題へ進む'}
               >
-                {feedback === null ? '回答 : '次へ'}
+                {feedback === null ? '回答' : '次へ'}
               </button>
             </div>
           </section>

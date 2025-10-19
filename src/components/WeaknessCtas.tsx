@@ -21,14 +21,14 @@ export default function WeaknessCtas() {
   if (!items.length) {
     return (
       <div className="dark:dark-card-default rounded border p-4">
-        <div className="text-sm text-muted-foreground">弱点データがまだありません。/div>
+        <div className="text-sm text-muted-foreground">弱点データがまだありません。</div>
       </div>
     );
   }
 
   return (
     <div data-qa="weakness-ctas" className="dark:dark-card-default rounded border p-4">
-      <div className="text-sm text-muted-foreground">弱点Top3のデータでドリルする/div>
+      <div className="text-sm text-muted-foreground">弱点Top3のデータでドリルする</div>
       <div className="mt-2 flex flex-wrap gap-2">
         {items.map((it, i) => (
           <a

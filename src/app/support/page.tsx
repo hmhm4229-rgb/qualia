@@ -25,8 +25,8 @@ export default function SupportPage(){
     setMsg(''); setBusy(true);
     const res = await fetch('/api/support/tickets',{ method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ email, subject, body }) });
     setBusy(false);
-    if (!res.ok){ setMsg('送信に失敗しました�E�しばらくして再度お試しください�E�E); return; }
-    setMsg('送信しました。返信までし�Eらくお征E��ください、E);
+    if (!res.ok){ setMsg('送信に失敗しました。しばらくして再度お試しください。'); return; }
+    setMsg('送信しました。返信までしばらくお待ちください。');
     setEmail(''); setSubject(''); setBody('');
     load();
     track('support:ticket_created');
@@ -37,7 +37,7 @@ export default function SupportPage(){
       <h1 className="text-lg font-semibold">ヘルプセンター</h1>
 
       <section className="dark:dark-card-default rounded border p-4">
-        <div className="text-sm font-medium mb-2">よくある質問/div>
+        <div className="text-sm font-medium mb-2">よくある質問</div>
         <ul className="divide-y">
           {faq.map(x=>(
             <li key={x.id} className="py-2">
@@ -45,12 +45,12 @@ export default function SupportPage(){
               <div className="text-sm text-muted-foreground mt-1">{x.a}</div>
             </li>
           ))}
-          {faq.length===0 && <li className="text-sm text-muted-foreground">準備中です、E/li>}
+          {faq.length===0 && <li className="text-sm text-muted-foreground">準備中です。</li>}
         </ul>
       </section>
 
       <section className="dark:dark-card-default rounded border p-4 space-y-3">
-        <div className="text-sm font-medium">お問ぁE��わせ</div>
+        <div className="text-sm font-medium">お問い合わせ</div>
         <div className="grid md:grid-cols-2 gap-3">
           <label className="text-sm">メール
             <input className="mt-1 w-full rounded border px-2 py-1" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" />
@@ -70,9 +70,9 @@ export default function SupportPage(){
       </section>
 
       <section className="dark:dark-card-default rounded border p-4">
-        <div className="text-sm font-medium mb-2">あなた�E問い合わせ履歴</div>
+        <div className="text-sm font-medium mb-2">あなたの問い合わせ履歴</div>
         <table className="w-full text-sm">
-          <thead className="text-muted-foreground"><tr><th className="text-left p-2">作�E日晁E/th><th className="text-left p-2">件吁E/th><th className="text-right p-2">状慁E/th></tr></thead>
+          <thead className="text-muted-foreground"><tr><th className="text-left p-2">作成日時</th><th className="text-left p-2">件名</th><th className="text-right p-2">状態</th></tr></thead>
         <tbody>
           {tickets.map(t=>(
             <tr key={t.id} className="border-t">
