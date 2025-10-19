@@ -41,3 +41,11 @@ nul
 
 # Claude Code
 .claude/settings.local.json
+
+# Documentation with secrets (should be recreated without secrets)
+OAUTH_SETUP_INSTRUCTIONS.md
+OAUTH_CALLBACK_URLS.md
+VERIFY_PRODUCTION_ENV.md
+PRODUCTION_ENV_CHECK.md
+PRODUCTION_ENV_FIXED.md
+SECURITY.md
