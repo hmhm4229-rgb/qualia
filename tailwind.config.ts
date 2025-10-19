@@ -1,8 +1,9 @@
 import type { Config } from "tailwindcss";
+import animate from "tailwindcss-animate";
 
-const config: Config = {
-  darkMode: ["class"],                    // .dark 方式に統一
-  content: ["./src/**/*.{ts,tsx}"],
+export default {
+  darkMode: ["class"],
+  content: ["./src/**/*.{ts,tsx,mdx}"],
   theme: {
     extend: {
       colors: {
@@ -26,7 +27,5 @@ const config: Config = {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
-};
-
-export default config;
+  plugins: [animate],
+} satisfies Config;
