@@ -11,6 +11,8 @@ import Sparkline from "@/components/Sparkline";
 import { markTtfdStart, track } from "@/lib/analytics";
 import SubjectName from "@/components/intl/SubjectName";
 
+export const dynamic = 'force-dynamic';
+
 type Subject = "law" | "physchem" | "property_fire";
 type WeakItem = { subject: Subject; score: number; tag?: string };
 type WeakResp = { top: WeakItem[] };
