@@ -1,28 +1,28 @@
-/* Tailwind v4 版 */
+/* ===== Tailwind v4 + 見やすさ重視配色 ===== */
 @import "tailwindcss";
 
 /* Dark mode support - class-based */
 @variant dark (&:where(.dark, .dark *));
 
-/* v4 統一トークン（shadcn HSL方式 + カスタムシャドウ/トランジション）*/
+/* ===== Design Tokens ===== */
 @theme {
-  /* 角丸 */
+  /* Border radius */
   --radius: 16px;
   --radius-xl: 1rem;
   --radius-2xl: 1.25rem;
 
-  /* Noto Sans JP フォント */
-  --font-sans: var(--font-noto-sans-jp), 'Noto Sans JP', ui-sans-serif, system-ui, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+  /* Fonts */
+  --font-sans: var(--font-noto-sans-jp), 'Noto Sans JP', ui-sans-serif, system-ui, 'Apple Color Emoji', 'Segoe UI Emoji';
   --font-feature-settings-numeric: 'tnum';
 
-  /* カスタムシャドウ */
+  /* Shadows */
   --shadow-elev-1: 0 1px 0 0 hsl(var(--border)/.6), 0 10px 24px -8px hsl(var(--ring)/.24);
   --shadow-elev-2: 0 1px 0 0 hsl(var(--border)/.5), 0 18px 36px -10px hsl(var(--ring)/.28);
 
-  /* ソフトトランジション */
+  /* Easing */
   --ease-soft: cubic-bezier(.2,.8,.2,1);
 
-  /* Tailwind v4 色定義 */
+  /* Color mapping */
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
   --color-card: hsl(var(--card));
@@ -31,10 +31,6 @@
   --color-muted-foreground: hsl(var(--muted-foreground));
   --color-primary: hsl(var(--primary));
   --color-primary-foreground: hsl(var(--primary-foreground));
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
@@ -43,77 +39,79 @@
   --color-danger: hsl(var(--danger));
 }
 
-/* HSL Design Tokens - Light/Dark High Contrast */
+/* ===== 落ち着いたライトテーマ (見やすさ重視) ===== */
 :root {
   color-scheme: light dark;
   font-variant-numeric: tabular-nums;
+
   /* Safe area for mobile */
   --safe-bottom: env(safe-area-inset-bottom, 0px);
-  /* 100vh fallback */
   --vh: 1vh;
 
-  /* Light Mode - WCAG 4.5:1+ */
-  --background: 0 0% 99%;
-  --foreground: 222 30% 8%;
+  /* ライトモード - 見やすさ重視 WCAG AA準拠 */
+  --background: 0 0% 98%;              /* #F9F9F9 淡いグレー */
+  --foreground: 0 0% 13%;              /* #222222 濃いチャコール */
 
-  --card: 0 0% 100%;
-  --card-foreground: 222 30% 8%;
+  --card: 0 0% 100%;                   /* #FFFFFF 白 */
+  --card-foreground: 0 0% 13%;
 
-  --muted: 222 14% 94%;
-  --muted-foreground: 222 12% 40%;
+  --muted: 220 13% 95%;                /* 薄いグレー面 */
+  --muted-foreground: 220 9% 46%;      /* サブテキスト */
 
-  --primary: 258 90% 62%;               /* Violet */
+  --primary: 211 100% 50%;             /* #007AFF 集中しやすい青 */
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 222 16% 18%;
-  --secondary-foreground: 0 0% 100%;
+  --border: 220 13% 91%;
+  --input: 220 13% 91%;
+  --ring: 211 100% 50%;
 
-  --accent: 241 245 249;            /* slate-100 薄いグレー面 */
-  --accent-foreground: 15 23 42;    /* slate-900 濃い文字 */
-
-  --border: 222 18% 86%;
-  --input: 222 18% 86%;
-  --ring: 258 90% 62%;
-
-  --success: 152 65% 45%;
-  --warning: 42 95% 55%;
-  --danger: 0 85% 58%;
+  --success: 142 71% 45%;              /* #4CAF50 緑 */
+  --warning: 45 100% 51%;              /* 黄 */
+  --danger: 4 90% 58%;                 /* #E53935 赤 */
 }
 
+/* ===== 読書用ダークテーマ (夜間モード) ===== */
 .dark {
-  /* Dark Mode - High Contrast (明るい文字が読みやすい) */
-  --background: 225 32% 8%;
-  --foreground: 220 20% 96%;
+  /* ダークモード - 目に優しい高コントラスト */
+  --background: 220 15% 7%;            /* #121212 濃いグレー */
+  --foreground: 0 0% 88%;              /* #E0E0E0 オフホワイト */
 
-  --card: 225 28% 11%;
-  --card-foreground: 220 20% 96%;
+  --card: 220 13% 12%;                 /* #1E1E1E やや明るいグレー */
+  --card-foreground: 0 0% 88%;
 
-  --muted: 225 24% 16%;
-  --muted-foreground: 220 12% 70%;
+  --muted: 220 13% 16%;
+  --muted-foreground: 220 9% 66%;
 
-  --primary: 258 90% 65%;               /* ちょい明るめ */
+  --primary: 258 65% 78%;              /* #A38DEE 彩度の低い青紫 */
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 225 24% 16%;
-  --secondary-foreground: 220 20% 96%;
+  --border: 220 13% 20%;
+  --input: 220 13% 20%;
+  --ring: 258 65% 78%;
 
-  --accent: 30 41 59;               /* slate-800 濃い面 */
-  --accent-foreground: 248 250 252; /* slate-50 白文字（AAA） */
-
-  --border: 225 20% 22%;
-  --input: 225 20% 22%;
-  --ring: 258 90% 65%;
+  --success: 142 71% 45%;
+  --warning: 45 90% 60%;
+  --danger: 4 90% 65%;
 }
 
-/* ベーススタイル */
-html, body { height: 100%; }
+/* ===== Base Styles ===== */
+html, body {
+  height: 100%;
+}
+
 body {
   @apply bg-background text-foreground antialiased;
-  background-image: radial-gradient(1200px 600px at 10% -10%, hsl(258 90% 20%/.18), transparent),
-                    radial-gradient(1000px 400px at 100% 0%, hsl(220 90% 30%/.12), transparent);
 }
 
-/* 統一カード */
+/* 柔らかいグラデーション背景 (ライトモードのみ) */
+:root body {
+  background-image: radial-gradient(1200px 600px at 10% -10%, hsl(211 100% 50% / 0.05), transparent),
+                    radial-gradient(1000px 400px at 100% 0%, hsl(142 71% 45% / 0.03), transparent);
+}
+
+/* ===== Components ===== */
+
+/* Cards */
 .card {
   @apply bg-card border border-border rounded-2xl;
   box-shadow: var(--shadow-elev-1);
@@ -121,33 +119,57 @@ body {
 .card-body { @apply p-4 sm:p-6; }
 .card-title { @apply text-base sm:text-lg font-semibold; }
 
-/* 入力系（ダーク背景でも読みやすく） */
+/* Inputs - ダーク背景でも読みやすく */
 .input, input, select, textarea {
   @apply bg-slate-50 text-slate-900 placeholder-slate-500 border border-slate-300 rounded-md px-3 py-2;
 }
+.dark .input, .dark input, .dark select, .dark textarea {
+  @apply bg-slate-800 text-slate-50 placeholder-slate-500 border-slate-600;
+}
 .input:focus, input:focus, select:focus, textarea:focus {
-  @apply outline-none ring-2 ring-indigo-500 border-indigo-500;
+  @apply outline-none ring-2 ring-ring border-ring;
 }
 .focus-ring {
   @apply outline-none ring-2 ring-ring/60 ring-offset-2 ring-offset-background;
 }
 
-/* ボタン統一 */
+/* Buttons */
 .btn {
   @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium;
   transition: all .2s var(--ease-soft);
+  min-height: 44px;
 }
 .btn:active { transform: scale(.98); }
-.btn-primary { @apply bg-primary text-primary-foreground hover:opacity-95; }
-.btn-secondary { @apply bg-secondary text-secondary-foreground hover:opacity-95; }
-.btn-ghost { @apply bg-transparent hover:bg-muted; }
+.btn-primary {
+  @apply bg-primary text-primary-foreground hover:opacity-90;
+}
+.btn-secondary {
+  @apply bg-muted text-foreground hover:opacity-95;
+}
+.btn-ghost {
+  @apply bg-transparent hover:bg-muted;
+}
+.btn-success {
+  background: hsl(var(--success));
+  color: white;
+}
+.btn-success:hover {
+  filter: brightness(1.1);
+}
+.btn-danger {
+  background: hsl(var(--danger));
+  color: white;
+}
+.btn-danger:hover {
+  filter: brightness(1.1);
+}
 
-/* ピル・バッジ */
+/* Pills & Badges */
 .pill {
   @apply inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs bg-muted text-muted-foreground;
 }
 
-/* テーブル */
+/* Tables */
 .table { @apply w-full text-sm; }
 .table thead th {
   @apply sticky top-0 bg-card text-muted-foreground font-medium border-b border-border py-2 px-3;
@@ -155,45 +177,54 @@ body {
 .table tbody tr { @apply border-b border-border; }
 .table tbody td { @apply py-2 px-3; }
 
-/* プログレスバー */
+/* Progress Bar */
 .progress {
-  height: 8px; border-radius: 9999px;
+  height: 8px;
+  border-radius: 9999px;
   background: hsl(var(--muted));
 }
 .progress > span {
-  display:block; height:100%; border-radius:inherit;
-  background: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(260 95% 70%) 100%);
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--success)) 100%);
+  transition: width 0.3s ease;
 }
 
-/* レスポンシブコンテナ */
-.container-responsive { @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8; }
+/* ===== Accessibility ===== */
 
-/* フォーカスをハッキリ */
+/* Focus visibility */
 :focus-visible {
   @apply ring-2 ring-ring/80 ring-offset-2 ring-offset-background;
 }
 
-/* スキップリンク */
+/* Skip link */
 .skip-link {
-  @apply fixed left-4 z-50 bg-secondary text-secondary-foreground px-3 py-2 rounded-lg;
+  @apply fixed left-4 z-50 bg-foreground text-background px-3 py-2 rounded-lg;
   top: -40px;
   transition: top .15s ease;
 }
 .skip-link:focus {
-  top: calc(env(safe-area-inset-top,0px) + 12px);
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
 }
 
-/* 44pxタッチターゲット */
-.touch-target { min-height: 44px; min-width: 44px; }
+/* Touch targets */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
 
-body { -webkit-tap-highlight-color: transparent; }
+/* Remove tap highlight */
+body {
+  -webkit-tap-highlight-color: transparent;
+}
 
-/* 見出し: 読みやすさ向上 */
+/* Balanced headings */
 h1, h2, h3 {
   text-wrap: balance;
 }
 
-/* モーション削減 */
+/* ===== Motion Preferences ===== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -202,7 +233,9 @@ h1, h2, h3 {
   }
 }
 
-/* 表のモバイル対応 */
+/* ===== Mobile Optimizations ===== */
+
+/* Responsive tables */
 .table-responsive {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -211,7 +244,7 @@ h1, h2, h3 {
   min-width: 600px;
 }
 
-/* ボタンタップ効果 */
+/* Button tap effect */
 .button-tap {
   transition: transform .04s ease, opacity .12s ease;
 }
@@ -220,37 +253,31 @@ h1, h2, h3 {
   opacity: .96;
 }
 
-/* 後方互換用のレガシートークン（徐々に削除） */
-:root {
-  --text-1: hsl(var(--foreground));
-  --text-2: hsl(var(--muted-foreground));
-  --surface-1: hsl(var(--background));
-  --surface-2: hsl(var(--muted));
-  --brand-600: hsl(var(--primary));
-}
-.bg-app      { @apply bg-background text-foreground; }
-.bg-surface2 { @apply bg-muted; }
-.text-brand  { @apply text-primary; }
-.text-muted  { @apply text-muted-foreground; }
-.border-subtle { @apply border-border; }
-
-/* 見出しの自動整形 */
-@supports (text-wrap: balance) {
-  h1,h2,h3 { text-wrap: balance; }
+/* Smooth scrolling */
+html, body {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
 }
 
-/* Body font adjustments */
-body { font-feature-settings:"tnum" 1, "cv01" 1; }
+/* Touch action */
+button, a, input, select {
+  touch-action: manipulation;
+}
 
-/* iOSスクロール慣性を安定させる */
-html, body { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+/* Safe area */
+nav[role="navigation"] {
+  padding-bottom: var(--safe-bottom);
+}
 
-/* モバイル最適化（タップ領域/余白/セーフエリア） */
-.touch-target { min-height: 44px; min-width: 44px; }
-button, a, input, select { touch-action: manipulation; }
-nav[role="navigation"] { padding-bottom: var(--safe-bottom); }
+/* 100vh fix */
+@supports (height: 100dvh) {
+  .h-screen-fix { height: 100dvh; }
+}
+@supports not (height: 100dvh) {
+  .h-screen-fix { height: calc(var(--vh) * 100); }
+}
 
-/* ダブルタップ防止（送信ボタン専用） */
+/* Double-tap prevention */
 .no-double-tap {
   pointer-events: auto;
   user-select: none;
@@ -260,1068 +287,14 @@ nav[role="navigation"] { padding-bottom: var(--safe-bottom); }
   opacity: 0.6;
 }
 
-/* 100vh 問題対策：スマホでの縦高さ */
-@supports (height: 100dvh) {
-  .h-screen-fix { height: 100dvh; }
-}
-@supports not (height: 100dvh) {
-  .h-screen-fix { height: calc(var(--vh) * 100); }
-}
-
-/* 高コントラスト配色トークン（WCAG AA準拠・ダーク最適化） */
-:root {
-  /* Dark-optimized palette - すべての色がWCAG AA基準を満たす */
-  --bg: #0B0F14;           /* 背景 */
-  --surface: #121722;      /* セクション・カード背景 */
-  --card-bg: #141A26;      /* カード */
-  --border-color: #243042; /* ボーダー（背景と3:1以上） */
-  --muted-bg: #2B374A;     /* 非活性/ミュート */
-
-  --fg: #E6EDF3;           /* 本文（12.5:1 vs --bg） */
-  --fg-muted: #AAB8C2;     /* 補助テキスト */
-
-  --brand: #4F46E5;        /* indigo-600（白文字で7.0:1） */
-  --brand-hover: #4338CA;  /* indigo-700 */
-
-  --success-bg: #047857;   /* green-700（白文字で4.6:1） */
-  --warning-bg: #92400E;   /* amber-800（白文字で6.0:1） */
-  --danger-bg: #B91C1C;    /* red-700（白文字で5.5:1） */
-
-  --ring-focus: #60A5FA;   /* フォーカスリング（青明るめ） */
-}
-
-html.dark {
-  /* ダークモード固有の値があれば上書き（今は同じでOK） */
-}
-
-/* ボタン変種（variant対応） */
-.btn-success {
-  background: var(--success-bg);
-  color: white;
-}
-.btn-success:hover {
-  filter: brightness(1.1);
-}
-
-.btn-warning {
-  background: var(--warning-bg);
-  color: white;
-}
-.btn-warning:hover {
-  filter: brightness(1.1);
-}
-
-.btn-danger {
-  background: var(--danger-bg);
-  color: white;
-}
-.btn-danger:hover {
-  filter: brightness(1.1);
-}
-
-.btn-outline {
-  @apply bg-transparent border border-border text-foreground;
-}
-.btn-outline:hover {
-  @apply bg-muted;
-}
-
-/* プログレスバー（最適化） */
-.progress-bar {
-  height: 8px;
-  width: 100%;
-  border-radius: 9999px;
-  background: hsl(var(--muted) / 0.5);
-  overflow: hidden;
-}
-.progress-bar > div {
-  height: 100%;
-  background: var(--brand);
-  transition: width 0.3s ease;
-}
-
-/* ===== 高コントラストダークテーマ（WCAG AA+）===== */
-:root {
-  /* 基調色（ダーク最適化） */
-  --q-bg: #0B1220;         /* 背景 */
-  --q-surface: #111827;    /* カード・パネル */
-  --q-border: #334155;     /* ボーダー（3:1以上） */
-
-  --q-text: #E5E7EB;       /* 本文（4.5:1+） */
-  --q-muted: #94A3B8;      /* サブテキスト */
-  --q-heading: #F8FAFC;    /* 見出し（さらに明るく） */
-
-  --q-primary: #8B5CF6;    /* プライマリボタン（violet-500） */
-  --q-primary-hover: #7C3AED; /* hover時 */
-  --q-link: #60A5FA;       /* リンク（青明るめ） */
-  --q-ring: #93C5FD;       /* フォーカスリング */
-
-  /* 状態色（すべて白文字でAA+） */
-  --q-success: #10B981;    /* 緑 */
-  --q-warning: #F59E0B;    /* 黄 */
-  --q-danger: #EF4444;     /* 赤 */
-
-  /* プログレスバー専用 */
-  --q-progress-track: #1F2937;
-  --q-progress-bar: var(--q-link);
-}
-
-html.dark {
-  /* ダーク時は上記変数をそのまま適用（差分があればここで調整） */
-}
-
-/* 全体ベース */
-html, body {
-  background-color: var(--q-bg);
-  color: var(--q-text);
-}
-
-/* クッキリカード */
-.q-card {
-  background: var(--q-surface);
-  border: 1px solid var(--q-border);
-  border-radius: 14px;
-  padding: 1.25rem;
-}
-
-@media (min-width: 640px) {
-  .q-card {
-    padding: 1.5rem;
-  }
-}
-
-/* クッキリ見出し */
-.q-heading {
-  color: var(--q-heading);
-  font-weight: 600;
-}
-
-/* プライマリボタン */
-.q-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: var(--q-primary);
-  color: #ffffff;
-  border-radius: 12px;
-  padding: 0.5rem 1rem;
-  font-weight: 600;
-  font-size: 0.875rem;
-  transition: background 0.2s ease;
-  min-height: 44px; /* タッチ領域 */
-}
-.q-btn:hover {
-  background: var(--q-primary-hover);
-}
-.q-btn:focus-visible {
-  outline: 2px solid var(--q-ring);
-  outline-offset: 2px;
-}
-
-/* ゴーストボタン（セカンダリ） */
-.q-btn-ghost {
-  background: #1F2937;
-  color: var(--q-heading);
-  border: 1px solid var(--q-border);
-  border-radius: 12px;
-  padding: 0.5rem 1rem;
-  font-weight: 500;
-  font-size: 0.875rem;
-  transition: background 0.2s ease;
-  min-height: 44px;
-}
-.q-btn-ghost:hover {
-  background: #374151;
-}
-
-/* 視認性の高いプログレスバー */
-.q-progress {
-  height: 8px;
-  width: 100%;
-  border-radius: 9999px;
-  background: var(--q-progress-track);
-  overflow: hidden;
-}
-.q-progress > div {
-  height: 100%;
-  background: var(--q-progress-bar);
-  transition: width 0.3s ease;
-  border-radius: inherit;
-}
-
-/* フォーカス見える化 */
-:focus-visible {
-  outline: 2px solid var(--q-ring);
-  outline-offset: 2px;
-}
-
-/* ===== RGB ベースのアクセシブルトークン（WCAG AA相当）===== */
-:root {
-  /* Light (必要なら後で調整) */
-  --bg: 250 250 252;           /* #FAFAFC */
-  --surface: 246 247 250;      /* #F6F7FA */
-  --muted: 235 238 244;        /* #EBEEF4 */
-  --border: 210 215 225;       /* #D2D7E1 */
-  --text: 21 24 31;            /* #15181F */
-  --text-muted: 90 98 115;     /* #5A6273 */
-  --primary: 74 108 247;       /* #4A6CF7  (AA) */
-  --primary-foreground: 255 255 255;
-  --ring: 74 108 247;          /* 同上 */
-  --success: 16 185 129;       /* #10B981 */
-  --warning: 245 158 11;       /* #F59E0B */
-  --danger: 239 68 68;         /* #EF4444 */
-}
-
-:root.dark {
-  /* Dark - しっかり濃い背景（AAA相当） */
-  --bg: 11 15 20;              /* #0B0F14 */
-  --surface: 15 23 42;         /* #0F172A (slate-900) */
-  --muted: 31 41 55;           /* #1F2937 (gray-800) */
-  --border: 51 65 85;          /* #334155 (slate-700) */
-  --text: 248 250 252;         /* #F8FAFC (slate-50) */
-  --text-muted: 161 169 184;   /* #A1A9B8  (補助) */
-  --primary: 139 92 246;       /* #8B5CF6  (AA) */
-  --primary-foreground: 255 255 255;
-  --ring: 124 58 237;          /* #7C3AED */
-  --success: 16 185 129;       /* #10B981 */
-  --warning: 245 158 11;       /* #F59E0B */
-  --danger: 239 68 68;         /* #EF4444 */
-}
-
-/* Utility helpers (Tailwindと併用可) */
-.bg-app { background-color: rgb(var(--bg)); color: rgb(var(--text)); }
-.bg-surface { background-color: rgb(var(--surface)); }
-.bg-muted { background-color: rgb(var(--muted)); }
-.border-app { border-color: rgb(var(--border)); }
-.text-muted { color: rgb(var(--text-muted)); }
-
-.btn {
-  border-radius: .75rem;
-  padding: .5rem 1rem;
-  font-weight: 600;
-  box-shadow: 0 1px 2px rgba(0,0,0,.2);
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.btn-primary {
-  background-color: rgb(var(--primary));
-  color: rgb(var(--primary-foreground));
-}
-.btn-primary:hover {
-  filter: brightness(1.06);
-}
-
-.focus-ring {
-  outline: none;
-  box-shadow: 0 0 0 2px rgb(var(--ring) / 1), 0 0 0 4px rgb(var(--surface) / .8);
-}
-
-/* ===== ダークモードでの白hover防止保険 ===== */
-/* UIライブラリのデフォルトが強い時の対策 */
-.dark nav a:hover,
-.dark .nav-list a:hover,
-html.dark nav a:hover {
-  background-color: rgb(30 41 59 / 0.7); /* slate-800/70 */
-  color: rgb(248 250 252); /* slate-50 */
-}
-
-/* 選択中の項目は白ベタにせず、リング+濃色面で明示 */
-.dark nav a[aria-current="page"],
-html.dark nav a[aria-current="page"] {
-  background-color: rgb(31 41 55); /* slate-800 */
-  color: rgb(248 250 252); /* slate-50 */
-}
-
-/* ===== 見やすい配色ペア（WCAG AA 4.5:1 以上）===== */
-:root {
-  /* ブランド */
-  --brand: #7c3aed;          /* 明るすぎず見やすい紫 */
-  --brand-pressed: #6d28d9;
-  --brand-ring: #a78bfa;
-
-  /* ダークテーマ面 */
-  --bg: #0b1220;             /* app背景（ほぼ黒に近い藍） */
-  --panel: #0f172a;          /* カード/パネル */
-  --panel-2: #111827;        /* ひと段明るい面 */
-  --line: #334155;           /* 枠線/区切り線 */
-  --muted: #94a3b8;          /* サブテキスト */
-  --text: #e5e7eb;           /* 本文 */
-  --text-strong: #ffffff;    /* 見出し */
-  --warning: #f59e0b;
-  --danger: #ef4444;
-}
-
-/* 全体ベース */
-html, body {
-  background: var(--bg);
-  color: var(--text);
-}
-
-/* 共通カード/パネル */
-.card,
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  color: var(--text);
-}
-
-/* プライマリボタン（白文字が潰れない） */
-.btn-primary {
-  background: var(--brand);
-  color: #fff;
-  border: 1px solid transparent;
-}
-.btn-primary:hover { background: var(--brand-pressed); }
-.btn-primary:focus {
-  outline: 2px solid var(--brand-ring);
-  outline-offset: 2px;
-}
-
-/* ヘッダー（白っぽく見えていたガラス表現をやめる） */
-.app-header {
-  background: #0f172aF2;       /* 95%不透明でコントラスト確保 */
-  backdrop-filter: blur(6px);
-  border-bottom: 1px solid var(--line);
-  color: var(--text-strong);
-}
-
-/* モバイルメニュー項目：hoverで白反転して消えるのを防ぐ */
-.menu-item {
-  color: var(--text);
-  border: 1px solid transparent;
-  border-radius: 12px;
-}
-.menu-item:hover,
-.menu-item:focus-visible {
-  background: #162036;         /* 暗めネイビーでコントラストUP */
-  color: var(--text-strong);    /* 常に白寄りのまま */
-  border-color: var(--line);
-}
-
-/* 白いピルで文字が消える現象の対処 */
-.pill,
-.pill-current {
-  background: #e5e7eb;         /* 明るいグレー */
-  color: #111827;              /* 文字を濃いダークに */
-}
-.pill:hover { background: #cbd5e1; }
-
-/* ダッシュボードのタグやサブテキスト */
-.tag {
-  background: #0b162a;
-  color: #c7d2fe;
-  border: 1px solid var(--line);
-}
-.subtle { color: var(--muted); }
-
-/* 通知バー */
-.notification-bar {
-  background: #faf7e6;  /* 淡黄 */
-  color: #7c5e00;       /* AA対応 */
-  border: 1px solid #f3e8c3;
-}
-
-/* ===== ナビゲーションドロワー（hoverで白飛び防止） ===== */
-.nav-drawer .item {
-  color: var(--text-muted, #b9bfd8);
-  background: transparent;
-}
-.nav-drawer .item:hover,
-.nav-drawer .item:focus-visible {
-  color: var(--text, #e6e9f4);
-  background: rgba(109, 94, 252, 0.18); /* 紫系の半透明。白にしない */
-  outline: 2px solid transparent;
-  box-shadow: inset 0 0 0 1px var(--border, #32384f);
-}
-.nav-drawer .item[aria-current="page"] {
-  color: var(--text, #e6e9f4);
-  background: rgba(109, 94, 252, 0.26);
-  font-weight: 600;
-}
-
-/* チップ／タグ（hoverで読みやすく） */
-.chip {
-  background: #1b2337;
-  color: var(--text, #e6e9f4);
-  border: 1px solid var(--border, #32384f);
-  border-radius: 0.5rem;
-  padding: 0.25rem 0.75rem;
-  font-size: 0.875rem;
-}
-.chip:hover {
-  background: #202a41;
-}
-
-/* ゴーストボタン（すでに定義されているが念のため強化） */
-.btn-ghost {
-  background: transparent;
-  color: var(--text, #e6e9f4);
-  border: 1px solid var(--border, #32384f);
-}
-.btn-ghost:hover {
-  background: #1a2135;
-}
-
-/* セクションヘッダーリンク */
-.section-header .link {
-  color: var(--accent-2, #a78bfa);
-  text-decoration: none;
-}
-.section-header .link:hover {
-  text-decoration: underline;
-  color: var(--accent-2, #a78bfa);
-}
-
-/* ===== 高コントラストダークテーマ（data-theme属性対応） ===== */
-:root[data-theme="dark"] {
-  --bg: #0B0F1A;             /* 背景 */
-  --surface: #101826;        /* カード/モーダル面 */
-  --surface-2: #0D1522;      /* ホバー用面 */
-  --border: #2B3447;         /* 枠線 */
-  --text: #E8EEF6;           /* 本文 */
-  --muted: #A6B2C8;          /* 補助 */
-  --primary: #6D5EF5;        /* アクセント（紫） */
-  --primary-contrast: #FFFFFF;
-  --warning: #F59E0B;        /* 注意 */
-}
-
-/* ページ背景と本文色のデフォルト */
+/* Font features */
 body {
-  background: var(--bg);
-  color: var(--text);
+  font-feature-settings: "tnum" 1, "cv01" 1;
 }
 
-/* ヘッダー（コントラスト改善・にじみ軽減） */
-.header-blur {
-  background: color-mix(in oklab, var(--surface) 92%, transparent);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(8px) saturate(140%);
-}
-
-/* サイドメニューのアイテム（ホバーで白抜け→見えない問題を解消） */
-.nav-item {
-  color: var(--muted);
-  border-radius: 10px;
-  padding: 0.5rem 0.75rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: all 0.15s ease;
-}
-.nav-item:hover,
-.nav-item:focus-visible {
-  background: var(--surface-2);
-  color: var(--text);
-  outline: none;
-}
-.nav-item[aria-current="page"] {
-  background: color-mix(in oklab, var(--primary) 12%, transparent);
-  color: var(--text);
-  border-left: 2px solid var(--primary);
-  font-weight: 600;
-}
-
-/* カード/パネルの面と枠線を統一 */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 1.25rem;
-}
-
-/* CTAボタン（紫） */
-.btn-primary {
-  background: var(--primary);
-  color: var(--primary-contrast);
-  border: 1px solid transparent;
-  border-radius: 12px;
-  padding: 0.5rem 1rem;
-  font-weight: 600;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  transition: filter 0.15s ease;
-}
-.btn-primary:hover {
-  filter: brightness(1.05);
-}
-
-/* ダッシュボードの黄色い注意枠：白文字が埋もれるのを解消 */
-.callout-warn {
-  border: 1px solid color-mix(in oklab, var(--warning) 50%, var(--border));
-  background: linear-gradient(
-    140deg,
-    color-mix(in oklab, var(--warning) 18%, transparent),
-    transparent 60%
-  );
-  color: color-mix(in oklab, var(--warning) 85%, white);
-  border-radius: 12px;
-  padding: 1rem;
-}
-
-/* ===== 統一CSS変数（シンプル・高コントラスト） ===== */
-:root{
-  /* 基本 */
-  --bg:#0b1220;           /* 黒すぎない濃紺 */
-  --surface:#121827;      /* カード/メニュー */
-  --border:#2a3441;
-  --text:#e5eaf2;         /* 主文言 */
-  --text-dim:#a8b3c7;     /* 補助文言 */
-  --primary:#675aff;      /* アクセント */
-  --primary-contrast:#0a0f1c;
-  --success:#22c55e;
-  --danger:#ff5a7a;
-  --warning-bg:#fff6db;   /* 淡い黄色 */
-  --warning-fg:#3a2a00;   /* 黄色上の文字は濃茶(AA) */
-
-  /* ホバー/選択 */
-  --hover:#1a2233;        /* 白ではなく濃くする */
-  --focus-ring:0 0 0 3px rgba(103,90,255,.35);
-}
-
-/* 背景とカードのデフォルト */
-body{ background:var(--bg); color:var(--text); }
-.card{ background:var(--surface); border:1px solid var(--border); border-radius:14px; }
-
-/* サイドメニュー／メニュー項目 */
-.nav-item{ color:var(--text-dim); border-radius:12px; }
-.nav-item:hover,.nav-item[aria-current="page"]{
-  background:var(--hover); color:var(--text);
-}
-.nav-item:focus-visible{ box-shadow:var(--focus-ring); outline:none; }
-
-/* ブランドボタン */
-.btn-primary{ background:var(--primary); color:#fff; }
-.btn-primary:hover{ filter:brightness(1.05); }
-.btn-primary:focus-visible{ box-shadow:var(--focus-ring); }
-
-/* バッジ（通知など） */
-.badge{ background:var(--danger); color:#fff; border-radius:9999px; padding:0.125rem 0.5rem; font-size:0.75rem; font-weight:600; }
-
-/* ダッシュボードの黄色ボックス（高コントラスト） */
-.callout{
-  background: #fffbe9;         /* クリーム色背景 */
-  color: #0e1116 !important;   /* 高コントラスト黒文字 */
-  border: 1px solid #f3e8c3;
-  border-radius: 12px;
-  padding: 1rem;
-  font-weight: 600;            /* 視認性向上 */
-}
-.callout * {
-  color: #0e1116 !important;   /* 子孫要素も強制 */
-}
-.callout .btn-primary,
-.callout button {
-  background: #5b42ff !important;
-  color: #fff !important;
-  font-weight: 500;
-}
-
-/* ===== フォームフィールド（ダーク背景で読みやすく） ===== */
-@layer components {
-  .form-field {
-    @apply bg-slate-50 text-slate-900 placeholder-slate-500
-           border border-slate-300 rounded-md
-           px-3 py-2
-           focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500
-           disabled:opacity-60 disabled:cursor-not-allowed;
-  }
-}
-
-/* キャレットと選択範囲の可読性向上 */
-@layer utilities {
-  .caret-readable { caret-color: #374151; } /* slate-700 */
-  .selection-readable::selection { background: #c7d2fe; } /* indigo-200 */
-}
-
-/* ===== 情報チップ（stat-pill）- ダーク背景で読みやすく ===== */
-@layer components {
-  /* ダーク背景上で読みやすい "情報チップ" のベース */
-  .stat-pill {
-    @apply inline-flex items-center gap-2 rounded-2xl px-3 py-1.5 border shadow-sm;
-    background: #ffffff !important;         /* 透明度無し */
-    border-color: rgb(203 213 225 / 1) !important; /* slate-300 */
-    color: #111827 !important;              /* slate-900 */
-    isolation: isolate;                     /* 親のブレンド影響を遮断 */
-    mix-blend-mode: normal !important;
-    opacity: 1 !important;
-  }
-  /* 親の text-white / prose-invert を無効化（子孫すべて） */
-  .stat-pill * {
-    color: #111827 !important; /* slate-900 */
-  }
-  /* 数値を強めに出したいとき */
-  .stat-pill-strong {
-    @apply font-semibold;
-    color: #111827 !important;
-  }
-  /* ダーク版（背景が明るい場所用） */
-  .stat-pill-dark {
-    @apply inline-flex items-center gap-2
-           rounded-md px-2.5 py-1
-           bg-slate-800 border border-slate-500;
-  }
-  .stat-pill-dark * {
-    color: #ffffff !important;
-  }
-}
-
-/* ===== Refined UI System - Dark + Neon with Micro-interactions ===== */
-@theme {
-  /* Extended color tokens for brand and surface */
-  --color-brand-50: #eef2ff;
-  --color-brand-400: #6366f1;
-  --color-brand-600: #4f46e5;
-  --color-brand-700: #4338ca;
-  
-  --color-surface-50: #0f172a;
-  --color-surface-100: #111827;
-  --color-surface-200: #1f2937;
-  
-  /* Extended border radius */
-  --radius-xl2: 1.25rem;
-  
-  /* Custom shadows */
-  --shadow-soft: 0 6px 20px rgba(0,0,0,.25);
-  --shadow-neon: 0 0 0 1px rgba(99,102,241,.35), 0 0 24px rgba(139,92,246,.25);
-  
-  /* Custom timing function */
-  --ease-squish: cubic-bezier(.2,.8,.2,1);
-}
-
-@layer components {
-  /* ===== Cards ===== */
-  .q-card {
-    @apply rounded-2xl border border-slate-700 bg-surface-100 shadow-soft;
-  }
-  .q-card-inner {
-    @apply rounded-xl border border-slate-600 bg-surface-200/40;
-  }
-
-  /* ===== Section Headers ===== */
-  .q-section {
-    @apply flex items-center justify-between mb-2 mt-1;
-  }
-  .q-title {
-    @apply text-lg font-semibold text-white;
-  }
-  .q-subtle {
-    @apply text-sm text-slate-400;
-  }
-  .q-link {
-    @apply text-brand-400 hover:text-brand-600 transition-colors;
-  }
-
-  /* ===== Buttons with press effect ===== */
-  .q-btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl2 px-4 py-2
-           bg-brand-600 text-white shadow-neon
-           focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400
-           active:translate-y-[1px] transition-transform duration-150 ease-squish;
-  }
-  .q-btn-ghost {
-    @apply bg-transparent text-brand-400 hover:bg-slate-800/60 border border-slate-600;
-  }
-
-  /* ===== Inputs (high readability) ===== */
-  .q-input {
-    @apply bg-slate-50 text-slate-900 placeholder-slate-500
-           border border-slate-300 rounded-md px-3 py-2
-           focus:outline-none focus:ring-2 focus:ring-brand-400 focus:border-brand-400;
-  }
-
-  /* ===== Info Pills ===== */
-  .q-pill {
-    @apply inline-flex items-center gap-2 rounded-2xl px-3 py-1.5 border shadow-sm;
-    background: #ffffff !important;         /* 透明度無し */
-    border-color: rgb(203 213 225 / 1) !important; /* slate-300 */
-    color: #111827 !important;              /* slate-900 */
-    isolation: isolate;                     /* 親のブレンド影響を遮断 */
-    mix-blend-mode: normal !important;
-    opacity: 1 !important;
-  }
-  /* 子孫の文字色を強制（親の text-white / prose-invert を打ち消す） */
-  .q-pill * {
-    color: #111827 !important;
-  }
-
-  /* ===== Badges ===== */
-  .q-badge {
-    @apply inline-flex items-center px-2 py-0.5 text-xs rounded-full
-           bg-red-500 text-white border border-black/30;
-  }
-
-  /* ===== Skeleton ===== */
-  .q-skel {
-    @apply animate-pulse rounded-xl bg-slate-700/40;
-  }
-}
-
-@layer utilities {
-  /* ===== Fade-in animation ===== */
-  .enter-fade {
-    animation: enter-fade .28s ease-out both;
-  }
-  @keyframes enter-fade {
-    from { opacity:0; transform: translateY(6px) scale(.98); }
-    to   { opacity:1; transform: none; }
-  }
-}
-
-/* ===== WCAG AA準拠 ダークテーマ統一配色 ===== */
-@layer components {
-  /* 既定カード（推奨） - 背景#1E1E1E、本文#F3F4F6、サブ#D1D5DB */
-  .dark-card-default {
-    @apply rounded-2xl border shadow-sm;
-    background: #1E1E1E !important;
-    border-color: rgba(255,255,255,0.1) !important;
-    color: #F3F4F6 !important;
-  }
-  .dark-card-default .text-muted,
-  .dark-card-default .text-gray-600,
-  .dark-card-default .text-gray-500 {
-    color: #D1D5DB !important;
-  }
-
-  /* ガラス調カード（短文案内用） - 背景白6-8%+ブラー、本文#FFF、サブ白80% */
-  .dark-card-glass {
-    @apply rounded-2xl border shadow-sm;
-    background: rgba(255,255,255,0.07) !important;
-    border-color: rgba(255,255,255,0.1) !important;
-    backdrop-filter: blur(12px);
-    color: #FFFFFF !important;
-  }
-  .dark-card-glass .text-muted,
-  .dark-card-glass .text-gray-600 {
-    color: rgba(255,255,255,0.8) !important;
-  }
-
-  /* グレー統一カード（セクション区切り） - 背景#222、本文#F3F4F6、サブ#9CA3AF */
-  .dark-card-section {
-    @apply rounded-2xl border shadow-sm;
-    background: #222222 !important;
-    border-color: rgba(255,255,255,0.1) !important;
-    color: #F3F4F6 !important;
-  }
-  .dark-card-section .text-muted,
-  .dark-card-section .text-gray-600,
-  .dark-card-section .text-gray-500 {
-    color: #9CA3AF !important;
-  }
-
-  /* 強調数字（白・太字・文字間隔） */
-  .dark-num-emphasis {
-    color: #FFFFFF !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.02em !important;
-  }
-
-  /* hover効果（+5-8%明るく） */
-  .dark-card-default:hover {
-    background: #262626 !important;
-  }
-  .dark-card-glass:hover {
-    background: rgba(255,255,255,0.12) !important;
-  }
-  .dark-card-section:hover {
-    background: #2A2A2A !important;
-  }
-
-  /* フォーカスリング（インディゴ40-70%） */
-  .dark-focus-ring:focus-visible {
-    outline: 2px solid rgba(99, 102, 241, 0.6);
-    outline-offset: 2px;
-  }
-
-  /* ===== ドリル画面専用：白枠ピル・入力・ボタン（厳密値） ===== */
-  /* 本文: #F9FAFB (ほぼ白) font-weight 600, サブ: #E5E7EB */
-  /* 背景: 白8% → hover 12% → focus 16% */
-  /* 枠: 白24% → hover 32% */
-  /* プレースホルダー: #CBD5E1, キャレット: #FFFFFF */
-
-  /* ピル・チップ基本 */
-  .drill-pill {
-    background: rgba(255,255,255,0.08) !important;
-    border: 1px solid rgba(255,255,255,0.24) !important;
-    color: #F9FAFB !important;
-    font-weight: 600 !important;
-    font-size: 15px;
-    line-height: 1.5;
-    letter-spacing: 0.02em;
-    border-radius: 0.75rem;
-    padding: 0.5rem 1rem;
-    transition: all 0.2s ease;
-  }
-  .drill-pill:hover {
-    background: rgba(255,255,255,0.12) !important;
-    border-color: rgba(255,255,255,0.32) !important;
-    color: #F9FAFB !important; /* 文字色固定 */
-  }
-  .drill-pill:focus,
-  .drill-pill:focus-visible {
-    background: rgba(255,255,255,0.16) !important;
-    border-color: transparent !important;
-    outline: 2px solid rgba(79,70,229,0.5);
-    outline-offset: 0;
-    color: #F9FAFB !important; /* 文字色固定 */
-  }
-  .drill-pill:disabled,
-  .drill-pill[disabled] {
-    background: rgba(255,255,255,0.06) !important;
-    border-color: rgba(255,255,255,0.16) !important;
-    color: #9CA3AF !important;
-    cursor: not-allowed;
-  }
-
-  /* サブラベル（アイコン・補助文字） */
-  .drill-pill-sub {
-    color: #E5E7EB !important;
-    font-weight: 600 !important;
-  }
-
-  /* 入力フィールド（テキスト・セレクト） */
-  .drill-input {
-    background: rgba(255,255,255,0.08) !important;
-    border: 1px solid rgba(255,255,255,0.24) !important;
-    color: #F9FAFB !important;
-    font-weight: 600 !important;
-    font-size: 15px;
-    line-height: 1.5;
-    border-radius: 0.75rem;
-    padding: 0.625rem 1rem;
-    transition: all 0.2s ease;
-    caret-color: #FFFFFF;
-  }
-  .drill-input::placeholder {
-    color: #CBD5E1 !important;
-    font-weight: 500 !important;
-  }
-  .drill-input:hover {
-    background: rgba(255,255,255,0.12) !important;
-    border-color: rgba(255,255,255,0.32) !important;
-    color: #F9FAFB !important; /* 文字色固定 */
-  }
-  .drill-input:focus,
-  .drill-input:focus-visible {
-    background: rgba(255,255,255,0.16) !important;
-    border-color: transparent !important;
-    outline: 2px solid rgba(79,70,229,0.5);
-    outline-offset: 0;
-    color: #F9FAFB !important; /* 文字色固定 */
-  }
-  .drill-input:disabled {
-    background: rgba(255,255,255,0.06) !important;
-    border-color: rgba(255,255,255,0.16) !important;
-    color: #9CA3AF !important;
-  }
-
-  /* セレクト（ドロップダウン） */
-  .drill-select {
-    background: rgba(255,255,255,0.08) !important;
-    border: 1px solid rgba(255,255,255,0.24) !important;
-    color: #F9FAFB !important;
-    font-weight: 600 !important;
-    font-size: 15px;
-    line-height: 1.5;
-    border-radius: 0.75rem;
-    padding: 0.5rem 2rem 0.5rem 1rem;
-    transition: all 0.2s ease;
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23F9FAFB' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
-    background-position: right 0.5rem center;
-    background-repeat: no-repeat;
-    background-size: 1.25rem;
-  }
-  .drill-select:hover {
-    background-color: rgba(255,255,255,0.12) !important;
-    border-color: rgba(255,255,255,0.32) !important;
-    color: #F9FAFB !important; /* 文字色固定 */
-  }
-  .drill-select:focus,
-  .drill-select:focus-visible {
-    background-color: rgba(255,255,255,0.16) !important;
-    border-color: transparent !important;
-    outline: 2px solid rgba(79,70,229,0.5);
-    outline-offset: 0;
-    color: #F9FAFB !important; /* 文字色固定 */
-  }
-  .drill-select:disabled {
-    background: rgba(255,255,255,0.06) !important;
-    border-color: rgba(255,255,255,0.16) !important;
-    color: #9CA3AF !important;
-  }
-
-  /* 小ボタン（保存・適用など） */
-  .drill-btn {
-    background: rgba(255,255,255,0.08) !important;
-    border: 1px solid rgba(255,255,255,0.24) !important;
-    color: #F9FAFB !important;
-    font-weight: 700 !important;
-    font-size: 15px;
-    line-height: 1.5;
-    letter-spacing: 0.03em; /* 数字/短文は濃く */
-    border-radius: 0.75rem;
-    padding: 0.625rem 1.25rem;
-    min-height: 44px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .drill-btn:hover {
-    background: rgba(255,255,255,0.12) !important;
-    border-color: rgba(255,255,255,0.32) !important;
-    color: #F9FAFB !important; /* 文字色固定 */
-  }
-  .drill-btn:focus,
-  .drill-btn:focus-visible {
-    background: rgba(255,255,255,0.16) !important;
-    border-color: transparent !important;
-    outline: 2px solid rgba(79,70,229,0.5);
-    outline-offset: 0;
-    color: #F9FAFB !important; /* 文字色固定 */
-  }
-  .drill-btn:disabled {
-    background: rgba(255,255,255,0.06) !important;
-    border-color: rgba(255,255,255,0.16) !important;
-    color: #9CA3AF !important;
-    cursor: not-allowed;
-  }
-
-  /* フィルタチップ */
-  .drill-filter-chip {
-    background: rgba(255,255,255,0.08) !important;
-    border: 1px solid rgba(255,255,255,0.24) !important;
-    color: #F9FAFB !important;
-    font-weight: 600 !important;
-    font-size: 14px;
-    line-height: 1.45;
-    letter-spacing: 0.02em;
-    border-radius: 0.5rem;
-    padding: 0.375rem 0.875rem;
-    transition: all 0.2s ease;
-    cursor: pointer;
-  }
-  .drill-filter-chip:hover {
-    background: rgba(255,255,255,0.12) !important;
-    border-color: rgba(255,255,255,0.32) !important;
-    color: #F9FAFB !important; /* 文字色固定 */
-  }
-
-  /* 選択肢（通常） */
-  .drill-choice {
-    background: rgba(255,255,255,0.08) !important;
-    border: 1px solid rgba(255,255,255,0.24) !important;
-    color: #F9FAFB !important;
-    font-weight: 600 !important;
-    font-size: 15px;
-    line-height: 1.5;
-    border-radius: 0.75rem;
-    padding: 1rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .drill-choice:hover:not(.drill-choice-selected):not(.drill-choice-correct):not(.drill-choice-incorrect) {
-    background: rgba(255,255,255,0.12) !important;
-    border-color: rgba(255,255,255,0.32) !important;
-    color: #F9FAFB !important; /* 文字色固定 */
-  }
-
-  /* 選択中 */
-  .drill-choice-selected {
-    background: rgba(255,255,255,0.16) !important;
-    border-color: rgba(79,70,229,0.5) !important;
-    font-weight: 700 !important;
-    border-width: 2px !important;
-    color: #F9FAFB !important; /* 文字色固定 */
-  }
-  .drill-choice-selected:hover {
-    color: #F9FAFB !important; /* hover時も文字色固定 */
-  }
-
-  /* 正解 */
-  .drill-choice-correct {
-    background: rgba(16,185,129,0.18) !important; /* 緑18% */
-    border-color: rgba(16,185,129,0.5) !important;
-    color: #F9FAFB !important;
-    font-weight: 700 !important;
-  }
-  .drill-choice-correct:hover {
-    color: #F9FAFB !important; /* hover時も文字色固定 */
-  }
-
-  /* 不正解 */
-  .drill-choice-incorrect {
-    background: rgba(239,68,68,0.18) !important; /* 赤18% */
-    border-color: rgba(239,68,68,0.5) !important;
-    color: #F9FAFB !important;
-    font-weight: 700 !important;
-  }
-  .drill-choice-incorrect:hover {
-    color: #F9FAFB !important; /* hover時も文字色固定 */
-  }
-
-  /* 難易度バッジ（ドリル問題ヘッダー右側） */
-  .drill-difficulty-badge {
-    background: rgba(255,255,255,0.12) !important;
-    border: 1px solid rgba(255,255,255,0.24) !important;
-    color: #FFFFFF !important;
-    font-weight: 700 !important;
-    font-size: 13px;
-    line-height: 28px;
-    letter-spacing: 0.03em;
-    border-radius: 0.625rem;
-    padding: 0 12px;
-    min-width: 56px;
-    white-space: nowrap;
-    transition: all 0.2s ease;
-  }
-  .drill-difficulty-badge:hover {
-    background: rgba(255,255,255,0.16) !important;
-    border-color: rgba(255,255,255,0.32) !important;
-    color: #FFFFFF !important; /* 文字色固定 */
-  }
-  .drill-difficulty-badge:focus-visible {
-    outline: 2px solid rgba(79,70,229,0.5);
-    outline-offset: 0;
-  }
-  .drill-difficulty-badge:disabled,
-  .drill-difficulty-badge[disabled] {
-    background: rgba(255,255,255,0.06) !important;
-    border-color: rgba(255,255,255,0.16) !important;
-    color: #9CA3AF !important;
-  }
-}
-
-/* ===== Anti-flicker toolbelt ===== */
-
-/* ユーザーが「動きを減らす」を選んだ時はアニメ全停止 */
-@media (prefers-reduced-motion: reduce) {
-  *:not(.allow-anim), *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* ルート遷移や重処理一時停止用：<body class="no-anim"> を付与すれば一括停止 */
-body.no-anim *, body.no-anim *::before, body.no-anim *::after {
-  animation: none !important;
-  transition: none !important;
-}
-
-/* --- Flicker killers --- */
-.animate-pulse,
-[data-animate="pulse"],
-[data-animate="shimmer"],
-.skeleton,
-.skeleton::before,
-.skeleton::after {
-  animation: none !important;
-  background-image: none !important;
-}
+/* ===== Legacy Compatibility (後で削除予定) ===== */
+.bg-app { @apply bg-background text-foreground; }
+.bg-surface2 { @apply bg-muted; }
+.text-brand { @apply text-primary; }
+.text-muted { @apply text-muted-foreground; }
+.border-subtle { @apply border-border; }
