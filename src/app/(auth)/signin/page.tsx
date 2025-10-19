@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
+import haptics from "@/lib/haptics";
 
 const ERROR_MESSAGES: Record<string, string> = {
   OAuthSignin: "プロバイダへの接続に失敗しました",
@@ -28,6 +29,7 @@ export default function SignInPage() {
 
   const handleEmailSignin = async (e: React.FormEvent) => {
     e.preventDefault();
+    haptics.formSubmit();
     setLoading(true);
     setError("");
 
@@ -38,14 +40,17 @@ export default function SignInPage() {
     });
 
     if (result?.error) {
+      haptics.formError();
       setError(ERROR_MESSAGES.CredentialsSignin);
       setLoading(false);
     } else if (result?.ok) {
+      haptics.formSuccess();
       router.push("/dashboard");
     }
   };
 
   const handleOAuth = (provider: "google" | "line") => {
+    haptics.buttonClick();
     signIn(provider, { callbackUrl: "/dashboard" });
   };
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import PlanGate from '@/components/PlanGate';
+import haptics from '@/lib/haptics';
 
 type Card = {
   questionId: string;
@@ -47,6 +48,12 @@ export default function FlashcardsPage() {
 
   async function review(result: 'correct' | 'wrong') {
     if (!current) return;
+    // Haptic feedback based on result
+    if (result === 'correct') {
+      haptics.flashcardCorrect();
+    } else {
+      haptics.flashcardWrong();
+    }
     try {
       await fetch('/api/flashcards/review', {
         method: 'POST',
@@ -121,7 +128,10 @@ export default function FlashcardsPage() {
             <div className="mt-4">
               <button
                 className="rounded bg-indigo-600 px-4 py-2 text-white"
-                onClick={() => setShow(true)}
+                onClick={() => {
+                  haptics.showAnswer();
+                  setShow(true);
+                }}
                 data-qa="btn-show"
               >
                 答えを見る

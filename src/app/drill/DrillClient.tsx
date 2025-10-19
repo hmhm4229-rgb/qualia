@@ -17,6 +17,7 @@ import { fetchJSON } from '@/lib/net';
 import { enqueue } from '@/lib/offlineQueue';
 import { EXAMS, getSubjects, type ExamId } from '@/lib/exams';
 import { drillStrategyLabelJA } from '@/lib/i18n/drill';
+import haptics from '@/lib/haptics';
 
 type Choice = { id: string; label: string; text: string; isCorrect?: boolean };
 type Question = {
@@ -459,6 +460,7 @@ export default function DrillClient() {
 
   const handleChoiceClick = useCallback(
     (choice: Choice, choiceIndex: number) => {
+      haptics.selectAnswer();
       setSelectedChoice(choice.id);
       setCursor(choiceIndex);
       setSrMsg('');
@@ -508,6 +510,7 @@ export default function DrillClient() {
 
     if (feedback === null) {
       if (!selectedChoice || !sessionId) {
+        haptics.error();
         setSrMsg('選択肢を選択してください');
         const firstRadio =
           radiosRef.current?.querySelector<HTMLElement>('[role="radio"]');
@@ -515,6 +518,7 @@ export default function DrillClient() {
         return;
       }
 
+      haptics.submitAnswer();
       const latencyMs = Date.now() - questionStartedAt;
       const body = {
         questionId: currentQuestion.id,
@@ -528,6 +532,12 @@ export default function DrillClient() {
         const isCorrect = Boolean((json as { correct?: boolean })?.correct);
         setFeedback(isCorrect);
         setSrMsg(isCorrect ? '正解' : '不正解');
+        // Haptic feedback for correct/wrong answer
+        if (isCorrect) {
+          haptics.correctAnswer();
+        } else {
+          haptics.wrongAnswer();
+        }
       } catch (err: unknown) {
         const e = err as { status?: number; body?: string };
         if (e.status === 402) {
@@ -551,6 +561,7 @@ export default function DrillClient() {
       return;
     }
 
+    haptics.nextQuestion();
     setShowExplanation(false);
     setSrMsg('');
     await fetchNext();
