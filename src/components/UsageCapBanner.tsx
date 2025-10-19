@@ -15,8 +15,8 @@ export default function UsageCapBanner() {
 
   if (u.plan === 'pro') {
     return (
-      <div className="dark:dark-card-glass rounded border p-3 text-sm bg-white not-prose" data-qa="usage-banner">
-        <div className="stat-pill !text-slate-900 [&_*]:!text-slate-900 !opacity-100">
+      <div className="dark:dark-card-glass rounded border p-3 text-sm bg-card not-prose" data-qa="usage-banner">
+        <div className="stat-pill !text-foreground [&_*]:!text-foreground !opacity-100">
           <span>現在のプラン：</span>
           <strong className="stat-pill-strong">Pro</strong>
           <span>（無制限）</span>
@@ -29,11 +29,11 @@ export default function UsageCapBanner() {
   return (
     <div
       className={`rounded border p-3 text-sm not-prose ${
-        u.remaining === 0 ? 'bg-red-50 border-red-200 text-red-700 dark:bg-red-900/20 dark:border-red-800 dark:text-red-300' : 'dark:dark-card-glass bg-white'
+        u.remaining === 0 ? 'bg-red-50 border-red-200 text-red-700 dark:bg-red-900/20 dark:border-red-800 dark:text-red-300' : 'dark:dark-card-glass bg-card'
       }`}
       data-qa="usage-banner"
     >
-      <div className="stat-pill !text-slate-900 [&_*]:!text-slate-900 !opacity-100">
+      <div className="stat-pill !text-foreground [&_*]:!text-foreground !opacity-100">
         <span>今日の回答：</span>
         <strong className="stat-pill-strong">{u.count}</strong>
         <span>/</span>

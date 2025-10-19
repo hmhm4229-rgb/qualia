@@ -4,7 +4,7 @@ export default function OfflinePage() {
   return (
     <main className="mx-auto max-w-md p-6 text-center space-y-3" id="main">
       <h1 className="text-lg font-semibold">オフラインです</h1>
-      <p className="text-gray-600 dark:text-gray-400">
+      <p className="text-muted-foreground">
         ネットワークに接続できません。接続後に再読み込みしてください。
       </p>
       <div className="flex justify-center">

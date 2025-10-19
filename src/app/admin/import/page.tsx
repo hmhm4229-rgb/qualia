@@ -40,14 +40,14 @@ export default function AdminImportPage() {
       <h1 className="text-xl font-semibold">CSV一括登録</h1>
       <section className="rounded border p-4 space-y-3">
         <div className="text-sm">
-          <div className="font-medium mb-1">モード選抁E/div>
+          <div className="font-medium mb-1">モード選択</div>
           <label className="flex items-center gap-2">
             <input type="radio" checked={mode === 'skip'} onChange={() => setMode('skip')} />
-            <span>skip�E�既存�E無視！E/span>
+            <span>skip = 既存を無視</span>
           </label>
           <label className="flex items-center gap-2">
             <input type="radio" checked={mode === 'upsert'} onChange={() => setMode('upsert')} />
-            <span>upsert�E�既存�E上書き！E/span>
+            <span>upsert = 既存を上書き</span>
           </label>
         </div>
         <div>
@@ -64,7 +64,7 @@ export default function AdminImportPage() {
           onClick={upload}
           disabled={busy || !file}
         >
-          {busy ? 'アチE�Eロード中...' : 'アチE�EローチE}
+          {busy ? 'アップロード中...' : 'アップロード'}
         </button>
       </section>
 
@@ -76,14 +76,14 @@ export default function AdminImportPage() {
           ) : (
             <div className="text-sm space-y-1">
               <div>全行数: {result.summary?.total}</div>
-              <div>新規作�E: {result.summary?.created}</div>
+              <div>新規作成: {result.summary?.created}</div>
               <div>更新: {result.summary?.updated}</div>
-              <div>スキチE�E: {result.summary?.skipped}</div>
-              <div>重褁E���E: {result.summary?.duplicated}</div>
+              <div>スキップ: {result.summary?.skipped}</div>
+              <div>重複検出: {result.summary?.duplicated}</div>
               <div>エラー: {result.summary?.errors}</div>
               {result.dupSamples && result.dupSamples.length > 0 && (
-                <div className="mt-2 text-xs text-gray-600">
-                  <div className="font-medium">重褁E��ンプル�E�最大5件�E�E</div>
+                <div className="mt-2 text-xs text-muted-foreground">
+                  <div className="font-medium">重複サンプル（最大5件）</div>
                   <ul className="list-disc list-inside">
                     {result.dupSamples.map((d, i) => (
                       <li key={i}>
@@ -95,7 +95,7 @@ export default function AdminImportPage() {
               )}
               {result.errors && result.errors.length > 0 && (
                 <div className="mt-2 text-xs text-red-700">
-                  <div className="font-medium">エラー詳細�E�最大5件�E�E</div>
+                  <div className="font-medium">エラー詳細（最大5件）</div>
                   <ul className="list-disc list-inside">
                     {result.errors.map((err, i) => (
                       <li key={i}>{err}</li>
@@ -108,11 +108,11 @@ export default function AdminImportPage() {
         </section>
       )}
 
-      <section className="rounded border p-4 space-y-2 text-xs text-gray-600">
-        <div className="font-medium text-sm">CSVフォーマッチE/div>
-        <div>忁E���E: subject_key, stem, choiceA, choiceB, choiceC, choiceD, correct</div>
-        <div>任意�E: explanation, tags�E�パイプ区刁E���E�E difficulty, qualification_code</div>
-        <div>重褁E�E問題文のchecksum�E�EHA256�E�で判定します、E/div>
+      <section className="rounded border p-4 space-y-2 text-xs text-muted-foreground">
+        <div className="font-medium text-sm">CSVフォーマット</div>
+        <div>必須項目: subject_key, stem, choiceA, choiceB, choiceC, choiceD, correct</div>
+        <div>任意項目: explanation, tags（パイプ区切り）, difficulty, qualification_code</div>
+        <div>重複は問題文のchecksum（SHA256）で判定します。</div>
       </section>
     </main>
   );

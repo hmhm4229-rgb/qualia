@@ -52,7 +52,7 @@ export default function PricingPage() {
         <div className="dark:dark-card-glass rounded border p-3 text-sm" data-qa="current-plan">
           現在のプラン: <strong>{me.plan}</strong> ({me.status})
           {me.currentPeriodEnd && (
-            <span className="ml-2 text-gray-500 dark:text-gray-400">
+            <span className="ml-2 text-muted-foreground dark:text-gray-400">
               次回更新日 {new Date(me.currentPeriodEnd).toLocaleDateString('ja-JP')}
             </span>
           )}

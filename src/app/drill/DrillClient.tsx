@@ -150,7 +150,7 @@ function QuotaModal({ onClose }:{ onClose:()=>void }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative w-full max-w-md dark:dark-card-default rounded-2xl bg-white p-5 shadow-xl">
+      <div className="relative w-full max-w-md dark:dark-card-default rounded-2xl bg-card p-5 shadow-xl">
         <PlanGate title="本日の上限に達しました" message="無料�Eランは1日10問までです。アチE�Eグレードで上限なく学習できます、E />
         <div className="mt-3 text-right">
           <button className="text-sm text-gray-600 dark:text-gray-400" onClick={onClose}>閉じめE/button>
@@ -740,7 +740,7 @@ export default function DrillClient() {
               {showExplanation && currentQuestion.explanation && (
                 <div
                   id={explanationId}
-                  className="dark:dark-card-section mt-2 rounded border bg-gray-50 p-3 text-sm"
+                  className="dark:dark-card-section mt-2 rounded border bg-secondary p-3 text-sm"
                   data-qa="explanation"
                 >
                   {currentQuestion.explanation}

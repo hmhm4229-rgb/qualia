@@ -38,12 +38,12 @@ export default function AdminQuestionsPage() {
       </div>
       <div className="space-y-2" data-qa="admin-list">
         {items.map(it => (
-          <Link key={it.id} href={`/admin/questions/${it.id}`} data-qa="admin-item" className="block rounded border p-3 hover:bg-gray-50">
+          <Link key={it.id} href={`/admin/questions/${it.id}`} data-qa="admin-item" className="block rounded border p-3 hover:bg-muted">
             <div className="text-sm tabular-nums">{it.slug} / {it.subjectKey}</div>
             <div className="text-sm">{it.stem}</div>
           </Link>
         ))}
-        {items.length === 0 && <div className="text-sm text-gray-500">チE�EタなぁE/div>}
+        {items.length === 0 && <div className="text-sm text-muted-foreground">チE�EタなぁE/div>}
       </div>
     </main>
   );

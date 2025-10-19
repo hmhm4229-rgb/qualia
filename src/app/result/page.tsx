@@ -68,7 +68,7 @@ export default async function ResultPage({ searchParams }: { searchParams: Promi
                 弱点ドリルへ
               </Link>
             ) : (
-              <p className="text-sm text-gray-600">全科目クリアです。次の模試に進みましょぁE��E/p>
+              <p className="text-sm text-muted-foreground">全科目クリアです。次の模試に進みましょぁE��E/p>
             )}
             {sessionId && (
               <Link

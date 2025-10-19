@@ -121,11 +121,11 @@ export default function SettingsPage() {
 
       <section className="card card-pad space-y-3">
         <div>
-          <div className="text-sm text-gray-600">現在のプラン</div>
+          <div className="text-sm text-muted-foreground">現在のプラン</div>
           <div className="text-xl font-semibold">
             {plan==='pro' ? 'Pro�E�無制限！E : plan==='light' ? 'Light�E�E日100問！E : plan==='loading' ? '...' : 'Free�E�E日10問！E}
           </div>
-          {period && <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">現在の請求期間�E終亁E��定：{period}</div>}
+          {period && <div className="text-xs text-muted-foreground dark:text-gray-400 mt-1">現在の請求期間�E終亁E��定：{period}</div>}
         </div>
 
         <div className="flex gap-2 flex-wrap">
@@ -161,7 +161,7 @@ export default function SettingsPage() {
               <UpgradeButton plan="light" />
               <UpgradeButton plan="pro" />
             </div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">アチE�Eグレード�EぁE��でも可能です、E/div>
+            <div className="text-xs text-muted-foreground dark:text-gray-400">アチE�Eグレード�EぁE��でも可能です、E/div>
           </div>
         )}
 
@@ -171,7 +171,7 @@ export default function SettingsPage() {
           </div>
         )}
 
-        <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
+        <p className="text-xs text-muted-foreground dark:text-gray-400 mt-2">
           解紁E�EぁE��でも可能です。�Eランペ�EジからぁE��でも�E登録できます、E        </p>
       </section>
 
@@ -204,13 +204,13 @@ export default function SettingsPage() {
           >
             保孁E          </button>
         </div>
-        <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">空欁E��するとリマインダーが無効になります、E/p>
+        <p className="mt-2 text-xs text-muted-foreground dark:text-gray-400">空欁E��するとリマインダーが無効になります、E/p>
       </section>
 
       <section className="card card-pad space-y-3">
         <h2 className="font-medium">学習目樁E/h2>
         {!pref ? (
-          <div className="text-sm text-gray-500 dark:text-gray-400">読み込み中…</div>
+          <div className="text-sm text-muted-foreground dark:text-gray-400">読み込み中…</div>
         ) : (
           <div className="grid gap-2">
             <label className="text-sm">
@@ -283,7 +283,7 @@ export default function SettingsPage() {
 
       <section className="card card-pad">
         <div className="text-sm font-medium mb-2">タグ表示設宁E/div>
-        <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">タグの表示名や並び頁E��編雁E��きます、E/p>
+        <p className="text-sm text-muted-foreground dark:text-gray-400 mb-2">タグの表示名や並び頁E��編雁E��きます、E/p>
         <Link href="/settings/tags" className="text-sm text-blue-600 hover:underline">
           タグ辞書と並び頁E��編雁EↁE        </Link>
       </section>
@@ -382,7 +382,7 @@ function ReminderSection(){
         <button className="button-tap ml-auto rounded bg-primary text-primary-foreground px-4 py-2 text-sm" onClick={save} data-qa="btn-save-reminder">保孁E/button>
       </div>
       {msg && <div className="mt-2 text-xs text-emerald-700">{msg}</div>}
-      <div className="mt-2 text-xs text-gray-500 dark:text-gray-400">※ 通知はアプリ冁E�Eルに表示�E�メール/Pushは封E��拡張�E�。本番は Vercel Cron で <code>/api/cron/notifications/run</code> めE刁E��などで叩ぁE��ください、E/div>
+      <div className="mt-2 text-xs text-muted-foreground dark:text-gray-400">※ 通知はアプリ冁E�Eルに表示�E�メール/Pushは封E��拡張�E�。本番は Vercel Cron で <code>/api/cron/notifications/run</code> めE刁E��などで叩ぁE��ください、E/div>
     </div>
   );
 }
@@ -415,7 +415,7 @@ function InvoicesSection() {
     <section className="card card-pad" data-qa="invoices-section">
       <div className="text-sm font-medium mb-2">領収書 / 請求履歴</div>
       {items.length === 0 ? (
-        <div className="text-sm text-gray-600 dark:text-gray-400">まだ請求履歴がありません、E/div>
+        <div className="text-sm text-muted-foreground dark:text-gray-400">まだ請求履歴がありません、E/div>
       ) : (
         <div className="table-responsive overflow-x-auto -mx-3 sm:mx-0">
           <table className="min-w-[720px] w-full text-sm">
@@ -442,7 +442,7 @@ function InvoicesSection() {
                     <td className="py-2 px-2 text-xs">{period}</td>
                     <td className="py-2 px-2 tabular-nums">{inv.total.toLocaleString()} {inv.currency}</td>
                     <td className="py-2 px-2">
-                      <span className={inv.status === 'paid' ? 'text-emerald-700' : 'text-gray-600'}>{inv.status}</span>
+                      <span className={inv.status === 'paid' ? 'text-emerald-700' : 'text-muted-foreground'}>{inv.status}</span>
                     </td>
                     <td className="py-2 px-2 space-x-2">
                       {inv.hostedInvoiceUrl && (

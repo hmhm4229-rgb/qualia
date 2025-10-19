@@ -60,10 +60,10 @@ export default function SignInPage() {
         <div className="bg-card rounded-2xl shadow-xl border border p-8">
           {/* Header */}
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">
+            <h1 className="text-3xl font-bold text-foreground mb-2">
               ようこそ
             </h1>
-            <p className="text-sm text-slate-600 dark:text-slate-400">
+            <p className="text-sm text-muted-foreground">
               サインインして学習を続けましょう
             </p>
           </div>
@@ -80,7 +80,7 @@ export default function SignInPage() {
           {/* Email/Password Form */}
           <form onSubmit={handleEmailSignin} className="space-y-5">
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+              <label htmlFor="email" className="block text-sm font-medium text-foreground mb-2">
                 メールアドレス
               </label>
               <input
@@ -91,9 +91,9 @@ export default function SignInPage() {
                 required
                 disabled={loading}
                 autoComplete="email"
-                className="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-600
-                  bg-white dark:bg-slate-700 text-slate-900 dark:text-white
-                  placeholder-slate-400 dark:placeholder-slate-500
+                className="w-full px-4 py-3 rounded-lg border border
+                  bg-background text-foreground
+                  placeholder-muted-foreground
                   focus:ring-2 focus:ring-ring focus:border-transparent
                   disabled:opacity-50 disabled:cursor-not-allowed
                   transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
@@ -102,7 +102,7 @@ export default function SignInPage() {
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+              <label htmlFor="password" className="block text-sm font-medium text-foreground mb-2">
                 パスワード
               </label>
               <div className="relative">
@@ -114,9 +114,9 @@ export default function SignInPage() {
                   required
                   disabled={loading}
                   autoComplete="current-password"
-                  className="w-full px-4 py-3 pr-12 rounded-lg border border-slate-300 dark:border-slate-600
-                    bg-white dark:bg-slate-700 text-slate-900 dark:text-white
-                    placeholder-slate-400 dark:placeholder-slate-500
+                  className="w-full px-4 py-3 pr-12 rounded-lg border border
+                    bg-background text-foreground
+                    placeholder-muted-foreground
                     focus:ring-2 focus:ring-ring focus:border-transparent
                     disabled:opacity-50 disabled:cursor-not-allowed
                     transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
@@ -126,7 +126,7 @@ export default function SignInPage() {
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   disabled={loading}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-muted-foreground hover:text-foreground transition-colors"
                   aria-label={showPassword ? "パスワードを隠す" : "パスワードを表示"}
                 >
                   {showPassword ? (
@@ -169,10 +169,10 @@ export default function SignInPage() {
           {/* Divider */}
           <div className="relative my-8">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-slate-300 dark:border-slate-600" />
+              <div className="w-full border-t border" />
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="px-4 bg-card text-slate-500 dark:text-slate-400 font-medium">
+              <span className="px-4 bg-card text-muted-foreground font-medium">
                 または
               </span>
             </div>
@@ -185,10 +185,10 @@ export default function SignInPage() {
               onClick={() => handleOAuth("google")}
               disabled={loading}
               className="w-full flex items-center justify-center gap-3 px-4 py-3
-                bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600
-                rounded-lg hover:bg-slate-50 dark:hover:bg-slate-600 hover:shadow-md
+                bg-background border border
+                rounded-lg hover:bg-muted hover:shadow-md
                 disabled:opacity-50 disabled:cursor-not-allowed
-                transition-all duration-200 shadow-sm font-medium text-slate-700 dark:text-slate-200"
+                transition-all duration-200 shadow-sm font-medium text-foreground"
             >
               <GoogleIcon />
               <span>Google でサインイン</span>
@@ -210,7 +210,7 @@ export default function SignInPage() {
           </div>
 
           {/* Footer */}
-          <p className="mt-8 text-center text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+          <p className="mt-8 text-center text-xs text-muted-foreground leading-relaxed">
             サインインすることで、
             <a href="/terms" className="underline hover:text-slate-700 dark:hover:text-slate-300 transition-colors">利用規約</a>
             および
@@ -220,9 +220,9 @@ export default function SignInPage() {
         </div>
 
         {/* Signup hint */}
-        <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
+        <p className="mt-6 text-center text-sm text-muted-foreground">
           アカウントをお持ちでない方は、
-          <span className="font-semibold text-slate-700 dark:text-slate-300">Google または LINE</span>
+          <span className="font-semibold text-foreground">Google または LINE</span>
           でサインインすると自動で作成されます。
         </p>
       </div>

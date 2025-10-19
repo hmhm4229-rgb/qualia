@@ -61,12 +61,12 @@ export default function BatchExplainPage(){
         <button onClick={()=>runBatch(false)} disabled={busy==='batch'} className="rounded bg-primary text-primary-foreground px-3 py-1.5 text-sm">{busy==='batch'?'生成中…':'一括生成'}</button>
         <button onClick={()=>runBatch(true)} className="rounded border px-3 py-1.5 text-sm">既存ドラフトを上書きして生成</button>
         <button onClick={loadList} className="rounded border px-3 py-1.5 text-sm">一覧を更新</button>
-        <p className="text-xs text-gray-500">※ キー未設定時はダミー文字列で生成されます。</p>
+        <p className="text-xs text-muted-foreground">※ キー未設定時はダミー文字列で生成されます。</p>
       </section>
 
       <section className="rounded border p-2 overflow-x-auto">
         <table className="min-w-[1000px] w-full text-sm">
-          <thead className="bg-gray-50">
+          <thead className="bg-secondary">
             <tr>
               <th className="p-2"><input type="checkbox" onChange={e=>{
                 const all = e.target.checked; const next:Record<string,boolean> = {};
@@ -83,7 +83,7 @@ export default function BatchExplainPage(){
                 <tr key={it.draftId} className="border-t align-top">
                   <td className="p-2"><input type="checkbox" checked={!!selected[it.draftId]} onChange={e=>setSelected({...selected, [it.draftId]: e.target.checked})} /></td>
                   <td className="p-2 w-[28%]">
-                    <div className="text-xs text-gray-500">{it.questionId}</div>
+                    <div className="text-xs text-muted-foreground">{it.questionId}</div>
                     <div className="text-sm whitespace-pre-wrap">{it.stem.slice(0,240)}{it.stem.length>240?'…':''}</div>
                   </td>
                   <td className="p-2">
@@ -116,7 +116,7 @@ export default function BatchExplainPage(){
         <button onClick={()=>bulk('approve')} disabled={busy==='approve'} className="rounded bg-primary text-primary-foreground px-3 py-1.5 text-sm">選択を一括承認</button>
         <button onClick={()=>bulk('reject')} className="rounded border px-3 py-1.5 text-sm">選択を却下</button>
         <button onClick={()=>bulk('regenerate')} className="rounded border px-3 py-1.5 text-sm">選択を再生成</button>
-        <span className="text-xs text-gray-500">※ 承認すると question.explanation に反映されます。</span>
+        <span className="text-xs text-muted-foreground">※ 承認すると question.explanation に反映されます。</span>
       </section>
     </main>
   );

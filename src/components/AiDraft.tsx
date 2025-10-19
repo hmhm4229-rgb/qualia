@@ -103,7 +103,7 @@ export default function AiDraft({ questionId, chosenLabel, userId }: AiDraftProp
               役に立った
             </button>
             <button
-              className="rounded bg-gray-400 text-white px-2 py-1 min-h-[32px] hover:bg-gray-500 disabled:opacity-50"
+              className="rounded bg-gray-400 text-white px-2 py-1 min-h-[32px] hover:bg-secondary0 disabled:opacity-50"
               onClick={() => submitFeedback(2)}
               data-qa="feedback-not-helpful"
             >

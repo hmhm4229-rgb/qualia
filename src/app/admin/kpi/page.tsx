@@ -27,11 +27,11 @@ export default function KpiPage() {
 
   return (
     <main className="mx-auto max-w-screen-lg p-6 space-y-6" data-page="kpi">
-      <h1 className="text-lg font-semibold">KPIダチE��ュボ�EチE/h1>
+      <h1 className="text-lg font-semibold">KPIダッシュボード</h1>
 
       <section className="grid md:grid-cols-3 gap-4">
         <div className="rounded border p-4">
-          <div className="text-sm text-gray-600">TTFD p50�E�中央値�E�E/div>
+          <div className="text-sm text-gray-600">TTFD p50（中央値）</div>
           <div className="text-3xl font-bold tabular-nums">
             {data.ttfd?.overall?.p50 ?? 0}s
           </div>
@@ -46,7 +46,7 @@ export default function KpiPage() {
           </div>
         </div>
         <div className="rounded border p-4">
-          <div className="text-sm text-gray-600">目標（≤30s�E�達成！E/div>
+          <div className="text-sm text-gray-600">目標（≤30s）達成</div>
           <div
             className={`text-2xl font-semibold ${
               (data.ttfd?.overall?.p50 ?? 999) <= 30
@@ -54,15 +54,15 @@ export default function KpiPage() {
                 : 'text-red-600'
             }`}
           >
-            {(data.ttfd?.overall?.p50 ?? 999) <= 30 ? 'OK' : '要改喁E}
+            {(data.ttfd?.overall?.p50 ?? 999) <= 30 ? 'OK' : '要改善'}
           </div>
         </div>
       </section>
 
       <section className="rounded border p-4">
         <div className="flex items-center justify-between">
-          <div className="text-sm text-gray-600">TTFD 日次 p50�E�直迁E4日�E�E/div>
-          <div className="text-xs text-gray-500">小さぁE��ど良ぁE/div>
+          <div className="text-sm text-gray-600">TTFD 日次 p50（直近14日）</div>
+          <div className="text-xs text-gray-500">小さいほど良い</div>
         </div>
         <div className="mt-2 text-primary">
           <Sparkline data={spark} />
@@ -70,11 +70,11 @@ export default function KpiPage() {
       </section>
 
       <section className="rounded border p-4">
-        <div className="text-sm text-gray-600 mb-2">CTA クリチE��数�E�直迁E日�E�E/div>
+        <div className="text-sm text-gray-600 mb-2">CTA クリック数（直近7日）</div>
         <table className="w-full text-sm">
           <thead>
             <tr className="text-left text-gray-500">
-              <th>イベンチE/th>
+              <th>イベント</th>
               <th>回数</th>
             </tr>
           </thead>

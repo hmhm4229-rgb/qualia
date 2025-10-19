@@ -38,7 +38,7 @@ function CsvExportBar() {
   return (
     <div className="dark:dark-card-default rounded border p-3 space-y-3" data-qa="csv-bar">
       <div className="text-sm">
-        <div className="text-gray-600 dark:text-gray-400 mb-1">期間</div>
+        <div className="text-muted-foreground mb-1">期間</div>
         <div className="flex gap-2">
           <input
             type="date"
@@ -46,7 +46,7 @@ function CsvExportBar() {
             value={from}
             onChange={(e) => setFrom(e.target.value)}
           />
-          <span className="self-center text-xs text-gray-500">、E/span>
+          <span className="self-center text-xs text-muted-foreground">、E/span>
           <input
             type="date"
             className="rounded border px-2 py-1"
@@ -57,7 +57,7 @@ function CsvExportBar() {
       </div>
       <div className="flex flex-wrap gap-3">
         <div className="text-sm">
-          <div className="text-gray-600 dark:text-gray-400 mb-1">科目</div>
+          <div className="text-muted-foreground mb-1">科目</div>
           <select
             className="rounded border px-2 py-1"
             value={subject}
@@ -71,7 +71,7 @@ function CsvExportBar() {
           </select>
         </div>
         <div className="text-sm">
-          <div className="text-gray-600 dark:text-gray-400 mb-1">種別</div>
+          <div className="text-muted-foreground mb-1">種別</div>
           <select
             className="rounded border px-2 py-1"
             value={kind}
@@ -84,7 +84,7 @@ function CsvExportBar() {
           </select>
         </div>
         <div className="text-sm">
-          <div className="text-gray-600 dark:text-gray-400 mb-1">詳細度</div>
+          <div className="text-muted-foreground mb-1">詳細度</div>
           <select
             className="rounded border px-2 py-1"
             value={detail}
@@ -165,13 +165,13 @@ export default function HistoryPage() {
             <div className="text-sm tabular-nums">
               {it.kind.toUpperCase()} / {it.qualificationCode} / {it.scoreOverall ?? 0}%
             </div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">{fmtDate(it.endedAt, locale)}</div>
+            <div className="text-xs text-muted-foreground dark:text-gray-400">{fmtDate(it.endedAt, locale)}</div>
           </div>
         ))}
         {items.length === 0 && !loading && (
           <div data-qa="history-item" data-score={0} className="dark:dark-card-default rounded-lg border p-3">
             <div className="text-sm tabular-nums">履歴はまだありません</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">問題を解くと履歴が表示されまぁE/div>
+            <div className="text-xs text-muted-foreground dark:text-gray-400">問題を解くと履歴が表示されまぁE/div>
           </div>
         )}
         <div ref={ref} className="h-10" />

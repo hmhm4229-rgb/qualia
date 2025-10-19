@@ -149,7 +149,7 @@ export default function CoveragePage() {
       ) : (
         <div className="dark:dark-card-default rounded border overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="bg-gray-50 text-gray-600">
+            <thead className="bg-secondary text-gray-600">
               <tr>
                 <th className="p-2 text-left">タグ</th>
                 <th className="p-2 text-right">総数</th>
@@ -165,7 +165,7 @@ export default function CoveragePage() {
                   <td className="p-2">
                     <div>{r.displayName}</div>
                     {r.displayName !== r.tag && (
-                      <div className="text-xs text-gray-500 dark:text-gray-400">{r.tag}</div>
+                      <div className="text-xs text-muted-foreground dark:text-gray-400">{r.tag}</div>
                     )}
                   </td>
                   <td className="p-2 text-right tabular-nums">{r.totalQuestions}</td>
