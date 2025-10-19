@@ -1,263 +1,233 @@
-// src/app/(auth)/signin/page.tsx
 "use client";
 
-import React, { useState } from "react";
-import { signIn, useSession } from "next-auth/react";
+import { useState } from "react";
+import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Link from "next/link";
 
 const ERROR_MESSAGES: Record<string, string> = {
-  OAuthSignin: "プロバイダへの接続に失敗しました。時間をおいて再試行してください。",
-  OAuthCallback: "プロバイダからの応答で問題が発生しました。もう一度お試しください。",
-  OAuthAccountNotLinked: "このメールアドレスは別のログイン方法で登録されています。メール/パスワードでログイン後に連携してください。",
-  EmailCreateAccount: "メールアドレスの作成に失敗しました。",
-  CallbackRouteError: "サインインに失敗しました。",
-  Callback: "プロバイダからの応答でエラーが発生しました。しばらく待って再試行してください。",
-  AccessDenied: "アクセスが拒否されました。権限またはスコープを確認してください。",
-  Configuration: "プロバイダ設定エラーです。管理者に連絡してください（Google/LINEの環境変数やリダイレクトURL）。",
-  Verification: "確認リンクの有効期限が切れています。やり直してください。",
-  CredentialsSignin: "メールアドレスまたはパスワードが正しくありません。",
-  Default: "サインインに失敗しました。再度お試しください。",
+  OAuthSignin: "プロバイダへの接続に失敗しました",
+  OAuthCallback: "認証に失敗しました",
+  OAuthAccountNotLinked: "このメールアドレスは別の方法で登録されています",
+  Callback: "認証エラーが発生しました",
+  CredentialsSignin: "メールアドレスまたはパスワードが正しくありません",
+  Default: "サインインに失敗しました",
 };
 
 export default function SignInPage() {
   const router = useRouter();
-  const { data: session, status } = useSession();
   const searchParams = useSearchParams();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [diag, setDiag] = useState<string>("");
+  const [error, setError] = useState("");
 
-  const errKey = searchParams.get("error");
-  const provider = searchParams.get("provider");
-  const errDesc = searchParams.get("error_description");
+  const errorKey = searchParams.get("error");
+  const errorMessage = errorKey ? ERROR_MESSAGES[errorKey] || ERROR_MESSAGES.Default : "";
 
-  // NextAuth の error クエリを人間可読に変換
-  let urlMessage = errKey ? ERROR_MESSAGES[errKey] ?? ERROR_MESSAGES.Default : null;
-  if (urlMessage && errDesc) {
-    urlMessage = `${urlMessage}  詳細: ${decodeURIComponent(errDesc)}`;
-  }
-
-  const debug =
-    provider || errKey || errDesc
-      ? `[debug] provider=${provider ?? "-"}  error=${errKey ?? "-"}  desc=${errDesc ?? "-"}`
-      : null;
-
-  // ❶ 本番ドメインを最優先で採用（プレビューで開かれても常に本番へ）
-  // 環境変数の改行問題を回避するため、直接ハードコード
-  const site = "https://app.qualia-learning.org";
-  const origin = site; // ← window.location.origin よりも常に本番を優先
-
-  const rawCb = (searchParams.get("from") || "/dashboard").trim().replace(/[\r\n]/g, "");
-  const callbackUrl =
-    rawCb.startsWith("http://") || rawCb.startsWith("https://")
-      ? rawCb
-      : origin + (rawCb.startsWith("/") ? rawCb : "/" + rawCb);
-
-  // ❷ プレビューURLで /signin を開いた場合は、本番ドメインの /signin に自動遷移
-  if (typeof window !== "undefined" && window.location.origin !== origin) {
-    const url = new URL("/signin", origin);
-    if (searchParams.get("callbackUrl")) {
-      url.searchParams.set("callbackUrl", callbackUrl);
-    }
-    // 1回限りの正規化
-    window.location.replace(url.toString());
-  }
-
-  // ---- 追加: 強制開始 & 診断 ----
-  async function forceStart(provider: "google" | "line") {
-    try {
-      setDiag(`starting ${provider}...`);
-      // NextAuth の signIn 関数を使用（CSRF トークンを自動処理）
-      // redirect: false を使わず、デフォルトの動作（自動リダイレクト）を使用
-      const result = await signIn(provider, {
-        callbackUrl,
-        redirect: true, // 明示的にリダイレクトを有効化
-      });
-
-      // もしここに到達したら（リダイレクトされなかった場合）
-      if (result?.error) {
-        setDiag(`error: ${result.error}`);
-        setError(ERROR_MESSAGES[result.error] ?? ERROR_MESSAGES.Default);
-      } else if (result?.url) {
-        setDiag(`redirecting to: ${result.url}`);
-        window.location.href = result.url;
-      }
-    } catch (e: any) {
-      setDiag(`exception: ${e?.message ?? e}`);
-      console.error("[forceStart]", e);
-    }
-  }
-
-  // Redirect to dashboard if already logged in
-  if (status === "authenticated") {
-    router.push("/dashboard");
-    return null;
-  }
-
-  // Email/Password signin handler
   const handleEmailSignin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setError(null);
+    setError("");
 
-    try {
-      const result = await signIn("credentials", {
-        email,
-        password,
-        redirect: false,
-      });
+    const result = await signIn("credentials", {
+      email,
+      password,
+      redirect: false,
+    });
 
-      if (result?.error) {
-        setError(ERROR_MESSAGES.CredentialsSignin);
-      } else if (result?.ok) {
-        router.push("/dashboard");
-      }
-    } catch (err) {
-      setError(ERROR_MESSAGES.Default);
-    } finally {
+    if (result?.error) {
+      setError(ERROR_MESSAGES.CredentialsSignin);
       setLoading(false);
+    } else if (result?.ok) {
+      router.push("/dashboard");
     }
   };
 
+  const handleOAuth = (provider: "google" | "line") => {
+    signIn(provider, { callbackUrl: "/dashboard" });
+  };
+
   return (
-    <main className="min-h-screen flex items-center justify-center px-4">
-      <div className="w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-900/90 p-6 shadow-lg relative z-[10001] pointer-events-auto">
-        <h1 className="text-2xl font-bold tracking-tight text-zinc-100">サインイン</h1>
-        <p className="mt-1 text-sm text-zinc-400">お好きな方法でログインしてください</p>
-
-        {(urlMessage || error || debug) && (
-          <div className="mt-4 space-y-2">
-            {(urlMessage || error) && (
-              <div role="alert" className="rounded-xl border border-red-800 bg-red-950/50 px-3 py-2 text-sm text-red-300">
-                {urlMessage || error}
-              </div>
-            )}
-            {debug && (
-              <div className="rounded-xl border border-amber-800 bg-amber-950/40 px-3 py-2 text-xs font-mono text-amber-200">
-                {debug}
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Email/Password Login Form */}
-        <form onSubmit={handleEmailSignin} className="mt-6 space-y-4">
-          <div>
-            <label htmlFor="email" className="block text-sm font-medium text-zinc-300">
-              メールアドレス
-            </label>
-            <input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className="mt-1 block w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 placeholder-zinc-500 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
-              placeholder="your@email.com"
-              disabled={loading}
-            />
+    <main className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 px-4 py-8">
+      <div className="w-full max-w-md animate-fade-in">
+        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 p-8">
+          {/* Header */}
+          <div className="text-center mb-8">
+            <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">
+              ようこそ
+            </h1>
+            <p className="text-sm text-slate-600 dark:text-slate-400">
+              サインインして学習を続ける
+            </p>
           </div>
 
-          <div>
-            <label htmlFor="password" className="block text-sm font-medium text-zinc-300">
-              パスワード
-            </label>
-            <input
-              id="password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              className="mt-1 block w-full rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-zinc-100 placeholder-zinc-500 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
-              placeholder="••••••••"
-              disabled={loading}
-            />
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 font-medium text-white hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-zinc-900 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          >
-            {loading ? "ログイン中..." : "ログイン"}
-          </button>
-        </form>
-
-        {/* Divider */}
-        <div className="relative my-6">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-zinc-700"></div>
-          </div>
-          <div className="relative flex justify-center text-sm">
-            <span className="bg-zinc-900 px-2 text-zinc-400">または</span>
-          </div>
-        </div>
-
-        {/* OAuth Buttons */}
-        <div className="space-y-3">
-          {/* Google：signIn() 関数で確実に OAuth 開始 */}
-          <button
-            type="button"
-            onClick={() => forceStart("google")}
-            className="w-full rounded-lg py-2 font-semibold bg-white text-black hover:opacity-90 flex items-center justify-center gap-3 relative z-[999] pointer-events-auto select-none cursor-pointer"
-            aria-label="Googleでサインイン"
-            data-test="google-signin-button"
-          >
-            <GoogleIcon className="h-5 w-5" />
-            <span>Google でサインイン</span>
-          </button>
-
-          {/* LINE：signIn() 関数で確実に OAuth 開始 */}
-          <button
-            type="button"
-            onClick={() => forceStart("line")}
-            className="w-full rounded-lg py-2 font-semibold text-white hover:opacity-90 flex items-center justify-center gap-3 bg-[#06C755] relative z-[999] pointer-events-auto select-none cursor-pointer"
-            style={{ backgroundColor: "#06C755" }}
-            aria-label="LINEでサインイン"
-            data-test="line-signin-button"
-          >
-            <LineIcon className="h-5 w-5" />
-            <span>LINE でサインイン</span>
-          </button>
-
-          {/* 画面下に診断ログを常時表示 */}
-          {diag && (
-            <div className="mt-2 text-xs text-center text-amber-300" data-test="signin-diag">{diag}</div>
+          {/* Error Message */}
+          {(error || errorMessage) && (
+            <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg animate-shake">
+              <p className="text-sm text-red-800 dark:text-red-200">
+                {error || errorMessage}
+              </p>
+            </div>
           )}
+
+          {/* Email/Password Form */}
+          <form onSubmit={handleEmailSignin} className="space-y-5">
+            <div>
+              <label htmlFor="email" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                メールアドレス
+              </label>
+              <input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                disabled={loading}
+                autoComplete="email"
+                className="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-600
+                  bg-white dark:bg-slate-700 text-slate-900 dark:text-white
+                  placeholder-slate-400 dark:placeholder-slate-500
+                  focus:ring-2 focus:ring-indigo-500 focus:border-transparent
+                  disabled:opacity-50 disabled:cursor-not-allowed
+                  transition-all duration-200"
+                placeholder="your@email.com"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="password" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                パスワード
+              </label>
+              <div className="relative">
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  disabled={loading}
+                  autoComplete="current-password"
+                  className="w-full px-4 py-3 pr-12 rounded-lg border border-slate-300 dark:border-slate-600
+                    bg-white dark:bg-slate-700 text-slate-900 dark:text-white
+                    placeholder-slate-400 dark:placeholder-slate-500
+                    focus:ring-2 focus:ring-indigo-500 focus:border-transparent
+                    disabled:opacity-50 disabled:cursor-not-allowed
+                    transition-all duration-200"
+                  placeholder="••••••••"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  disabled={loading}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors"
+                  aria-label={showPassword ? "パスワードを隠す" : "パスワードを表示"}
+                >
+                  {showPassword ? (
+                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                    </svg>
+                  ) : (
+                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800
+                text-white font-semibold rounded-lg
+                disabled:opacity-50 disabled:cursor-not-allowed
+                transition-all duration-200 shadow-sm hover:shadow-md
+                focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+            >
+              {loading ? (
+                <span className="flex items-center justify-center gap-2">
+                  <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                  </svg>
+                  ログイン中...
+                </span>
+              ) : (
+                "ログイン"
+              )}
+            </button>
+          </form>
+
+          {/* Divider */}
+          <div className="relative my-8">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-slate-300 dark:border-slate-600" />
+            </div>
+            <div className="relative flex justify-center text-sm">
+              <span className="px-4 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-medium">
+                または
+              </span>
+            </div>
+          </div>
+
+          {/* OAuth Buttons */}
+          <div className="space-y-3">
+            <button
+              type="button"
+              onClick={() => handleOAuth("google")}
+              disabled={loading}
+              className="w-full flex items-center justify-center gap-3 px-4 py-3
+                bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600
+                rounded-lg hover:bg-slate-50 dark:hover:bg-slate-600 hover:shadow-md
+                disabled:opacity-50 disabled:cursor-not-allowed
+                transition-all duration-200 shadow-sm font-medium text-slate-700 dark:text-slate-200"
+            >
+              <GoogleIcon />
+              <span>Google でサインイン</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleOAuth("line")}
+              disabled={loading}
+              className="w-full flex items-center justify-center gap-3 px-4 py-3
+                bg-[#06C755] hover:bg-[#05B04A] active:bg-[#049A3E]
+                text-white rounded-lg hover:shadow-md
+                disabled:opacity-50 disabled:cursor-not-allowed
+                transition-all duration-200 shadow-sm font-medium"
+            >
+              <LineIcon />
+              <span>LINE でサインイン</span>
+            </button>
+          </div>
+
+          {/* Footer */}
+          <p className="mt-8 text-center text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            サインインすることで、
+            <a href="/terms" className="underline hover:text-slate-700 dark:hover:text-slate-300 transition-colors">利用規約</a>
+            および
+            <a href="/privacy" className="underline hover:text-slate-700 dark:hover:text-slate-300 transition-colors">プライバシーポリシー</a>
+            に同意したものとみなします
+          </p>
         </div>
 
-        {/* Removed noscript fallback to avoid lint errors */}
-
-        <p className="mt-4 text-xs text-zinc-400">
+        {/* Signup hint */}
+        <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
           アカウントをお持ちでない方は、
-          <span className="font-medium text-zinc-300">Google または LINE でサインインすると自動で作成</span>
-          されます。
-        </p>
-
-        <p className="mt-6 text-xs text-zinc-500">
-          ログインで{" "}
-          <a className="underline underline-offset-2 hover:opacity-80" href="/terms" target="_blank" rel="noreferrer">
-            利用規約
-          </a>
-          ・
-          <a className="underline underline-offset-2 hover:opacity-80" href="/privacy" target="_blank" rel="noreferrer">
-            プライバシーポリシー
-          </a>
-          に同意したものとみなします。
+          <span className="font-semibold text-slate-700 dark:text-slate-300">Google または LINE</span>
+          でサインインすると自動で作成されます
         </p>
       </div>
     </main>
   );
 }
 
-// Icon components (inline, no dependencies)
-function GoogleIcon({ className = "" }: { className?: string }) {
+function GoogleIcon() {
   return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+    <svg viewBox="0 0 48 48" className="w-5 h-5" aria-hidden="true">
       <path fill="#EA4335" d="M24 9.5c3.54 0 6.72 1.22 9.23 3.6l6.9-6.9C35.9 2.1 30.4 0 24 0 14.62 0 6.51 5.38 2.56 13.22l8.04 6.24C12.54 13 17.78 9.5 24 9.5z"/>
       <path fill="#4285F4" d="M46.5 24c0-1.64-.15-3.2-.44-4.7H24v9.1h12.7c-.55 2.96-2.2 5.47-4.7 7.17l7.2 5.6C43.95 37.54 46.5 31.25 46.5 24z"/>
       <path fill="#FBBC05" d="M10.6 19.46l-8.04-6.24C.92 16.05 0 19.92 0 24c0 4.02.9 7.83 2.53 11.23l8.07-6.28A14.46 14.46 0 0 1 9.5 24c0-1.57.4-3.05 1.1-4.54z"/>
@@ -267,9 +237,9 @@ function GoogleIcon({ className = "" }: { className?: string }) {
   );
 }
 
-function LineIcon({ className = "" }: { className?: string }) {
+function LineIcon() {
   return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+    <svg viewBox="0 0 48 48" className="w-5 h-5" aria-hidden="true">
       <path fill="currentColor" d="M24 6C13.5 6 5 12.9 5 21c0 6 3.9 11.1 9.8 13.6-.3 1.1-1.1 3.9-1.3 4.5-.2.7.2.7.4.7.2 0 .3 0 4.6-3 1.9.5 3.9.8 5.9.8 10.5 0 19-6.9 19-15S34.5 6 24 6zm-8 10h3v9h-3v-9zm6 0h3v9h-3v-9zm6 0h3v6h3v3h-6v-9z"/>
     </svg>
   );

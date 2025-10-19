@@ -82,23 +82,43 @@ function Bell(){
 
   return (
     <div className="relative">
-      <button className="relative rounded border px-2 py-1 text-sm dark:dark-card-default" onClick={()=>setOpen(!open)} data-qa="btn-bell">
-        🔔
-        {count>0 && <span className="absolute -top-2 -right-2 bg-red-600 text-white rounded-full px-1 text-[10px]">{count}</span>}
+      <button
+        className="relative rounded-lg border border-slate-300 dark:border-slate-600 p-2 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+        onClick={()=>setOpen(!open)}
+        data-qa="btn-bell"
+        aria-label="通知"
+      >
+        <svg className="w-5 h-5 text-slate-700 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+        </svg>
+        {count>0 && <span className="absolute -top-1 -right-1 bg-red-600 text-white rounded-full min-w-[18px] h-[18px] flex items-center justify-center text-[10px] font-semibold">{count}</span>}
       </button>
       {open && (
-        <div className="absolute right-0 mt-2 w-80 rounded border bg-white dark:dark-card-default shadow z-50">
-          <div className="p-2 text-xs text-gray-600">通知</div>
+        <div className="absolute right-0 mt-2 w-80 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-xl z-50 animate-fade-in">
+          <div className="p-4 border-b border-slate-200 dark:border-slate-700">
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-white">通知</h3>
+          </div>
           <ul className="max-h-80 overflow-auto">
             {data.items.map(n=>(
-              <li key={n.id} className="border-t p-2">
-                <div className="text-sm font-medium">{n.title}</div>
-                <div className="text-xs text-gray-600">{n.body}</div>
-                <div className="mt-1 text-xs text-gray-500">{new Date(n.scheduledAt).toLocaleString('ja-JP')}</div>
-                {!n.readAt && <button className="mt-1 rounded border px-2 py-0.5 text-xs" onClick={()=>read(n.id)}>既読にする</button>}
+              <li key={n.id} className="border-b border-slate-100 dark:border-slate-700 p-4 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
+                <div className="text-sm font-medium text-slate-900 dark:text-white">{n.title}</div>
+                <div className="text-xs text-slate-600 dark:text-slate-400 mt-1">{n.body}</div>
+                <div className="mt-2 text-xs text-slate-500 dark:text-slate-500">{new Date(n.scheduledAt).toLocaleString('ja-JP')}</div>
+                {!n.readAt && (
+                  <button
+                    className="mt-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-1 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-600 transition-colors"
+                    onClick={()=>read(n.id)}
+                  >
+                    既読にする
+                  </button>
+                )}
               </li>
             ))}
-            {data.items.length===0 && <li className="p-3 text-sm text-gray-600">通知はありません</li>}
+            {data.items.length===0 && (
+              <li className="p-8 text-center">
+                <div className="text-slate-400 dark:text-slate-500 text-sm">通知はありません</div>
+              </li>
+            )}
           </ul>
         </div>
       )}
