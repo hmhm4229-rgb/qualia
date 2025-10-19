@@ -98,7 +98,7 @@ export default function Nav() {
                 className="hidden sm:inline-block rounded border border px-2 py-1 text-sm min-h-[44px] text-foreground hover:bg-muted"
                 onClick={() => signOut({ callbackUrl: '/' })}
               >
-                {locale === 'ja' ? '繝ｭ繧ｰ繧｢繧ｦ繝・ : 'Sign out'}
+                {locale === 'ja' ? 'ログアウト' : 'Sign out'}
               </button>
             </>
           ) : (
@@ -156,7 +156,7 @@ export default function Nav() {
                   className="w-full text-left rounded-xl border border px-3 py-3 min-h-[44px] text-foreground hover:bg-muted"
                   onClick={() => signOut({ callbackUrl: '/' })}
                 >
-                  {locale === 'ja' ? '繝ｭ繧ｰ繧｢繧ｦ繝・ : 'Sign out'}
+                  {locale === 'ja' ? 'ログアウト' : 'Sign out'}
                 </button>
               </>
             ) : (

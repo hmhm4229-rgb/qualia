@@ -9,7 +9,7 @@ const ITEMS: Item[] = [
   { href: '/drill',     label: 'ドリル', key:'drill',     icon: PencilLine },
   { href: '/mock',      label: '模試',   key:'mock',      icon: FlaskConical },
   { href: '/history',   label: '履歴',   key:'history',   icon: BarChart3 },
-  { href: '/settings',  label: '設宁E,   key:'settings',  icon: Cog },
+  { href: '/settings',  label: '設定',   key:'settings',  icon: Cog },
 ];
 
 // ドリルペ�EジのチE�Eタを事前読み込み

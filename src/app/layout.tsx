@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import InitialLoadAnimator from "@/components/InitialLoadAnimator";
-import { ThemeProvider } from "@/components/theme-provider";
 
 export const metadata: Metadata = {
   title: "Qualia",
-  description: "賁E��学習SaaS",
+  description: "試験学習SaaS",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -13,7 +12,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ja" suppressHydrationWarning>
       <body className="min-h-screen bg-background text-foreground antialiased">
         <InitialLoadAnimator />
-        <ThemeProvider>{children}</ThemeProvider>
+        {children}
       </body>
     </html>
   );
