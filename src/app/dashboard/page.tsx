@@ -183,8 +183,8 @@ function OnboardingCard(){
 
   return (
     <div className="dark:dark-card-default rounded border p-4" data-qa="ob-card">
-      <div className="text-sm text-muted-foreground">受験日: {me.examDate ? new Date(me.examDate).toLocaleDateString('ja-JP') : ' E}</div>
-      <div className="text-lg font-semibold mt-1">試験まで {typeof me.daysLeft==='number' ? `残り ${me.daysLeft} 日` : ' E} </div>
+      <div className="text-sm text-muted-foreground">受験日: {me.examDate ? new Date(me.examDate).toLocaleDateString('ja-JP') : '未設定'</div>
+      <div className="text-lg font-semibold mt-1">試験まで {typeof me.daysLeft==='number' ? `残り ${me.daysLeft} 日` : '未設定' </div>
       <div className="mt-2 flex flex-wrap gap-2 not-prose">
         <div className="stat-pill !text-foreground [&_*]:!text-foreground !opacity-100">
           <span>今日の回答</span>

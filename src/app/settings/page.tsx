@@ -94,7 +94,7 @@ export default function SettingsPage() {
       alert(j?.error || '失敗しました');
       return;
     }
-    setMsg('解紁E��続きを受け付けました、E);
+    setMsg('解約手続きを受け付けました。');
     refreshMe();
   }
 

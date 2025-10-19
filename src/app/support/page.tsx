@@ -37,7 +37,7 @@ export default function SupportPage(){
       <h1 className="text-lg font-semibold">ヘルプセンター</h1>
 
       <section className="dark:dark-card-default rounded border p-4">
-        <div className="text-sm font-medium mb-2">よくある質啁E/div>
+        <div className="text-sm font-medium mb-2">よくある質問/div>
         <ul className="divide-y">
           {faq.map(x=>(
             <li key={x.id} className="py-2">

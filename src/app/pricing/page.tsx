@@ -84,12 +84,12 @@ export default function PricingPage() {
                 data-qa={`buy-${code}`}
               >
                 {code === 'free'
-                  ? '含まれてぁE��ぁE
+                  ? '含まれています'
                   : busy === code
                   ? '準備中…'
                   : isCurrent
                   ? '現在のプラン'
-                  : '今すぐ�EじめめE}
+                  : '今すぐ始める'}
               </button>
             </div>
           );
