@@ -47,7 +47,7 @@ export default function PricingPage() {
 
   return (
     <main data-page="pricing" className="mx-auto max-w-screen-lg space-y-6 p-6">
-      <h1 className="text-xl font-semibold">料��プラン</h1>
+      <h1 className="text-xl font-semibold">料金プラン</h1>
       {me && (
         <div className="dark:dark-card-glass rounded border p-3 text-sm" data-qa="current-plan">
           現在のプラン: <strong>{me.plan}</strong> ({me.status})
