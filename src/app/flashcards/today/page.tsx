@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useState } from 'react';
 
@@ -83,7 +83,7 @@ export default function FlashcardsTodayPage() {
 
   return (
     <main data-page="flashcards-today" className="mx-auto max-w-screen-sm space-y-4 p-6">
-      <h1 className="text-xl font-semibold">今日めE���E�ERS�E�E/h1>
+      <h1 className="text-xl font-semibold">今日めE���E�ERS�E�E/h1>
       <div className="text-sm text-gray-600 dark:text-gray-400">
         本日の残り:{' '}
         <span data-qa="due-count" className="font-medium tabular-nums">
@@ -92,7 +92,7 @@ export default function FlashcardsTodayPage() {
         极E      </div>
 
       {!current ? (
-        <div className="dark:dark-card-default rounded border p-4 text-sm text-gray-500 dark:text-gray-400">今日はもうありません。おつかれさま�E�E/div>
+        <div className="dark:dark-card-default rounded border p-4 text-sm text-gray-500 dark:text-gray-400">今日はもうありません。おつかれさま�E�E/div>
       ) : (
         <div className="dark:dark-card-default rounded border bg-white p-4">
           <div className="mb-2 text-xs text-gray-500 dark:text-gray-400">
@@ -103,7 +103,7 @@ export default function FlashcardsTodayPage() {
           {!showAnswer ? (
             <button
               type="button"
-              className="mt-4 rounded bg-primary px-3 py-2 text-white"
+              className="mt-4 rounded bg-primary px-3 py-2 text-primary-foreground"
               onClick={() => setShowAnswer(true)}
               data-qa="show-answer"
             >

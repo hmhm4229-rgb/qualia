@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -94,7 +94,7 @@ export default function SettingsPage() {
       alert(j?.error || '失敗しました');
       return;
     }
-    setMsg('解紁E��続きを受け付けました、E);
+    setMsg('解紁E��続きを受け付けました、E);
     refreshMe();
   }
 
@@ -108,7 +108,7 @@ export default function SettingsPage() {
       alert(j?.error || '失敗しました');
       return;
     }
-    setMsg('解紁E��取り消しました、E);
+    setMsg('解紁E��取り消しました、E);
     refreshMe();
   }
 
@@ -123,9 +123,9 @@ export default function SettingsPage() {
         <div>
           <div className="text-sm text-gray-600">現在のプラン</div>
           <div className="text-xl font-semibold">
-            {plan==='pro' ? 'Pro�E�無制限！E : plan==='light' ? 'Light�E�E日100問！E : plan==='loading' ? '...' : 'Free�E�E日10問！E}
+            {plan==='pro' ? 'Pro�E�無制限！E : plan==='light' ? 'Light�E�E日100問！E : plan==='loading' ? '...' : 'Free�E�E日10問！E}
           </div>
-          {period && <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">現在の請求期間�E終亁E��定：{period}</div>}
+          {period && <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">現在の請求期間�E終亁E��定：{period}</div>}
         </div>
 
         <div className="flex gap-2 flex-wrap">
@@ -137,7 +137,7 @@ export default function SettingsPage() {
               data-qa="btn-cancel"
               type="button"
             >
-              解紁E��めE            </button>
+              解紁E��めE            </button>
           ) : (
             <button
               className="rounded border px-4 py-2 disabled:opacity-50"
@@ -146,7 +146,7 @@ export default function SettingsPage() {
               data-qa="btn-resume"
               type="button"
             >
-              解紁E��取り消す
+              解紁E��取り消す
             </button>
           )}
           <Link href="/pricing" className="rounded border px-3 py-2 text-sm inline-flex items-center">
@@ -156,12 +156,12 @@ export default function SettingsPage() {
 
         {plan === 'free' && (
           <div className="mt-3 pt-3 border-t space-y-2">
-            <div className="text-sm font-medium">プランをアチE�EグレーチE/div>
+            <div className="text-sm font-medium">プランをアチE�EグレーチE/div>
             <div className="flex gap-2">
               <UpgradeButton plan="light" />
               <UpgradeButton plan="pro" />
             </div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">アチE�Eグレード�EぁE��でも可能です、E/div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">アチE�Eグレード�EぁE��でも可能です、E/div>
           </div>
         )}
 
@@ -172,14 +172,14 @@ export default function SettingsPage() {
         )}
 
         <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-          解紁E�EぁE��でも可能です。�Eランペ�EジからぁE��でも�E登録できます、E        </p>
+          解紁E�EぁE��でも可能です。�Eランペ�EジからぁE��でも�E登録できます、E        </p>
       </section>
 
       <section className="card card-pad">
         <h2 className="text-sm font-medium">通知設宁E/h2>
         <div className="mt-2 flex items-center gap-2">
           <label className="text-sm">
-            通知時刻�E�時、JST�E�E            <input
+            通知時刻�E�時、JST�E�E            <input
               type="number"
               min={0}
               max={23}
@@ -197,14 +197,14 @@ export default function SettingsPage() {
             />
           </label>
           <button
-            className="button-tap rounded bg-primary px-3 py-2 text-white"
+            className="button-tap rounded bg-primary px-3 py-2 text-primary-foreground"
             onClick={saveNotifyHour}
             data-qa="notify-save"
             type="button"
           >
             保孁E          </button>
         </div>
-        <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">空欁E��するとリマインダーが無効になります、E/p>
+        <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">空欁E��するとリマインダーが無効になります、E/p>
       </section>
 
       <section className="card card-pad space-y-3">
@@ -225,7 +225,7 @@ export default function SettingsPage() {
               />
             </label>
             <label className="text-sm">
-              1日あたり�E問題数
+              1日あたり�E問題数
               <input
                 type="number"
                 min={5}
@@ -241,7 +241,7 @@ export default function SettingsPage() {
               />
             </label>
             <label className="text-sm">
-              1日あたり�E学習時間（�E�E�E              <input
+              1日あたり�E学習時間（�E�E�E              <input
                 type="number"
                 min={5}
                 max={600}
@@ -257,7 +257,7 @@ export default function SettingsPage() {
             </label>
             <button
               data-qa="prefs-save"
-              className="button-tap rounded bg-primary px-3 py-2 text-white"
+              className="button-tap rounded bg-primary px-3 py-2 text-primary-foreground"
               onClick={savePrefs}
               type="button"
             >
@@ -283,9 +283,9 @@ export default function SettingsPage() {
 
       <section className="card card-pad">
         <div className="text-sm font-medium mb-2">タグ表示設宁E/div>
-        <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">タグの表示名や並び頁E��編雁E��きます、E/p>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">タグの表示名や並び頁E��編雁E��きます、E/p>
         <Link href="/settings/tags" className="text-sm text-blue-600 hover:underline">
-          タグ辞書と並び頁E��編雁EↁE        </Link>
+          タグ辞書と並び頁E��編雁EↁE        </Link>
       </section>
 
       <InvoicesSection />
@@ -333,7 +333,7 @@ function LocaleSection() {
           </select>
         </label>
         <button
-          className="button-tap rounded bg-primary text-white px-4 py-2 text-sm min-h-[44px]"
+          className="button-tap rounded bg-primary text-primary-foreground px-4 py-2 text-sm min-h-[44px]"
           onClick={save}
           data-qa="btn-save-locale"
         >
@@ -379,10 +379,10 @@ function ReminderSection(){
         <label className="text-sm">タイムゾーン
           <input className="mt-1 rounded border px-2 py-1" value={tz} onChange={e=>setTz(e.target.value)} placeholder="Asia/Tokyo" />
         </label>
-        <button className="button-tap ml-auto rounded bg-primary text-white px-4 py-2 text-sm" onClick={save} data-qa="btn-save-reminder">保孁E/button>
+        <button className="button-tap ml-auto rounded bg-primary text-primary-foreground px-4 py-2 text-sm" onClick={save} data-qa="btn-save-reminder">保孁E/button>
       </div>
       {msg && <div className="mt-2 text-xs text-emerald-700">{msg}</div>}
-      <div className="mt-2 text-xs text-gray-500 dark:text-gray-400">※ 通知はアプリ冁E�Eルに表示�E�メール/Pushは封E��拡張�E�。本番は Vercel Cron で <code>/api/cron/notifications/run</code> めE刁E��などで叩ぁE��ください、E/div>
+      <div className="mt-2 text-xs text-gray-500 dark:text-gray-400">※ 通知はアプリ冁E�Eルに表示�E�メール/Pushは封E��拡張�E�。本番は Vercel Cron で <code>/api/cron/notifications/run</code> めE刁E��などで叩ぁE��ください、E/div>
     </div>
   );
 }

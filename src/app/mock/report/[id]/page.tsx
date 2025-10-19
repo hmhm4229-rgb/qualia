@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useEffect, useMemo, useState, useCallback } from 'react';
 import { SUBJECT_LABEL, SubjectKey } from '@/lib/subjects';
 
@@ -10,7 +10,7 @@ function HeatCell({ acc }: { acc: number }) {
   const hue = Math.round((acc / 100) * 120); // 0=red 120=green
   return (
     <div
-      className="px-2 py-1 rounded text-xs text-white text-center"
+      className="px-2 py-1 rounded text-xs text-primary-foreground text-center"
       style={{ backgroundColor: `hsl(${hue} 70% 40%)` }}
     >
       {acc}%
@@ -76,7 +76,7 @@ export default function MockReportPage({ params }: { params: Promise<{ id: strin
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {data.subjects.map(s => (
             <div key={s.key} className="rounded border p-3">
-              <div className="text-sm text-gray-600 dark:text-gray-400">{s.label}</div>
+              <div className="text-sm text-muted-foreground">{s.label}</div>
               <div className="mt-1 text-2xl font-semibold">{s.score}%</div>
               {s.score < 40 && <div className="mt-1 text-xs text-red-600 dark:text-red-400">※ 足切りの可能性</div>}
             </div>
@@ -91,7 +91,7 @@ export default function MockReportPage({ params }: { params: Promise<{ id: strin
             <div className="text-sm font-medium mb-1">{SUBJECT_LABEL[sk]}</div>
             <div className="overflow-x-auto -mx-3 sm:mx-0">
               <table className="min-w-[640px] w-full text-sm">
-                <thead className="text-gray-500 dark:text-gray-400">
+                <thead className="text-muted-foreground">
                   <tr>
                     <th className="p-2 text-left w-[55%]">タグ</th>
                     <th className="p-2 text-right w-[15%]">回数</th>
@@ -113,7 +113,7 @@ export default function MockReportPage({ params }: { params: Promise<{ id: strin
                     ))
                   ) : (
                     <tr>
-                      <td className="p-2 text-gray-500 dark:text-gray-400" colSpan={4}>
+                      <td className="p-2 text-muted-foreground" colSpan={4}>
                         データが不足しています
                       </td>
                     </tr>
@@ -131,20 +131,20 @@ export default function MockReportPage({ params }: { params: Promise<{ id: strin
           {(data.recommendations || []).map((rec, i) => (
             <div key={i} className="rounded border p-3">
               <div className="font-medium">{rec.title}</div>
-              <div className="mt-1 text-xs text-gray-600 dark:text-gray-400">
+              <div className="mt-1 text-xs text-muted-foreground">
                 タグ: {((rec.filters.tags as string[]) || []).join(', ') || '—'}
               </div>
               <button
                 disabled={busy}
                 onClick={() => startRecommended(rec)}
-                className="mt-2 rounded bg-indigo-600 text-white px-4 py-2 text-sm min-h-[44px] disabled:opacity-50"
+                className="mt-2 rounded bg-primary text-primary-foreground px-4 py-2 text-sm min-h-[44px] disabled:opacity-50"
               >
                 弱点ドリルを開始
               </button>
             </div>
           ))}
           {(!data.recommendations || data.recommendations.length === 0) && (
-            <div className="text-sm text-gray-600 dark:text-gray-400">
+            <div className="text-sm text-muted-foreground">
               推奨ドリルはありません（十分に良好です）。
             </div>
           )}

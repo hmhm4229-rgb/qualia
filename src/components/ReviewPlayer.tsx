@@ -41,7 +41,7 @@ export default function ReviewPlayer({ sessionId }: { sessionId: string }) {
   }, [sessionId, jumpIndex, jumpQ]);
 
   if (!items.length) {
-    return <div className="text-sm text-gray-600 dark:text-gray-400">見直し対象の問題�Eありません、E/div>;
+    return <div className="text-sm text-gray-600 dark:text-gray-400">見直し対象の問題はありません。</div>;
   }
 
   const q = items[idx];
@@ -51,7 +51,7 @@ export default function ReviewPlayer({ sessionId }: { sessionId: string }) {
   return (
     <div data-qa="review-player" className="space-y-4">
       <div className="text-sm text-gray-600 dark:text-gray-400">
-        見直ぁE{idx + 1} / {items.length}
+        見直し {idx + 1} / {items.length}
         {q?.difficulty ? (
           <span className="ml-2 text-xs rounded bg-gray-100 px-2 py-0.5">
             難易度: {q.difficulty}
@@ -76,7 +76,7 @@ export default function ReviewPlayer({ sessionId }: { sessionId: string }) {
             >
               <span className="font-medium mr-2">{c.label}.</span>
               {c.text}
-              {c.isCorrect && <span className="ml-2 text-xs text-green-700">�E�正解�E�E/span>}
+              {c.isCorrect && <span className="ml-2 text-xs text-green-700">✓ 正解</span>}
             </li>
           ))}
         </ul>
@@ -86,12 +86,12 @@ export default function ReviewPlayer({ sessionId }: { sessionId: string }) {
           onClick={() => setShowExp((v) => !v)}
           data-qa="toggle-expl"
         >
-          {showExp ? '解説を隠ぁE : '解説を見る'}
+          {showExp ? '解説を隠す' : '解説を見る'}
         </button>
 
         {showExp && (
           <div className="dark:dark-card-section mt-2 rounded bg-gray-50 p-3 text-sm text-gray-800">
-            {q.explanation || '解説はありません、E}
+            {q.explanation || '解説はありません。'}
           </div>
         )}
       </div>
@@ -119,7 +119,7 @@ export default function ReviewPlayer({ sessionId }: { sessionId: string }) {
           disabled={!hasNext}
           data-qa="btn-next"
         >
-          {hasNext ? '次へ' : '完亁E}
+          {hasNext ? '次へ' : '完了'}
         </button>
       </div>
     </div>

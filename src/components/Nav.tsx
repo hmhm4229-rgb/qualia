@@ -51,10 +51,10 @@ export default function Nav() {
       role="navigation"
       aria-label={t('a11y.mainNav', locale)}
       data-qa="nav-root"
-      className="sticky top-0 z-50 bg-slate-900/95 supports-[backdrop-filter]:bg-slate-900/80 backdrop-blur border-b border-slate-700"
+      className="sticky top-0 z-50 bg-background/95 supports-[backdrop-filter]:bg-background/80 backdrop-blur border-b border"
     >
       <div className="mx-auto max-w-screen-lg px-3 py-2 flex items-center justify-between">
-        <Link href="/dashboard" className="font-semibold text-lg text-slate-50">
+        <Link href="/dashboard" className="font-semibold text-lg text-foreground">
           Qualia
         </Link>
 
@@ -71,7 +71,7 @@ export default function Nav() {
                 aria-current={active ? 'page' : undefined}
                 className={`px-3 py-2 rounded-xl text-sm whitespace-nowrap outline-none min-h-[44px] flex items-center
                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background
-                  ${active ? 'bg-slate-800 ring-1 ring-ring text-slate-50' : 'text-slate-200 hover:text-slate-50 hover:bg-slate-800/70'}`}
+                  ${active ? 'bg-muted ring-1 ring-ring text-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-muted/70'}`}
               >
                 {t(`nav.${it.key}`, locale)}
               </Link>
@@ -83,19 +83,19 @@ export default function Nav() {
         <div className="flex items-center gap-2">
           <button
             onClick={toggleLocale}
-            className="hidden sm:inline-block rounded border border-slate-700 px-2 py-1 text-sm min-h-[44px] text-slate-50 hover:bg-slate-800"
+            className="hidden sm:inline-block rounded border border px-2 py-1 text-sm min-h-[44px] text-foreground hover:bg-muted"
           >
             {locale === 'ja' ? 'EN' : 'JA'}
           </button>
 
           {data?.user?.email ? (
             <>
-              <span data-qa="user-email" className="hidden sm:inline text-xs text-slate-400 tabular-nums">
+              <span data-qa="user-email" className="hidden sm:inline text-xs text-muted-foreground tabular-nums">
                 {data.user.email}
               </span>
               <button
                 data-qa="nav-signout"
-                className="hidden sm:inline-block rounded border border-slate-700 px-2 py-1 text-sm min-h-[44px] text-slate-50 hover:bg-slate-800"
+                className="hidden sm:inline-block rounded border border px-2 py-1 text-sm min-h-[44px] text-foreground hover:bg-muted"
                 onClick={() => signOut({ callbackUrl: '/' })}
               >
                 {locale === 'ja' ? '繝ｭ繧ｰ繧｢繧ｦ繝・ : 'Sign out'}
@@ -113,7 +113,7 @@ export default function Nav() {
 
           {/* Mobile hamburger */}
           <button
-            className="sm:hidden rounded border border-slate-700 px-3 py-2 min-h-[44px] text-slate-50 hover:bg-slate-800"
+            className="sm:hidden rounded border border px-3 py-2 min-h-[44px] text-foreground hover:bg-muted"
             aria-label={open ? t('a11y.closeMenu', locale) : t('a11y.openMenu', locale)}
             onClick={() => setOpen(!open)}
           >
@@ -124,7 +124,7 @@ export default function Nav() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="sm:hidden border-t border-slate-700 bg-slate-900 px-3 py-2 space-y-1">
+        <div className="sm:hidden border-t border bg-background px-3 py-2 space-y-1">
           {items.map(it => {
             const active = isActive(it.href);
             return (
@@ -134,26 +134,26 @@ export default function Nav() {
                 data-qa={it.qa}
                 className={`flex items-center gap-3 rounded-xl px-3 py-3 min-h-[44px]
                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background
-                  ${active ? 'bg-slate-800 ring-1 ring-ring text-slate-50' : 'text-slate-200 hover:text-slate-50 hover:bg-slate-800/70 active:bg-slate-700'}`}
+                  ${active ? 'bg-muted ring-1 ring-ring text-foreground' : 'text-muted-foreground hover:text-foreground hover:bg-muted/70 active:bg-muted'}`}
                 onClick={() => setOpen(false)}
               >
                 {t(`nav.${it.key}`, locale)}
               </Link>
             );
           })}
-          <div className="pt-2 border-t border-slate-700 space-y-1">
+          <div className="pt-2 border-t border space-y-1">
             <button
               onClick={toggleLocale}
-              className="w-full text-left rounded-xl border border-slate-700 px-3 py-3 min-h-[44px] text-slate-50 hover:bg-slate-800"
+              className="w-full text-left rounded-xl border border px-3 py-3 min-h-[44px] text-foreground hover:bg-muted"
             >
               {locale === 'ja' ? 'English 縺ｫ蛻・崛' : 'Switch to 譌･譛ｬ隱・}
             </button>
             {data?.user?.email ? (
               <>
-                <div className="px-3 py-2 text-xs text-slate-400">{data.user.email}</div>
+                <div className="px-3 py-2 text-xs text-muted-foreground">{data.user.email}</div>
                 <button
                   data-qa="nav-signout-mobile"
-                  className="w-full text-left rounded-xl border border-slate-700 px-3 py-3 min-h-[44px] text-slate-50 hover:bg-slate-800"
+                  className="w-full text-left rounded-xl border border px-3 py-3 min-h-[44px] text-foreground hover:bg-muted"
                   onClick={() => signOut({ callbackUrl: '/' })}
                 >
                   {locale === 'ja' ? '繝ｭ繧ｰ繧｢繧ｦ繝・ : 'Sign out'}
@@ -163,7 +163,7 @@ export default function Nav() {
               <Link
                 data-qa="nav-login-mobile"
                 href="/signin"
-                className="block rounded-xl border border-slate-700 px-3 py-3 min-h-[44px] text-slate-50 hover:bg-slate-800"
+                className="block rounded-xl border border px-3 py-3 min-h-[44px] text-foreground hover:bg-muted"
               >
                 {locale === 'ja' ? '繝ｭ繧ｰ繧､繝ｳ' : 'Login'}
               </Link>

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useState } from 'react';
 import type { PlanCode } from '@/lib/plans';
@@ -47,7 +47,7 @@ export default function PricingPage() {
 
   return (
     <main data-page="pricing" className="mx-auto max-w-screen-lg space-y-6 p-6">
-      <h1 className="text-xl font-semibold">料��プラン</h1>
+      <h1 className="text-xl font-semibold">料��プラン</h1>
       {me && (
         <div className="dark:dark-card-glass rounded border p-3 text-sm" data-qa="current-plan">
           現在のプラン: <strong>{me.plan}</strong> ({me.status})
@@ -78,18 +78,18 @@ export default function PricingPage() {
               </ul>
               <button
                 type="button"
-                className="mt-4 w-full rounded bg-primary px-3 py-2 text-white disabled:opacity-60"
+                className="mt-4 w-full rounded bg-primary px-3 py-2 text-primary-foreground disabled:opacity-60"
                 disabled={code === 'free' || disabled}
                 onClick={() => handleCheckout(code)}
                 data-qa={`buy-${code}`}
               >
                 {code === 'free'
-                  ? '含まれてぁE��ぁE
+                  ? '含まれてぁE��ぁE
                   : busy === code
                   ? '準備中…'
                   : isCurrent
                   ? '現在のプラン'
-                  : '今すぐ�EじめめE}
+                  : '今すぐ�EじめめE}
               </button>
             </div>
           );

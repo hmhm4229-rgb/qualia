@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
@@ -32,19 +32,19 @@ export default function NewQuestionPage() {
   }
   return (
     <main data-page="admin-new" className="mx-auto max-w-screen-md p-6 space-y-3">
-      <h1 className="text-xl font-semibold">新規作�E</h1>
+      <h1 className="text-xl font-semibold">新規作�E</h1>
       <div className="grid gap-2">
         <label>科目<select className="border rounded px-2 ml-2" value={subjectKey} onChange={e=>setSubjectKey(e.target.value)}>
-          <option value="law">法令</option><option value="physchem">物琁E�E化学</option><option value="property_fire">性質・消火</option>
+          <option value="law">法令</option><option value="physchem">物琁E�E化学</option><option value="property_fire">性質・消火</option>
         </select></label>
         <label>スラグ<input className="border rounded px-2 ml-2 w-64" value={slug} onChange={e=>setSlug(e.target.value)} placeholder="law-002" /></label>
         <label>問題文<textarea className="border rounded px-2 py-1 w-full" rows={3} value={stem} onChange={e=>setStem(e.target.value)} /></label>
         <label>解説<textarea className="border rounded px-2 py-1 w-full" rows={2} value={explanation} onChange={e=>setExplanation(e.target.value)} /></label>
-        <label>タグ�E�カンチEスペ�Eス区刁E���E�E          <input className="border rounded px-2 ml-2 w-full" value={tagsText} onChange={e=>setTagsText(e.target.value)} placeholder="燁E��, 危険等紁E 引火点" />
+        <label>タグ�E�カンチEスペ�Eス区刁E���E�E          <input className="border rounded px-2 ml-2 w-full" value={tagsText} onChange={e=>setTagsText(e.target.value)} placeholder="燁E��, 危険等紁E 引火点" />
         </label>
         <label>難易度<input type="number" className="border rounded px-2 ml-2 w-24" value={difficulty} onChange={e=>setDifficulty(Number(e.target.value)||1)} /></label>
         <div className="border rounded p-2">
-          <div className="font-medium">選択肢�E�Eつ正解�E�E/div>
+          <div className="font-medium">選択肢�E�Eつ正解�E�E/div>
           {choices.map((c,i) => (
             <div key={c.label} className="flex items-center gap-2 py-1">
               <input type="radio" name="correct" checked={c.isCorrect} onChange={()=>markCorrect(c.label)} />
@@ -56,7 +56,7 @@ export default function NewQuestionPage() {
         </div>
         <div className="flex gap-2">
           <button className="rounded border px-3 py-2" onClick={()=>history.back()}>戻めE/button>
-          <button data-qa="admin-save" className="rounded bg-primary text-white px-3 py-2" onClick={save}>保孁E/button>
+          <button data-qa="admin-save" className="rounded bg-primary text-primary-foreground px-3 py-2" onClick={save}>保孁E/button>
         </div>
       </div>
     </main>

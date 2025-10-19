@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useEffect, useMemo, useState } from 'react';
 
 type Row = {
@@ -52,7 +52,7 @@ export default function CoveragePage() {
   }
 
   async function loadDict() {
-    // タグ辞書を取得（科目が指定されてぁE��場合�Eそ�E科目、なければlaw�E�E    const subj = subject || 'law';
+    // タグ辞書を取得（科目が指定されてぁE��場合�Eそ�E科目、なければlaw�E�E    const subj = subject || 'law';
     const j = await fetch(`/api/tags/dictionary?subject=${subj}`)
       .then((r) => r.json())
       .catch(() => ({ items: [] }));
@@ -92,11 +92,11 @@ export default function CoveragePage() {
 
   return (
     <main className="mx-auto max-w-screen-lg p-6 space-y-4" data-page="coverage">
-      <h1 className="text-lg font-semibold">タグ別 学習カバレチE��</h1>
+      <h1 className="text-lg font-semibold">タグ別 学習カバレチE��</h1>
 
       <div className="dark:dark-card-default rounded border p-3 grid sm:grid-cols-4 gap-3 items-end">
         <label className="text-sm">
-          賁E��
+          賁E��
           <select
             className="mt-1 w-full rounded border px-2 py-1"
             value={qualification}
@@ -114,7 +114,7 @@ export default function CoveragePage() {
           >
             <option value="">すべて</option>
             <option value="law">法令</option>
-            <option value="physchem">物琁E��学</option>
+            <option value="physchem">物琁E��学</option>
             <option value="property_fire">性質・消火</option>
           </select>
         </label>
@@ -153,7 +153,7 @@ export default function CoveragePage() {
               <tr>
                 <th className="p-2 text-left">タグ</th>
                 <th className="p-2 text-right">総数</th>
-                <th className="p-2 text-right">一度でも解ぁE��</th>
+                <th className="p-2 text-right">一度でも解ぁE��</th>
                 <th className="p-2 w-64">Coverage%</th>
                 <th className="p-2 text-right">正答率</th>
                 <th className="p-2 text-right">操佁E/th>
@@ -185,11 +185,11 @@ export default function CoveragePage() {
                   </td>
                   <td className="p-2 text-right">
                     <a
-                      className="rounded bg-primary text-white px-3 py-1"
+                      className="rounded bg-primary text-primary-foreground px-3 py-1"
                       href={`/drill?tags=${encodeURIComponent(r.tag)}&wrongFirst=1`}
                       data-qa={`cta-drill-${r.tag}`}
                     >
-                      雁E��ドリル
+                      雁E��ドリル
                     </a>
                   </td>
                 </tr>

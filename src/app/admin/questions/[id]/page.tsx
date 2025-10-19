@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 
@@ -62,8 +62,8 @@ export default function EditQuestionPage() {
 
       <div className="flex gap-2">
         <button className="rounded border px-3 py-2" onClick={()=>history.back()}>戻る</button>
-        <button data-qa="admin-update" className="rounded bg-indigo-600 text-white px-3 py-2" onClick={save}>更新</button>
-        <button data-qa="admin-delete" className="ml-auto rounded bg-red-600 text-white px-3 py-2" onClick={remove}>削除</button>
+        <button data-qa="admin-update" className="rounded bg-primary text-primary-foreground px-3 py-2" onClick={save}>更新</button>
+        <button data-qa="admin-delete" className="ml-auto rounded bg-red-600 text-primary-foreground px-3 py-2" onClick={remove}>削除</button>
       </div>
     </main>
   );

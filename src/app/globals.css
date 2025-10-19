@@ -1,386 +1,70 @@
-/* ===== Tailwind v4 + 見やすさ重視�E色 ===== */
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-/* Dark mode support - class-based */
-@variant dark (&:where(.dark, .dark *));
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 47.4% 11.2%;
 
-/* ===== Design Tokens ===== */
-@theme {
-  /* Border radius */
-  --radius: 16px;
-  --radius-xl: 1rem;
-  --radius-2xl: 1.25rem;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 47.4% 11.2%;
 
-  /* Fonts */
-  --font-sans: var(--font-noto-sans-jp), 'Noto Sans JP', ui-sans-serif, system-ui, 'Apple Color Emoji', 'Segoe UI Emoji';
-  --font-feature-settings-numeric: 'tnum';
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 47.4% 11.2%;
 
-  /* Shadows */
-  --shadow-elev-1: 0 1px 0 0 hsl(var(--border)/.6), 0 10px 24px -8px hsl(var(--ring)/.24);
-  --shadow-elev-2: 0 1px 0 0 hsl(var(--border)/.5), 0 18px 36px -10px hsl(var(--ring)/.28);
+    --primary: 262 83% 57%;
+    --primary-foreground: 210 40% 98%;
 
-  /* Easing */
-  --ease-soft: cubic-bezier(.2,.8,.2,1);
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
 
-  /* Z-index Scale */
-  --z-hide: -1;
-  --z-base: 0;
-  --z-dropdown: 10;
-  --z-sticky: 20;
-  --z-overlay: 30;
-  --z-modal: 40;
-  --z-popover: 50;
-  --z-toast: 60;
-  --z-tooltip: 70;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
 
-  /* Color mapping */
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
-  --color-success: hsl(var(--success));
-  --color-warning: hsl(var(--warning));
-  --color-danger: hsl(var(--danger));
-}
+    --accent: 220 14% 96%;
+    --accent-foreground: 222.2 47.4% 11.2%;
 
-/* ===== 落ち着ぁE��ライトテーチE(見やすさ重要E ===== */
-:root {
-  color-scheme: light dark;
-  font-variant-numeric: tabular-nums;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
 
-  /* Safe area for mobile */
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --vh: 1vh;
+    --border: 220 13% 90%;
+    --input: 220 13% 90%;
+    --ring: 262 83% 57%;
 
-  /* ライトモーチE- 見やすさ重要EWCAG AA準拠 */
-  --background: 0 0% 99%;              /* #F9F9F9 淡ぁE��レー */
-  --foreground: 0 0% 12%;               /* #171717 より濁E��黁E*/
-
-  --card: 0 0% 100%;                   /* #FFFFFF 白 */
-  --card-foreground: 0 0% 12%;
-
-  --muted: 220 16% 93%;                /* 薁E��グレー面 */
-  --muted-foreground: 220 9% 35%;      /* サブテキスチE- より濁E�� */
-
-  --primary: 221 83% 53%;             /* #007AFF 雁E��しやすい靁E*/
-  --primary-foreground: 0 0% 100%;
-
-  --border: 220 14% 84%;               /* ボ�Eダー - より濁E�� */
-  --input: 220 14% 84%;
-  --ring: 221 83% 53%;
-
-  --success: 142 70% 40%;              /* #4CAF50 緁E*/
-  --warning: 38 92% 50%;               /* 黁E�� - より濁E�� */
-  --danger: 0 84% 60%;                 /* #E53935 赤 */
-}
-
-/* ===== 読書用ダークチE�EチE(夜間モーチE ===== */
-.dark {
-  /* ダークモーチE- 高コントラストで見やすく */
-  --background: 222 22% 10%;            /* #0F1419 濁E�� */
-  --foreground: 0 0% 96%;              /* #F2F2F2 明るぁE�� */
-
-  --card: 222 20% 14%;                 /* #1A1F29 カード背景 */
-  --card-foreground: 0 0% 96%;
-
-  --muted: 222 14% 18%;                /* ミュート背景 - より明確 */
-  --muted-foreground: 222 12% 72%;     /* サブテキスチE- より明るぁE*/
-
-  --primary: 221 90% 70%;             /* #5EB3FF より明るぁE�� */
-  --primary-foreground: 222 22% 10%;    /* 背景色と同じ濁E�� */
-
-  --border: 222 14% 26%;               /* ボ�Eダー - より明確 */
-  --input: 222 14% 26%;
-  --ring: 221 90% 72%;
-
-  --success: 142 65% 54%;              /* 緁E- より明るぁE*/
-  --warning: 45 96% 60%;               /* 黁E�� */
-  --danger: 0 75% 62%;                 /* 赤 */
-}
-
-/* ===== Animations ===== */
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+    --radius: 0.75rem;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 263 90% 72%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 263 90% 72%;
   }
-}
 
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-4px); }
-  75% { transform: translateX(4px); }
-}
-
-.animate-fade-in {
-  animation: fade-in 0.3s var(--ease-soft);
-}
-
-.animate-shake {
-  animation: shake 0.3s ease-in-out;
-}
-
-/* ===== Base Styles ===== */
-html, body {
-  height: 100%;
-}
-
-body {
-  @apply bg-background text-foreground antialiased;
-}
-
-/* 柔らかいグラチE�Eション背景 (ライトモード�Eみ) */
-:root body {
-  background-image: radial-gradient(1200px 600px at 10% -10%, hsl(221 83% 53% / 0.05), transparent),
-                    radial-gradient(1000px 400px at 100% 0%, hsl(142 70% 40% / 0.04), transparent);
-}
-
-/* ===== Components ===== */
-
-/* Cards */
-.card {
-  @apply bg-card border border-border rounded-2xl;
-  box-shadow: var(--shadow-elev-1);
-}
-.card-body { @apply p-4 sm:p-6; }
-.card-title { @apply text-base sm:text-lg font-semibold; }
-
-/* Inputs - ダーク背景でも読みめE��ぁE*/
-.input, input, select, textarea {
-  @apply bg-slate-50 text-slate-900 placeholder-slate-500 border border-slate-300 rounded-md px-3 py-2;
-}
-.dark .input, .dark input, .dark select, .dark textarea {
-  @apply bg-slate-800 text-slate-50 placeholder-slate-500 border-slate-600;
-}
-.input:focus, input:focus, select:focus, textarea:focus {
-  @apply outline-none ring-2 ring-ring border-ring;
-}
-.focus-ring {
-  @apply outline-none ring-2 ring-ring/60 ring-offset-2 ring-offset-background;
-}
-
-/* Buttons */
-.btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium;
-  transition: all .2s var(--ease-soft);
-  min-height: 44px;
-}
-.btn:active { transform: scale(.98); }
-.btn-primary {
-  @apply bg-primary text-primary-foreground hover:opacity-90;
-}
-.btn-secondary {
-  @apply bg-muted text-foreground hover:opacity-95;
-}
-.btn-ghost {
-  @apply bg-transparent hover:bg-muted;
-}
-.btn-success {
-  background: hsl(var(--success));
-  color: white;
-}
-.btn-success:hover {
-  filter: brightness(1.1);
-}
-.btn-danger {
-  background: hsl(var(--danger));
-  color: white;
-}
-.btn-danger:hover {
-  filter: brightness(1.1);
-}
-
-/* Pills & Badges */
-.pill {
-  @apply inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs bg-muted text-muted-foreground;
-}
-
-/* Tables */
-.table { @apply w-full text-sm; }
-.table thead th {
-  @apply sticky top-0 bg-card text-muted-foreground font-medium border-b border-border py-2 px-3;
-}
-.table tbody tr { @apply border-b border-border; }
-.table tbody td { @apply py-2 px-3; }
-
-/* Progress Bar */
-.progress {
-  height: 8px;
-  border-radius: 9999px;
-  background: hsl(var(--muted));
-}
-.progress > span {
-  display: block;
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(90deg, hsl(var(--primary)) 0%, hsl(var(--success)) 100%);
-  transition: width 0.3s ease;
-}
-
-/* ===== Accessibility ===== */
-
-/* Focus visibility */
-:focus-visible {
-  @apply ring-2 ring-ring/80 ring-offset-2 ring-offset-background;
-}
-
-
-/* Improve text selection visibility */
-::selection {
-  background: hsl(var(--primary) / 0.2);\n  color: inherit;\n}\n/* Skip link */
-.skip-link {
-  @apply fixed left-4 z-50 bg-foreground text-background px-3 py-2 rounded-lg;
-  top: -40px;
-  transition: top .15s ease;
-}
-.skip-link:focus {
-  top: calc(env(safe-area-inset-top, 0px) + 12px);
-}
-
-/* Touch targets */
-.touch-target {
-  min-height: 44px;
-  min-width: 44px;
-}
-
-/* Remove tap highlight */
-body {
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* Balanced headings */
-h1, h2, h3 {
-  text-wrap: balance;
-}
-
-/* ===== Motion Preferences ===== */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* ===== Mobile Optimizations ===== */
-
-/* Responsive tables */
-.table-responsive {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-.table-responsive table {
-  min-width: 600px;
-}
-
-/* Button tap effect */
-.button-tap {
-  transition: transform .04s ease, opacity .12s ease;
-}
-.button-tap:active {
-  transform: translateY(1px);
-  opacity: .96;
-}
-
-/* Smooth scrolling */
-html, body {
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-}
-
-/* Touch action */
-button, a, input, select {
-  touch-action: manipulation;
-}
-
-/* Safe area */
-nav[role="navigation"] {
-  padding-bottom: var(--safe-bottom);
-}
-
-/* 100vh fix */
-@supports (height: 100dvh) {
-  .h-screen-fix { height: 100dvh; }
-}
-@supports not (height: 100dvh) {
-  .h-screen-fix { height: calc(var(--vh) * 100); }
-}
-
-/* Double-tap prevention */
-.no-double-tap {
-  pointer-events: auto;
-  user-select: none;
-}
-.no-double-tap:disabled {
-  pointer-events: none;
-  opacity: 0.6;
-}
-
-/* Font features */
-body {
-  font-feature-settings: "tnum" 1, "cv01" 1;
-}
-
-/* ===== Legacy Compatibility (後で削除予宁E ===== */
-.bg-app { @apply bg-background text-foreground; }
-.bg-surface2 { @apply bg-muted; }
-.text-brand { @apply text-primary; }
-.text-muted { @apply text-muted-foreground; }
-.border-subtle { @apply border-border; }
-
-
-/* === Token Mapping for legacy Tailwind gray utilities === */
-:where(.text-gray-900, .text-gray-800, .dark .text-gray-100, .dark .text-gray-200) {
-  color: hsl(var(--foreground)) !important;
-}
-:where(.text-gray-700, .text-gray-600, .text-gray-500, .dark .text-gray-400, .dark .text-gray-300, .dark .text-gray-500) {
-  color: hsl(var(--muted-foreground)) !important;
-}
-.hover\:text-gray-900:hover { color: hsl(var(--foreground)) !important; }
-.dark .dark\:hover\:text-gray-100:hover { color: hsl(var(--foreground)) !important; }
-:where(.bg-white, .dark .bg-gray-900) { background-color: hsl(var(--card)) !important; }
-.bg-gray-50 { background-color: hsl(var(--muted)) !important; }
-:where(.border-gray-200, .border-gray-300, .dark .border-gray-700, .dark .border-gray-600) {
-  border-color: hsl(var(--border)) !important;
-}
-
-
-/* ===== Q-Utility Classes (Component Library) ===== */
-.q-card {
-  @apply bg-card border border-border rounded-2xl shadow-sm p-4;
-}
-
-.q-section {
-  @apply flex justify-between items-start mb-6;
-}
-
-.q-title {
-  @apply text-lg font-semibold text-foreground;
-}
-
-.q-subtle {
-  @apply text-muted-foreground text-sm;
-}
-
-.q-btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 min-h-[44px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50 disabled:pointer-events-none;
-}
-
-.q-btn-ghost {
-  @apply q-btn bg-transparent hover:bg-muted text-foreground;
-}
-
-.q-pill {
-  @apply inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium bg-muted text-muted-foreground;
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
 }

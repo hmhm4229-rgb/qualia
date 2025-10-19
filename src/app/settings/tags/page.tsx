@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useEffect, useState } from 'react';
 
 type Item = { canonicalTag:string; displayName:string; hidden:boolean; sortIndex:number };
@@ -19,7 +19,7 @@ export default function TagsPage(){
     const j = [...items];
     const k = i + dir; if (k<0 || k>=j.length) return;
     [j[i], j[k]] = [j[k], j[i]];
-    // 並び直しで sortIndex を�E付与！E0刻み�E�E    setItems(j.map((x,idx)=> ({ ...x, sortIndex: 10*(idx+1) })));
+    // 並び直しで sortIndex を�E付与！E0刻み�E�E    setItems(j.map((x,idx)=> ({ ...x, sortIndex: 10*(idx+1) })));
   }
   function setName(i:number, v:string){ const j=[...items]; j[i]={...j[i], displayName:v}; setItems(j); }
   function toggle(i:number){ const j=[...items]; j[i]={...j[i], hidden: !j[i].hidden}; setItems(j); }
@@ -36,10 +36,10 @@ export default function TagsPage(){
       <div className="flex flex-wrap gap-2">
         <select className="rounded border px-2 py-1" value={subject} onChange={e=>setSubject(e.target.value as SubjectKey)} data-qa="sel-subject">
           <option value="law">法令</option>
-          <option value="physchem">物琁E�E化学</option>
+          <option value="physchem">物琁E�E化学</option>
           <option value="property_fire">性質・消火</option>
         </select>
-        <button onClick={save} disabled={saving} className="rounded bg-primary text-white px-4 py-2 text-sm min-h-[44px]" data-qa="btn-save">
+        <button onClick={save} disabled={saving} className="rounded bg-primary text-primary-foreground px-4 py-2 text-sm min-h-[44px]" data-qa="btn-save">
           保存すめE        </button>
       </div>
 
@@ -48,9 +48,9 @@ export default function TagsPage(){
           <thead className="bg-gray-50 text-gray-600">
             <tr>
               <th className="p-2 text-left">表示吁E/th>
-              <th className="p-2 text-left">允E��グ</th>
+              <th className="p-2 text-left">允E��グ</th>
               <th className="p-2 text-center">非表示</th>
-              <th className="p-2 text-right">頁E��E/th>
+              <th className="p-2 text-right">頁E��E/th>
             </tr>
           </thead>
           <tbody>

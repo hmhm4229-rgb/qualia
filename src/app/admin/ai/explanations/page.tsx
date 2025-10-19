@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useEffect, useState } from 'react';
 
 type Row = { id:string; questionId:string; draftMd:string; status:string; createdAt:string };
@@ -34,11 +34,11 @@ export default function AiDraftList(){
       <h1 className="text-lg font-semibold">AI解説ドラフト</h1>
 
       <section className="rounded border p-4 flex flex-wrap items-center gap-2">
-        <input className="rounded border px-2 py-1 text-sm" placeholder="questionId を�E劁E value={qid} onChange={e=>setQid(e.target.value)} />
-        <button onClick={gen} disabled={!qid || busy==='gen'} className="rounded bg-primary text-white px-3 py-1.5 text-sm min-h-[36px]">
-          {busy==='gen' ? '生�E中…' : '生�E'}
+        <input className="rounded border px-2 py-1 text-sm" placeholder="questionId を入力" value={qid} onChange={e=>setQid(e.target.value)} />
+        <button onClick={gen} disabled={!qid || busy==='gen'} className="rounded bg-primary text-primary-foreground px-3 py-1.5 text-sm min-h-[36px]">
+          {busy==='gen' ? '生成中…' : '生成'}
         </button>
-        <p className="text-xs text-gray-500">※ キー未設定時はダミ�E斁E��生�Eされます（承認テスト可�E�、E/p>
+        <p className="text-xs text-gray-500">※ キー未設定時はダミー文字列が生成されます（承認テスト可能）</p>
       </section>
 
       <section className="rounded border overflow-x-auto">
@@ -62,7 +62,7 @@ export default function AiDraftList(){
                 <td className="p-2 text-right space-x-2">
                   <button className="rounded border px-2 py-1 text-xs" onClick={()=>act(it.id,'regenerate')} disabled={busy===it.id+'regenerate'}>再生戁E/button>
                   <button className="rounded border px-2 py-1 text-xs" onClick={()=>act(it.id,'reject')} disabled={busy===it.id+'reject'}>却丁E/button>
-                  <button className="rounded bg-primary text-white px-2 py-1 text-xs" onClick={()=>act(it.id,'approve')} disabled={busy===it.id+'approve'}>承誁E/button>
+                  <button className="rounded bg-primary text-primary-foreground px-2 py-1 text-xs" onClick={()=>act(it.id,'approve')} disabled={busy===it.id+'approve'}>承誁E/button>
                 </td>
               </tr>
             ))}
@@ -71,7 +71,7 @@ export default function AiDraftList(){
         </table>
       </section>
 
-      <p className="text-xs text-gray-500">承認すると問題�E「解説」に反映され、学習画面に表示されます！EIドラフトは監修が忁E��E��、E/p>
+      <p className="text-xs text-gray-500">承認すると問題�E「解説」に反映され、学習画面に表示されます！EIドラフトは監修が忁E��E��、E/p>
     </main>
   );
 }

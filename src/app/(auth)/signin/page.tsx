@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 import { signIn } from "next-auth/react";
@@ -55,9 +55,9 @@ export default function SignInPage() {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 px-4 py-8">
+    <main className="min-h-screen flex items-center justify-center bg-gradient-to-br from-secondary to-muted px-4 py-8">
       <div className="w-full max-w-md animate-fade-in">
-        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 p-8">
+        <div className="bg-card rounded-2xl shadow-xl border border p-8">
           {/* Header */}
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">
@@ -147,7 +147,7 @@ export default function SignInPage() {
               type="submit"
               disabled={loading}
               className="w-full py-3 bg-primary hover:bg-primary/90 active:bg-primary/80
-                text-white font-semibold rounded-lg
+                text-primary-foreground font-semibold rounded-lg
                 disabled:opacity-50 disabled:cursor-not-allowed
                 transition-all duration-200 shadow-sm hover:shadow-md
                 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
@@ -172,7 +172,7 @@ export default function SignInPage() {
               <div className="w-full border-t border-slate-300 dark:border-slate-600" />
             </div>
             <div className="relative flex justify-center text-sm">
-              <span className="px-4 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-medium">
+              <span className="px-4 bg-card text-slate-500 dark:text-slate-400 font-medium">
                 または
               </span>
             </div>

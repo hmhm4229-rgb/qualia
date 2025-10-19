@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ChoiceInput, QuestionInput } from '@/lib/question-types';
 
@@ -46,7 +46,7 @@ function DetailModal({ id, onClose, onSaved }: { id: string; onClose: () => void
       <div className="absolute inset-0 bg-black/30" onClick={onClose} />
       <div className="relative w-full max-w-2xl rounded-2xl bg-white p-5 shadow-xl">
         <div className="flex items-center justify-between mb-3">
-          <div className="font-semibold">問題�E詳細</div>
+          <div className="font-semibold">問題�E詳細</div>
           <button onClick={onClose} className="text-sm text-gray-500">ÁE/button>
         </div>
         {loading ? <div className="text-sm text-gray-500">読込中…</div> : (
@@ -58,24 +58,24 @@ function DetailModal({ id, onClose, onSaved }: { id: string; onClose: () => void
               <select className="mt-1 w-full rounded border px-2 py-1"
                 value={subjectKey || ''} onChange={e => setSubjectKey(e.target.value as 'law' | 'physchem' | 'property_fire')} data-qa="f-subject">
                 <option value="law">法令</option>
-                <option value="physchem">物琁E��学</option>
+                <option value="physchem">物琁E��学</option>
                 <option value="property_fire">性質・消火</option>
               </select>
             </label>
 
             <label className="block text-sm">
-              難易度�E�E E�E�E              <select className="mt-1 w-full rounded border px-2 py-1"
+              難易度�E�E E�E�E              <select className="mt-1 w-full rounded border px-2 py-1"
                 value={difficulty} onChange={e => setDifficulty(Number(e.target.value))} data-qa="f-difficulty">
                 <option value={1}>1</option><option value={2}>2</option><option value={3}>3</option><option value={4}>4</option><option value={5}>5</option>
               </select>
             </label>
 
             <label className="block text-sm">
-              タグ�E�カンマ区刁E���E�E              <input className="mt-1 w-full rounded border px-2 py-1" value={tags} onChange={e => setTags(e.target.value)} placeholder="法令, 定義" data-qa="f-tags" />
+              タグ�E�カンマ区刁E���E�E              <input className="mt-1 w-full rounded border px-2 py-1" value={tags} onChange={e => setTags(e.target.value)} placeholder="法令, 定義" data-qa="f-tags" />
             </label>
 
             <div className="text-sm">
-              選択肢�E�閲覧のみ�E�E              <ul className="mt-1 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+              選択肢�E�閲覧のみ�E�E              <ul className="mt-1 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
                 {choices.map(c => (
                   <li key={c.label} className={`rounded border px-2 py-1 ${c.isCorrect ? 'border-emerald-400' : ''}`}>
                     <b>{c.label}.</b> {c.text} {c.isCorrect && <span className="text-emerald-600 text-xs">(正解)</span>}
@@ -86,7 +86,7 @@ function DetailModal({ id, onClose, onSaved }: { id: string; onClose: () => void
 
             <div className="flex justify-end gap-2 pt-2">
               <button className="rounded border px-3 py-2 text-sm" onClick={onClose}>閉じめE/button>
-              <button className="rounded bg-primary text-white px-4 py-2 text-sm disabled:opacity-50"
+              <button className="rounded bg-primary text-primary-foreground px-4 py-2 text-sm disabled:opacity-50"
                 onClick={save} disabled={saving} data-qa="btn-save">
                 {saving ? '保存中…' : '保孁E}
               </button>
@@ -171,14 +171,14 @@ export default function EditorPage(){
     const j = await res.json().catch(()=> ({}));
     setBusy(false);
     if (!res.ok || !j?.ok) { setMsg('保存に失敗しました'); return; }
-    setMsg(j.created ? '作�Eしました' : '更新しました');
+    setMsg(j.created ? '作�Eしました' : '更新しました');
     setEditingId(j.id || editingId);
     await loadList();
   }
 
   async function remove(){
     if (!editingId) return;
-    if (!confirm('こ�E問題を削除します。よろしぁE��すか�E�E)) return;
+    if (!confirm('こ�E問題を削除します。よろしぁE��すか�E�E)) return;
     const r = await fetch(`/api/admin/questions/${editingId}`, { method:'DELETE' });
     if (r.ok) { setMsg('削除しました'); setForm({...EMPTY}); setEditingId(null); loadList(); }
   }
@@ -209,13 +209,13 @@ export default function EditorPage(){
     <>
       <main data-page="admin-q-editor" className="mx-auto max-w-screen-2xl p-6 grid md:grid-cols-2 gap-6">
         <section className="space-y-2">
-        <h1 className="text-lg font-semibold">問題エチE��タ</h1>
+        <h1 className="text-lg font-semibold">問題エチE��タ</h1>
         <div className="flex flex-wrap items-end gap-2">
-          <input className="rounded border px-2 py-1 text-sm" placeholder="検索�E�Elug/本斁Eタグ�E�E value={q} onChange={e=>setQ(e.target.value)} data-qa="q-search" />
+          <input className="rounded border px-2 py-1 text-sm" placeholder="検索�E�Elug/本斁Eタグ�E�E value={q} onChange={e=>setQ(e.target.value)} data-qa="q-search" />
           <select className="rounded border px-2 py-1 text-sm" value={subject} onChange={e=>setSubject(e.target.value)} data-qa="q-subject">
             <option value="">全科目</option>
             <option value="law">法令</option>
-            <option value="physchem">物琁E��学</option>
+            <option value="physchem">物琁E��学</option>
             <option value="property_fire">性質・消火</option>
           </select>
           <label className="text-xs text-gray-600">件数
@@ -253,7 +253,7 @@ export default function EditorPage(){
           <button className="rounded border px-2 py-1 text-sm disabled:opacity-50" disabled={page<=1 || loading} onClick={()=>loadList({ toPage: page-1 })} data-qa="pager-prev">前へ</button>
           <div className="text-xs">Page <span className="tabular-nums">{page}</span></div>
           <button className="rounded border px-2 py-1 text-sm disabled:opacity-50" disabled={(page*pageSize)>=total || loading} onClick={()=>loadList({ toPage: page+1 })} data-qa="pager-next">次へ</button>
-          <button className="ml-4 rounded bg-primary text-white px-3 py-1 text-sm disabled:opacity-50" disabled={(page*pageSize)>=total || loading} onClick={()=>{
+          <button className="ml-4 rounded bg-primary text-primary-foreground px-3 py-1 text-sm disabled:opacity-50" disabled={(page*pageSize)>=total || loading} onClick={()=>{
             const next = page + 1; setPage(next); loadList({ append:true, toPage: next });
           }} data-qa="btn-load-more">もっと読む</button>
         </div>
@@ -262,8 +262,8 @@ export default function EditorPage(){
       <section className="space-y-3">
         <div className="rounded border p-4 space-y-3">
           <div className="flex items-center gap-2">
-            <div className="text-sm text-gray-500">{editingId ? '編雁E : '新規作�E'}</div>
-            <button className="ml-auto rounded border px-2 py-1 text-xs" onClick={()=>setShowPreview(v=>!v)} data-qa="btn-preview">{showPreview?'編雁E��戻めE:'プレビュー'}</button>
+            <div className="text-sm text-gray-500">{editingId ? '編雁E : '新規作�E'}</div>
+            <button className="ml-auto rounded border px-2 py-1 text-xs" onClick={()=>setShowPreview(v=>!v)} data-qa="btn-preview">{showPreview?'編雁E��戻めE:'プレビュー'}</button>
             {editingId && <button className="rounded border px-2 py-1 text-xs" onClick={remove} data-qa="btn-delete">削除</button>}
           </div>
 
@@ -276,7 +276,7 @@ export default function EditorPage(){
                 <label className="text-xs text-gray-600">科目
                   <select className="mt-1 w-full rounded border px-2 py-1 text-sm" value={form.subjectKey} onChange={e=>setForm({...form, subjectKey: e.target.value as 'law'|'physchem'|'property_fire'})} data-qa="in-subject">
                     <option value="law">法令</option>
-                    <option value="physchem">物琁E��学</option>
+                    <option value="physchem">物琁E��学</option>
                     <option value="property_fire">性質・消火</option>
                   </select>
                 </label>
@@ -323,9 +323,9 @@ export default function EditorPage(){
               </div>
 
               <div className="flex items-center gap-2">
-                <button className="rounded bg-primary text-white px-4 py-2 disabled:opacity-50" onClick={save} disabled={!valid || busy} data-qa="btn-save">{busy?'保存中…':'保孁E}</button>
+                <button className="rounded bg-primary text-primary-foreground px-4 py-2 disabled:opacity-50" onClick={save} disabled={!valid || busy} data-qa="btn-save">{busy?'保存中…':'保孁E}</button>
                 {msg && <span className="text-sm text-gray-600" data-qa="save-msg">{msg}</span>}
-                {!valid && <span className="text-xs text-red-600">slug/本斁E正解1つ は忁E��E/span>}
+                {!valid && <span className="text-xs text-red-600">slug/本斁E正解1つ は忁E��E/span>}
               </div>
             </div>
           ) : (
@@ -333,18 +333,18 @@ export default function EditorPage(){
               <div className="text-sm text-gray-600">プレビュー</div>
               <div className="rounded border p-4">
                 <div className="text-xs text-gray-500 mb-1">[{form.subjectKey}] slug: {form.slug} / 難易度{form.difficulty||2}</div>
-                <div className="mb-3">{form.stem || <span className="text-gray-400">�E�本斁E��し！E/span>}</div>
+                <div className="mb-3">{form.stem || <span className="text-gray-400">�E�本斁E��し！E/span>}</div>
                 <ul className="space-y-2">
                   {form.choices.map(c=>(
                     <li key={c.label} className={`rounded border p-2 ${c.isCorrect?'border-green-300 bg-green-50':''}`}>
-                      <b>{c.label}.</b> {c.text||<span className="text-gray-400">�E�空�E�E/span>}
+                      <b>{c.label}.</b> {c.text||<span className="text-gray-400">�E�空�E�E/span>}
                       {c.isCorrect && <span className="ml-2 text-xs text-green-700">正解</span>}
                     </li>
                   ))}
                 </ul>
-                {form.explanation && <div className="mt-3 text-sm text-gray-700"><b>解説�E�E/b>{form.explanation}</div>}
+                {form.explanation && <div className="mt-3 text-sm text-gray-700"><b>解説�E�E/b>{form.explanation}</div>}
                 {(form.tags||[]).length>0 && (
-                  <div className="mt-2 text-xs text-gray-500">タグ�E�{form.tags?.join(', ')}</div>
+                  <div className="mt-2 text-xs text-gray-500">タグ�E�{form.tags?.join(', ')}</div>
                 )}
               </div>
             </div>

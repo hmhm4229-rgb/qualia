@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 export default function OfflinePage() {
   return (
@@ -10,7 +10,7 @@ export default function OfflinePage() {
       <div className="flex justify-center">
         <button
           onClick={() => location.reload()}
-          className="rounded bg-primary text-white px-4 py-2 min-h-[44px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="rounded bg-primary text-primary-foreground px-4 py-2 min-h-[44px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           再読み込み
         </button>

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import {
   useCallback,
@@ -81,7 +81,7 @@ function FiltersBar() {
   return (
     <div className="dark:dark-card-section rounded border p-3 space-y-2" data-qa="drill-filters">
       <div className="flex flex-wrap gap-2 items-center">
-        <label className="text-sm dark:text-gray-400 drill-pill-sub">賁E��</label>
+        <label className="text-sm dark:text-gray-400 drill-pill-sub">賁E��</label>
         <select
           className="dark:drill-select form-field rounded border px-2 py-1 text-sm"
           value={exam}
@@ -103,7 +103,7 @@ function FiltersBar() {
           ))}
         </select>
 
-        <label className="text-sm ml-2 dark:text-gray-400 drill-pill-sub">除外タグ�E�カンマ区刁E���E�E/label>
+        <label className="text-sm ml-2 dark:text-gray-400 drill-pill-sub">除外タグ�E�カンマ区刁E���E�E/label>
         <input
           className="dark:drill-input rounded border px-2 py-1 text-sm w-56"
           placeholder="引火点, 危険等紁E
@@ -113,7 +113,7 @@ function FiltersBar() {
       </div>
       <div className="flex flex-wrap gap-3 items-center text-sm">
         <label className="inline-flex items-center gap-1">
-          <input type="checkbox" checked={wrongOnly} onChange={e => setWrongOnly(e.target.checked)} /> 誤答�Eみ
+          <input type="checkbox" checked={wrongOnly} onChange={e => setWrongOnly(e.target.checked)} /> 誤答�Eみ
         </label>
         <label className="inline-flex items-center gap-1">
           <input type="checkbox" checked={preferWrong} onChange={e => setPreferWrong(e.target.checked)} /> 誤答優允E        </label>
@@ -129,7 +129,7 @@ function FiltersBar() {
           </select>
         </label>
         <button
-          className="dark:drill-btn ml-auto rounded bg-primary text-white px-3 py-1"
+          className="dark:drill-btn ml-auto rounded bg-primary text-primary-foreground px-3 py-1"
           onClick={apply}
           data-qa="btn-apply-drill-filter"
         >
@@ -151,7 +151,7 @@ function QuotaModal({ onClose }:{ onClose:()=>void }) {
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
       <div className="relative w-full max-w-md dark:dark-card-default rounded-2xl bg-white p-5 shadow-xl">
-        <PlanGate title="本日の上限に達しました" message="無料�Eランは1日10問までです。アチE�Eグレードで上限なく学習できます、E />
+        <PlanGate title="本日の上限に達しました" message="無料�Eランは1日10問までです。アチE�Eグレードで上限なく学習できます、E />
         <div className="mt-3 text-right">
           <button className="text-sm text-gray-600 dark:text-gray-400" onClick={onClose}>閉じめE/button>
         </div>
@@ -233,7 +233,7 @@ function PresetsBar() {
   return (
     <div className="dark:dark-card-section rounded border p-3 space-y-2" data-qa="presets-bar">
       <div className="flex flex-wrap gap-2 items-center">
-        <label className="text-sm font-medium dark:text-gray-400">プリセチE��</label>
+        <label className="text-sm font-medium dark:text-gray-400">プリセチE��</label>
         {presets.map((preset) => (
           <div key={preset.id} className="inline-flex items-center gap-1 dark:drill-filter-chip rounded bg-gray-100 px-2 py-1 text-sm">
             <button
@@ -259,14 +259,14 @@ function PresetsBar() {
         <input
           type="text"
           className="dark:drill-input rounded border px-2 py-1 text-sm w-48"
-          placeholder="新しいプリセチE��吁E
+          placeholder="新しいプリセチE��吁E
           value={newName}
           onChange={(e) => setNewName(e.target.value)}
           data-qa="preset-name-input"
         />
         <button
           type="button"
-          className="dark:drill-btn rounded bg-primary text-white px-3 py-1 text-sm disabled:opacity-50"
+          className="dark:drill-btn rounded bg-primary text-primary-foreground px-3 py-1 text-sm disabled:opacity-50"
           onClick={handleSave}
           disabled={!newName.trim() || loading}
           data-qa="btn-save-preset"
@@ -396,7 +396,7 @@ export default function DrillClient() {
     setShowExplanation(false);
     setSrMsg('');
     setCursor(0);
-    setLoadedIds([]); // セチE��ョン開始時にリセチE��
+    setLoadedIds([]); // セチE��ョン開始時にリセチE��
     (async () => {
       try {
         const res = await fetch('/api/drill/sessions', {
@@ -546,7 +546,7 @@ export default function DrillClient() {
           const correctChoice = currentQuestion.choices.find(c => c.isCorrect);
           const isCorrect = selectedChoice === correctChoice?.id;
           setFeedback(isCorrect);
-          setSrMsg((isCorrect ? '正解' : '不正解') + '�E�オフライン保存！E);
+          setSrMsg((isCorrect ? '正解' : '不正解') + '�E�オフライン保存！E);
         } else {
           setSrMsg('回答を送信できませんでした');
           setFeedback(null);
@@ -605,7 +605,7 @@ export default function DrillClient() {
               checked={adaptive}
               onChange={(event) => setAdaptive(event.target.checked)}
             />
-            アダプティブ�E顁E          </label>
+            アダプティブ�E顁E          </label>
         </div>
 
         <FiltersBar />
@@ -654,7 +654,7 @@ export default function DrillClient() {
                 const isSelected = selectedChoice === choice.id;
                 const computedTabIndex = selectedChoice ? (isSelected ? 0 : -1) : i === 0 ? 0 : -1;
 
-                // フィードバチE��後�E状態判宁E                const isCorrect = choice.isCorrect;
+                // フィードバチE��後�E状態判宁E                const isCorrect = choice.isCorrect;
                 const isIncorrect = feedback !== null && isSelected && !choice.isCorrect;
                 const showCorrect = feedback !== null && isCorrect;
 
@@ -754,13 +754,13 @@ export default function DrillClient() {
                 data-qa="btn-back"
                 className="min-h-[44px] rounded border px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 onClick={handleBack}
-                aria-label="前�E問題に戻めE
+                aria-label="前�E問題に戻めE
               >
                 戻めE              </button>
               <button
                 type="button"
                 data-qa={feedback === null ? 'btn-answer' : 'btn-next'}
-                className="no-double-tap min-h-[44px] rounded bg-primary px-3 py-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="no-double-tap min-h-[44px] rounded bg-primary px-3 py-2 text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 onClick={handleAdvance}
                 aria-label={feedback === null ? '回答すめE : '次の問題へ進む'}
               >

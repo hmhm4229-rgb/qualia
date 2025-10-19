@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useEffect, useState, useRef } from 'react';
 import { t, fmtDate, getLocaleFromCookie } from '@/lib/i18n';
 
@@ -102,7 +102,7 @@ function CsvExportBar() {
           e.preventDefault();
           window.open(buildUrl(), '_blank');
         }}
-        className="block w-full rounded bg-primary text-white px-4 py-2 text-sm text-center"
+        className="block w-full rounded bg-primary text-primary-foreground px-4 py-2 text-sm text-center"
         data-qa="btn-download"
       >
         CSV出劁E      </a>

@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useState } from 'react';
 import PlanGate from '@/components/PlanGate';
@@ -84,14 +84,14 @@ export default function FlashcardsPage() {
   if (forbidden) {
     return (
       <main className="p-6">
-        <PlanGate title="フラチE��ュカード�E有料機�EでぁE message="Light/Pro でご利用ぁE��だけます、E />
+        <PlanGate title="フラチE��ュカード�E有料機�EでぁE message="Light/Pro でご利用ぁE��だけます、E />
       </main>
     );
   }
 
   return (
     <main data-page="flashcards" className="mx-auto max-w-screen-md p-6 space-y-4">
-      <h1 className="text-lg font-semibold">フラチE��ュカーチE/h1>
+      <h1 className="text-lg font-semibold">フラチE��ュカーチE/h1>
       <div className="dark:dark-card-default rounded border p-3 flex items-center justify-between">
         <div className="text-sm text-gray-600 dark:text-gray-400">期日カーチE/div>
         <div className="text-lg font-semibold tabular-nums" data-qa="due-count">
@@ -102,14 +102,14 @@ export default function FlashcardsPage() {
       {allDone ? (
         <div className="dark:dark-card-default rounded border p-6 text-center">
           <div className="text-lg font-medium" data-qa="done">
-            本日のカード�Eありません 🎉
+            本日のカード�Eありません 🎉
           </div>
-          <div className="mt-2 text-sm text-gray-600 dark:text-gray-400">ドリルで間違えた問題�E自動でここに入ります、E/div>
+          <div className="mt-2 text-sm text-gray-600 dark:text-gray-400">ドリルで間違えた問題�E自動でここに入ります、E/div>
           <a className="mt-4 inline-block rounded border px-3 py-2 text-sm" href="/drill">
             ドリルへ
           </a>
           <button
-            className="mt-4 ml-2 inline-block rounded bg-primary px-3 py-2 text-sm text-white"
+            className="mt-4 ml-2 inline-block rounded bg-primary px-3 py-2 text-sm text-primary-foreground"
             onClick={() => void load()}
           >
             再読み込み
@@ -127,7 +127,7 @@ export default function FlashcardsPage() {
           {!show ? (
             <div className="mt-4">
               <button
-                className="rounded bg-primary px-4 py-2 text-white"
+                className="rounded bg-primary px-4 py-2 text-primary-foreground"
                 onClick={() => {
                   haptics.showAnswer();
                   setShow(true);
@@ -154,7 +154,7 @@ export default function FlashcardsPage() {
                   あとで
                 </button>
                 <button
-                  className="rounded bg-primary px-4 py-2 text-white text-sm"
+                  className="rounded bg-primary px-4 py-2 text-primary-foreground text-sm"
                   onClick={() => void review('correct')}
                   data-qa="btn-now"
                 >

@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { SUBJECT_LABELS, flagBelow40, type PerSubject } from "@/lib/scoring";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -43,7 +43,7 @@ export default async function ResultPage({ searchParams }: { searchParams: Promi
                 >
                   <h2 className="text-base">{SUBJECT_LABELS[k]}</h2>
                   <p className="mt-1 text-3xl tabular-nums">{val}%</p>
-                  {isBad && <p className="mt-1 text-sm">40%未満�E�要復習！E/p>}
+                  {isBad && <p className="mt-1 text-sm">40%未満�E�要復習！E/p>}
                 </section>
               );
             })}
@@ -63,12 +63,12 @@ export default async function ResultPage({ searchParams }: { searchParams: Promi
               <Link
                 href={`/drill?subject=${encodeURIComponent(first)}`}
                 data-qa="weakness-cta"
-                className="inline-flex rounded-lg bg-primary px-4 py-2 text-white"
+                className="inline-flex rounded-lg bg-primary px-4 py-2 text-primary-foreground"
               >
                 弱点ドリルへ
               </Link>
             ) : (
-              <p className="text-sm text-gray-600">全科目クリアです。次の模試に進みましょぁE��E/p>
+              <p className="text-sm text-gray-600">全科目クリアです。次の模試に進みましょぁE��E/p>
             )}
             {sessionId && (
               <Link

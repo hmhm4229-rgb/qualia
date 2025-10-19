@@ -526,7 +526,7 @@ export default function DashboardPage() {
           data-qa="weakness-cta"
           data-event="cta"
           data-event-id="cta-dashboard-weakness"
-          className="mt-3 inline-flex rounded bg-primary px-3 py-2 text-white"
+          className="mt-3 inline-flex rounded bg-primary px-3 py-2 text-primary-foreground"
           href={`/drill?subject=${top1}`}
         >
           弱点ドリルへ
