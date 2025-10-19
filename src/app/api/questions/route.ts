@@ -39,8 +39,8 @@ export async function GET(req: Request) {
   const baseWhere: Record<string, unknown> = {
     examSlug: qualification,
     subjectCode: subject,
-    isActive: true,
-    status: 'active'  // Changed from 'approved' to 'active' to match DB data
+    isActive: true
+    // Note: status filter removed - using isActive instead
   };
 
   // tagsフィールドはカンマ区切り文字列なので、containsで部分一致検索
