@@ -83,30 +83,30 @@ function Bell(){
   return (
     <div className="relative">
       <button
-        className="relative rounded-lg border border-slate-300 dark:border-slate-600 p-2 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+        className="relative rounded-lg border border p-2 hover:bg-muted transition-colors"
         onClick={()=>setOpen(!open)}
         data-qa="btn-bell"
         aria-label="通知"
       >
-        <svg className="w-5 h-5 text-slate-700 dark:text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <svg className="w-5 h-5 text-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
         </svg>
-        {count>0 && <span className="absolute -top-1 -right-1 bg-red-600 text-white rounded-full min-w-[18px] h-[18px] flex items-center justify-center text-[10px] font-semibold">{count}</span>}
+        {count>0 && <span className="absolute -top-1 -right-1 bg-red-600 text-primary-foreground rounded-full min-w-[18px] h-[18px] flex items-center justify-center text-[10px] font-semibold">{count}</span>}
       </button>
       {open && (
-        <div className="absolute right-0 mt-2 w-80 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-xl z-50 animate-fade-in">
-          <div className="p-4 border-b border-slate-200 dark:border-slate-700">
-            <h3 className="text-sm font-semibold text-slate-900 dark:text-white">通知</h3>
+        <div className="absolute right-0 mt-2 w-80 rounded-xl border border bg-card shadow-xl z-50 animate-fade-in">
+          <div className="p-4 border-b border">
+            <h3 className="text-sm font-semibold text-foreground">通知</h3>
           </div>
           <ul className="max-h-80 overflow-auto">
             {data.items.map(n=>(
-              <li key={n.id} className="border-b border-slate-100 dark:border-slate-700 p-4 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
-                <div className="text-sm font-medium text-slate-900 dark:text-white">{n.title}</div>
-                <div className="text-xs text-slate-600 dark:text-slate-400 mt-1">{n.body}</div>
-                <div className="mt-2 text-xs text-slate-500 dark:text-slate-500">{new Date(n.scheduledAt).toLocaleString('ja-JP')}</div>
+              <li key={n.id} className="border-b border p-4 hover:bg-muted transition-colors">
+                <div className="text-sm font-medium text-foreground">{n.title}</div>
+                <div className="text-xs text-muted-foreground mt-1">{n.body}</div>
+                <div className="mt-2 text-xs text-muted-foreground">{new Date(n.scheduledAt).toLocaleString('ja-JP')}</div>
                 {!n.readAt && (
                   <button
-                    className="mt-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 px-3 py-1 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-600 transition-colors"
+                    className="mt-2 rounded-lg border border bg-card px-3 py-1 text-xs font-medium text-foreground hover:bg-muted transition-colors"
                     onClick={()=>read(n.id)}
                   >
                     既読にする
@@ -116,7 +116,7 @@ function Bell(){
             ))}
             {data.items.length===0 && (
               <li className="p-8 text-center">
-                <div className="text-slate-400 dark:text-slate-500 text-sm">通知はありません</div>
+                <div className="text-muted-foreground text-sm">通知はありません</div>
               </li>
             )}
           </ul>
@@ -135,7 +135,7 @@ function RoadmapCard(){
   return (
     <section className="dark:dark-card-section rounded border p-4 flex items-center justify-between" data-qa="roadmap-card">
       <div>
-        <div className="text-sm font-medium dark:text-gray-400">試験日まで</div>
+        <div className="text-sm font-medium text-muted-foreground">試験日まで</div>
         <div className="text-xl font-semibold dark:dark-num-emphasis">{daysToExam} 日</div>
       </div>
       <a href="/roadmap" className="rounded border px-3 py-2 text-sm dark:bg-white dark:bg-opacity-10 dark:hover:bg-opacity-15">ロード�EチE�E</a>
@@ -153,13 +153,13 @@ function PlanCard(){
 
   return (
     <div className="dark:dark-card-default rounded border p-4" data-qa="plan-card">
-      <div className="text-sm text-gray-600 dark:text-gray-400">現在のプラン</div>
+      <div className="text-sm text-muted-foreground">現在のプラン</div>
       <div className="mt-2 flex flex-wrap items-center gap-2 not-prose">
-        {plan === 'pro' && <div className="stat-pill !text-slate-900 [&_*]:!text-slate-900 !opacity-100"><span className="stat-pill-strong">Pro</span><span>�E�無制限！E/span></div>}
-        {plan === 'light' && <div className="stat-pill !text-slate-900 [&_*]:!text-slate-900 !opacity-100"><span className="stat-pill-strong">Light</span><span>�E�E日100問！E/span></div>}
-        {plan === 'free' && <div className="stat-pill !text-slate-900 [&_*]:!text-slate-900 !opacity-100"><span className="stat-pill-strong">Free</span><span>�E�E日10問！E/span></div>}
-        {plan === 'loading' && <div className="stat-pill !text-slate-900 [&_*]:!text-slate-900 !opacity-100"><span>読込中...</span></div>}
-        {me?.role === 'admin' && <span className="rounded bg-gray-800 text-white px-2 py-0.5 text-xs">ADMIN</span>}
+        {plan === 'pro' && <div className="stat-pill !text-foreground [&_*]:!text-foreground !opacity-100"><span className="stat-pill-strong">Pro</span><span>�E�無制限！E/span></div>}
+        {plan === 'light' && <div className="stat-pill !text-foreground [&_*]:!text-foreground !opacity-100"><span className="stat-pill-strong">Light</span><span>�E�E日100問！E/span></div>}
+        {plan === 'free' && <div className="stat-pill !text-foreground [&_*]:!text-foreground !opacity-100"><span className="stat-pill-strong">Free</span><span>�E�E日10問！E/span></div>}
+        {plan === 'loading' && <div className="stat-pill !text-foreground [&_*]:!text-foreground !opacity-100"><span>読込中...</span></div>}
+        {me?.role === 'admin' && <span className="rounded bg-foreground text-background px-2 py-0.5 text-xs">ADMIN</span>}
       </div>
       {plan !== 'pro' && plan !== 'loading' && <a href="/pricing" className="mt-2 inline-block rounded bg-primary text-primary-foreground px-3 py-1 text-sm">アチE�EグレーチE/a>}
     </div>
@@ -175,7 +175,7 @@ function OnboardingCard(){
   if (needs) {
     return (
       <div className="callout dark:dark-card-glass rounded-2xl p-6" data-qa="ob-card">
-        <p className="font-semibold text-slate-900 dark:text-white">まず�E受験日と1日目標を設定しましょぁE/p>
+        <p className="font-semibold text-foreground">まず�E受験日と1日目標を設定しましょぁE/p>
         <a href="/onboarding" className="inline-block mt-3 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 text-sm font-medium">設定すめE/a>
       </div>
     );
@@ -225,35 +225,35 @@ function SummaryCards() {
           <ProgressRing value={today} max={Math.max(1, target)} />
         </div>
         <div className="text-sm space-y-1">
-          <div className="text-gray-600 dark:text-gray-400">今日の回筁E/div>
+          <div className="text-muted-foreground">今日の回筁E/div>
           <div className="not-prose">
-            <div className="stat-pill !text-slate-900 [&_*]:!text-slate-900 !opacity-100">
+            <div className="stat-pill !text-foreground [&_*]:!text-foreground !opacity-100">
               <strong className="stat-pill-strong">{today}</strong>
               <span>/</span>
               <strong className="stat-pill-strong">{target}</strong>
             </div>
           </div>
-          <div className="text-xs text-gray-500">昨日�E�{yesterday} 件</div>
+          <div className="text-xs text-muted-foreground">昨日�E�{yesterday} 件</div>
         </div>
       </div>
 
       {/* 14日スパ�Eクライン */}
       <div className="dark:dark-card-section rounded border p-4">
         <div className="flex items-baseline justify-between">
-          <div className="text-sm text-gray-600 dark:text-gray-400">直迁E4日の回答数</div>
+          <div className="text-sm text-muted-foreground">直迁E4日の回答数</div>
           <div className="text-sm tabular-nums dark:dark-num-emphasis">7日計！Eb>{stats.total7}</b></div>
         </div>
         <div className="mt-2 text-primary">
           <Sparkline data={last14} />
         </div>
-        <div className="mt-1 text-xs text-gray-500 dark:text-gray-400">�E�EST雁E��！E/div>
+        <div className="mt-1 text-xs text-muted-foreground">�E�EST雁E��！E/div>
       </div>
 
       {/* 連続日数 */}
       <div className="dark:dark-card-default rounded border p-4" data-qa="badge-streak">
-        <div className="text-sm text-gray-600 dark:text-gray-400">連続学習日数</div>
+        <div className="text-sm text-muted-foreground">連続学習日数</div>
         <div className="text-2xl font-semibold tabular-nums dark:dark-num-emphasis" data-qa="streak-days">{me?.streakDays ?? 0} 日</div>
-        {(me?.streakDays ?? 0) >= 3 ? <div className="mt-1 text-xs text-emerald-700">ぁE��ペ�Eス�E�E/div> : <div className="mt-1 text-xs text-gray-500">まず�E3日継続を目持E��ぁE/div>}
+        {(me?.streakDays ?? 0) >= 3 ? <div className="mt-1 text-xs text-emerald-700">ぁE��ペ�Eス�E�E/div> : <div className="mt-1 text-xs text-muted-foreground">まず�E3日継続を目持E��ぁE/div>}
       </div>
     </section>
   );

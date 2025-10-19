@@ -45,7 +45,7 @@ export default function TagsPage(){
 
       <div className="rounded border">
         <table className="w-full text-sm">
-          <thead className="bg-gray-50 text-gray-600">
+          <thead className="bg-secondary text-muted-foreground">
             <tr>
               <th className="p-2 text-left">表示吁E/th>
               <th className="p-2 text-left">允E��グ</th>
@@ -77,7 +77,7 @@ export default function TagsPage(){
         </table>
       </div>
 
-      <p className="text-xs text-gray-500">※ 保存すると Dashboard / Coverage / Drill のタグ表示に反映されます、E/p>
+      <p className="text-xs text-muted-foreground">※ 保存すると Dashboard / Coverage / Drill のタグ表示に反映されます、E/p>
     </main>
   );
 }

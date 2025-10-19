@@ -29,18 +29,18 @@ export default function ContactPage() {
   const validateField = (field: keyof FormState, value: string): string | undefined => {
     switch (field) {
       case 'name':
-        if (!value.trim()) return '名前を�E力してください';
-        if (value.length > 80) return '名前は80斁E��以冁E��入力してください';
+        if (!value.trim()) return '名前を入力してください';
+        if (value.length > 80) return '名前は80文字以内で入力してください';
         return undefined;
       case 'email':
-        if (!value.trim()) return 'メールアドレスを�E力してください';
+        if (!value.trim()) return 'メールアドレスを入力してください';
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(value)) return '有効なメールアドレスを�E力してください';
+        if (!emailRegex.test(value)) return '有効なメールアドレスを入力してください';
         return undefined;
       case 'message':
-        if (!value.trim()) return 'メチE��ージを�E力してください';
-        if (value.length < 10) return 'メチE��ージは10斁E��以上で入力してください';
-        if (value.length > 2000) return 'メチE��ージは2000斁E��以冁E��入力してください';
+        if (!value.trim()) return 'メッセージを入力してください';
+        if (value.length < 10) return 'メッセージは10文字以上で入力してください';
+        if (value.length > 2000) return 'メッセージは2000文字以内で入力してください';
         return undefined;
       default:
         return undefined;
@@ -86,11 +86,11 @@ export default function ContactPage() {
 
       if (!response.ok) {
         if (response.status === 429) {
-          throw new Error('送信回数が上限に達しました。しばらく時間をおぁE��から再度お試しください、E);
+          throw new Error('送信回数が上限に達しました。しばらく時間をおいてから再度お試しください。');
         } else if (response.status === 503) {
-          throw new Error('メール送信サービスが利用できません。しばらく時間をおぁE��から再度お試しください、E);
+          throw new Error('メール送信サービスが利用できません。しばらく時間をおいてから再度お試しください。');
         } else {
-          throw new Error(data.error || '送信に失敗しました。もぁE��度お試しください、E);
+          throw new Error(data.error || '送信に失敗しました。もう一度お試しください。');
         }
       }
 
@@ -109,11 +109,13 @@ export default function ContactPage() {
     <div className="min-h-screen bg-background">
       <div className="max-w-2xl mx-auto px-4 py-8">
         <h1 className="text-3xl font-bold mb-6 text-foreground">
-          お問ぁE��わせ
+          お問い合わせ
         </h1>
 
         <p className="mb-8 text-foreground">
-          ご質問やご要望がございましたら、下記フォームよりお気軽にお問ぁE��わせください、E          通常、E、E営業日以冁E��ご返信ぁE��します、E        </p>
+          ご質問やご要望がございましたら、下記フォームよりお気軽にお問い合わせください。
+          通常、1〜2営業日以内でご返信いたします。
+        </p>
 
         {submitStatus === 'success' && (
           <div
@@ -124,7 +126,8 @@ export default function ContactPage() {
               送信しました
             </p>
             <p className="text-green-700 dark:text-green-300 text-sm mt-1">
-              お問ぁE��わせありがとぁE��ざいます。確認メールを送信ぁE��しました、E            </p>
+              お問い合わせありがとうございます。確認メールを送信いたしました。
+            </p>
           </div>
         )}
 
@@ -148,7 +151,7 @@ export default function ContactPage() {
               htmlFor="name"
               className="block text-sm font-semibold mb-2 text-foreground"
             >
-              お名剁E<span className="text-red-500" aria-label="忁E��E>*</span>
+              お名前 <span className="text-red-500" aria-label="必須">*</span>
             </label>
             <input
               type="text"
@@ -180,7 +183,7 @@ export default function ContactPage() {
               htmlFor="email"
               className="block text-sm font-semibold mb-2 text-foreground"
             >
-              メールアドレス <span className="text-red-500" aria-label="忁E��E>*</span>
+              メールアドレス <span className="text-red-500" aria-label="必須">*</span>
             </label>
             <input
               type="email"
@@ -211,7 +214,7 @@ export default function ContactPage() {
               htmlFor="message"
               className="block text-sm font-semibold mb-2 text-foreground"
             >
-              お問ぁE��わせ冁E�� <span className="text-red-500" aria-label="忁E��E>*</span>
+              お問い合わせ内容 <span className="text-red-500" aria-label="必須">*</span>
             </label>
             <textarea
               id="message"
@@ -239,7 +242,7 @@ export default function ContactPage() {
                   </p>
                 ) : (
                   <p id="message-hint" className="text-sm text-muted-foreground">
-                    10斁E��以丁E000斁E��以冁E��入力してください
+                    10文字以上、2000文字以内で入力してください
                   </p>
                 )}
               </div>
@@ -258,7 +261,8 @@ export default function ContactPage() {
           </button>
 
           <p className="text-sm text-muted-foreground text-center">
-            送信ぁE��だぁE��冁E��は、�Eライバシーポリシーに基づき適刁E��管琁E��たします、E          </p>
+            送信いただいた内容は、プライバシーポリシーに基づき適切に管理いたします。
+          </p>
         </form>
 
         <Footer />

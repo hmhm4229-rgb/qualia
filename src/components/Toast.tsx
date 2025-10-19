@@ -57,5 +57,5 @@ function getBgClass(kind: ToastKind): string {
   if (kind === 'ok') return 'bg-emerald-600 text-white';
   if (kind === 'warn') return 'bg-amber-500 text-white';
   if (kind === 'err') return 'bg-red-600 text-white';
-  return 'bg-gray-800 text-white';
+  return 'bg-muted text-foreground';
 }

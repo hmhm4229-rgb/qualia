@@ -52,7 +52,8 @@ export default function CoveragePage() {
   }
 
   async function loadDict() {
-    // タグ辞書を取得（科目が指定されてぁE��場合�Eそ�E科目、なければlaw�E�E    const subj = subject || 'law';
+    // タグ辞書を取得（科目が指定されている場合はその科目、なければlaw）
+    const subj = subject || 'law';
     const j = await fetch(`/api/tags/dictionary?subject=${subj}`)
       .then((r) => r.json())
       .catch(() => ({ items: [] }));
@@ -66,7 +67,8 @@ export default function CoveragePage() {
   }, [qualification, subject, days]);
 
   const enrichedRows = useMemo(() => {
-    // 辞書を使って displayName を付与し、hidden を除外し、ソーチE    const dictMap = new Map(dictItems.map((d) => [d.canonicalTag, d]));
+    // 辞書を使って displayName を付与し、hidden を除外し、ソート
+    const dictMap = new Map(dictItems.map((d) => [d.canonicalTag, d]));
     return rows
       .map((r) => {
         const d = dictMap.get(r.tag);
@@ -92,17 +94,17 @@ export default function CoveragePage() {
 
   return (
     <main className="mx-auto max-w-screen-lg p-6 space-y-4" data-page="coverage">
-      <h1 className="text-lg font-semibold">タグ別 学習カバレチE��</h1>
+      <h1 className="text-lg font-semibold">タグ別 学習カバレッジ</h1>
 
       <div className="dark:dark-card-default rounded border p-3 grid sm:grid-cols-4 gap-3 items-end">
         <label className="text-sm">
-          賁E��
+          資格
           <select
             className="mt-1 w-full rounded border px-2 py-1"
             value={qualification}
             onChange={(e) => setQualification(e.target.value)}
           >
-            <option value="otsu4">乁E</option>
+            <option value="otsu4">乙4</option>
           </select>
         </label>
         <label className="text-sm">
@@ -114,7 +116,7 @@ export default function CoveragePage() {
           >
             <option value="">すべて</option>
             <option value="law">法令</option>
-            <option value="physchem">物琁E��学</option>
+            <option value="physchem">物理・化学</option>
             <option value="property_fire">性質・消火</option>
           </select>
         </label>
@@ -125,17 +127,17 @@ export default function CoveragePage() {
             value={days}
             onChange={(e) => setDays(Number(e.target.value))}
           >
-            <option value={0}>制限なぁE/option>
-            <option value={7}>直迁E日</option>
-            <option value={30}>直迁E0日</option>
-            <option value={90}>直迁E0日</option>
+            <option value={0}>制限なし</option>
+            <option value={7}>直近7日</option>
+            <option value={30}>直近30日</option>
+            <option value={90}>直近90日</option>
           </select>
         </label>
         <label className="text-sm">
           タグ検索
           <input
             className="mt-1 w-full rounded border px-2 py-1"
-            placeholder="侁E 危険物 定義"
+            placeholder="例: 危険物 定義"
             value={q}
             onChange={(e) => setQ(e.target.value)}
           />
@@ -145,7 +147,7 @@ export default function CoveragePage() {
       {loading ? (
         <div>読み込み中…</div>
       ) : filtered.length === 0 ? (
-        <div className="dark:dark-card-default rounded border p-6 text-sm text-gray-600 dark:text-gray-400">該当タグがありません、E/div>
+        <div className="dark:dark-card-default rounded border p-6 text-sm text-gray-600 dark:text-gray-400">該当タグがありません。</div>
       ) : (
         <div className="dark:dark-card-default rounded border overflow-x-auto">
           <table className="w-full text-sm">
@@ -153,10 +155,10 @@ export default function CoveragePage() {
               <tr>
                 <th className="p-2 text-left">タグ</th>
                 <th className="p-2 text-right">総数</th>
-                <th className="p-2 text-right">一度でも解ぁE��</th>
+                <th className="p-2 text-right">一度でも解いた</th>
                 <th className="p-2 w-64">Coverage%</th>
                 <th className="p-2 text-right">正答率</th>
-                <th className="p-2 text-right">操佁E/th>
+                <th className="p-2 text-right">操作</th>
               </tr>
             </thead>
             <tbody>
@@ -189,7 +191,7 @@ export default function CoveragePage() {
                       href={`/drill?tags=${encodeURIComponent(r.tag)}&wrongFirst=1`}
                       data-qa={`cta-drill-${r.tag}`}
                     >
-                      雁E��ドリル
+                      苦手ドリル
                     </a>
                   </td>
                 </tr>
