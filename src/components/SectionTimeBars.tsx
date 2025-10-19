@@ -66,13 +66,12 @@ export default function SectionTimeBars({ sessionId }: { sessionId: string }) {
   return (
     <div data-qa="section-time-bars" className="space-y-3">
       <div className="text-sm">
-        全体 残り:{' '}
+        全佁E残り:{' '}
         <span data-qa="overall-remaining" className="tabular-nums font-medium">
           {formatSeconds(data.overall.remainingSec)}
         </span>
         <span className="ml-2 text-gray-500 dark:text-gray-400">
-          （経過 {formatSeconds(data.overall.elapsedSec)} / 合計 {formatSeconds(data.overall.durationSec)}）
-        </span>
+          �E�経過 {formatSeconds(data.overall.elapsedSec)} / 合訁E{formatSeconds(data.overall.durationSec)}�E�E        </span>
       </div>
       {data.subjects.map((subject) => {
         const recommended = Math.max(1, subject.recommendedSec);
@@ -84,15 +83,15 @@ export default function SectionTimeBars({ sessionId }: { sessionId: string }) {
             <div className="flex items-center justify-between text-sm">
               <div className="font-medium">{subject.name}</div>
               <div className="text-xs text-gray-600 dark:text-gray-400">
-                回答 {subject.answered}/{subject.totalQuestions}
+                回筁E{subject.answered}/{subject.totalQuestions}
               </div>
             </div>
             <div
               className="relative mt-2 h-3 w-full overflow-hidden rounded bg-gray-100"
-              aria-label={`${subject.name}の配分バー`}
+              aria-label={`${subject.name}の配�Eバ�E`}
             >
               <div
-                className={`h-3 ${over ? 'bg-red-500' : 'bg-indigo-500'}`}
+                className={`h-3 ${over ? 'bg-red-500' : 'bg-primary/100'}`}
                 style={{ width }}
               />
             </div>
@@ -105,7 +104,7 @@ export default function SectionTimeBars({ sessionId }: { sessionId: string }) {
               </div>
             </div>
             {over && (
-              <div className="mt-1 text-xs text-red-600 dark:text-red-400">推奨を超過しています。次は他の科目を優先。</div>
+              <div className="mt-1 text-xs text-red-600 dark:text-red-400">推奨を趁E��してぁE��す。次は他�E科目を優先、E/div>
             )}
           </div>
         );
@@ -113,3 +112,4 @@ export default function SectionTimeBars({ sessionId }: { sessionId: string }) {
     </div>
   );
 }
+

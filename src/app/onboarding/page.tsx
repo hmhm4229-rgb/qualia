@@ -41,13 +41,13 @@ export default function OnboardingPage(){
           <input type="date" className="mt-1 w-full rounded border px-3 py-2" value={examDate} onChange={e=>setExamDate(e.target.value)} data-qa="in-exam" />
         </label>
         <label className="block text-sm">
-          1日の学習目標（分）
-          <input type="number" min={5} max={180} className="mt-1 w-32 rounded border px-3 py-2" value={mins} onChange={e=>setMins(Number(e.target.value || 30))} data-qa="in-mins" />
+          1日の学習目標（�E�E�E          <input type="number" min={5} max={180} className="mt-1 w-32 rounded border px-3 py-2" value={mins} onChange={e=>setMins(Number(e.target.value || 30))} data-qa="in-mins" />
         </label>
-        <button className="rounded bg-indigo-600 text-white px-4 py-2" onClick={save} disabled={busy} data-qa="btn-start">
-          {busy ? '保存中…' : 'はじめる'}
+        <button className="rounded bg-primary text-white px-4 py-2" onClick={save} disabled={busy} data-qa="btn-start">
+          {busy ? '保存中…' : 'はじめめE}
         </button>
       </div>
     </main>
   );
 }
+

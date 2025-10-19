@@ -46,7 +46,7 @@ function CsvExportBar() {
             value={from}
             onChange={(e) => setFrom(e.target.value)}
           />
-          <span className="self-center text-xs text-gray-500">〜</span>
+          <span className="self-center text-xs text-gray-500">、E/span>
           <input
             type="date"
             className="rounded border px-2 py-1"
@@ -66,8 +66,8 @@ function CsvExportBar() {
           >
             <option value="all">全科目</option>
             <option value="law">法令</option>
-            <option value="physchem">物化</option>
-            <option value="property_fire">性消</option>
+            <option value="physchem">物匁E/option>
+            <option value="property_fire">性涁E/option>
           </select>
         </div>
         <div className="text-sm">
@@ -102,11 +102,10 @@ function CsvExportBar() {
           e.preventDefault();
           window.open(buildUrl(), '_blank');
         }}
-        className="block w-full rounded bg-indigo-600 text-white px-4 py-2 text-sm text-center"
+        className="block w-full rounded bg-primary text-white px-4 py-2 text-sm text-center"
         data-qa="btn-download"
       >
-        CSV出力
-      </a>
+        CSV出劁E      </a>
     </div>
   );
 }
@@ -172,7 +171,7 @@ export default function HistoryPage() {
         {items.length === 0 && !loading && (
           <div data-qa="history-item" data-score={0} className="dark:dark-card-default rounded-lg border p-3">
             <div className="text-sm tabular-nums">履歴はまだありません</div>
-            <div className="text-xs text-gray-500 dark:text-gray-400">問題を解くと履歴が表示されます</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">問題を解くと履歴が表示されまぁE/div>
           </div>
         )}
         <div ref={ref} className="h-10" />
@@ -181,3 +180,4 @@ export default function HistoryPage() {
     </main>
   );
 }
+

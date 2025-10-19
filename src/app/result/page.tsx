@@ -43,7 +43,7 @@ export default async function ResultPage({ searchParams }: { searchParams: Promi
                 >
                   <h2 className="text-base">{SUBJECT_LABELS[k]}</h2>
                   <p className="mt-1 text-3xl tabular-nums">{val}%</p>
-                  {isBad && <p className="mt-1 text-sm">40%未満（要復習）</p>}
+                  {isBad && <p className="mt-1 text-sm">40%未満�E�要復習！E/p>}
                 </section>
               );
             })}
@@ -63,21 +63,20 @@ export default async function ResultPage({ searchParams }: { searchParams: Promi
               <Link
                 href={`/drill?subject=${encodeURIComponent(first)}`}
                 data-qa="weakness-cta"
-                className="inline-flex rounded-lg bg-indigo-600 px-4 py-2 text-white"
+                className="inline-flex rounded-lg bg-primary px-4 py-2 text-white"
               >
                 弱点ドリルへ
               </Link>
             ) : (
-              <p className="text-sm text-gray-600">全科目クリアです。次の模試に進みましょう。</p>
+              <p className="text-sm text-gray-600">全科目クリアです。次の模試に進みましょぁE��E/p>
             )}
             {sessionId && (
               <Link
                 href={`/mock/${sessionId}/review`}
                 data-qa="cta-review"
-                className="inline-flex rounded-lg border border-indigo-600 text-indigo-600 px-4 py-2"
+                className="inline-flex rounded-lg border border-primary text-primary px-4 py-2"
               >
-                間違えた問題だけ復習
-              </Link>
+                間違えた問題だけ復翁E              </Link>
             )}
           </div>
         </CardContent>
@@ -85,3 +84,4 @@ export default async function ResultPage({ searchParams }: { searchParams: Promi
     </main>
   );
 }
+

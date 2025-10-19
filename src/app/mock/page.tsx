@@ -23,7 +23,7 @@ export default function MockPage() {
     })();
   }, []);
 
-  // タイマー
+  // タイマ�E
   useEffect(() => {
     if (!left) return;
     const t = setInterval(() => setLeft(x => Math.max(0, x - 1)), 1000);
@@ -42,7 +42,7 @@ export default function MockPage() {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
     });
     setBusy(false);
-    if (!res.ok) { alert('提出に失敗しました'); return; }
+    if (!res.ok) { alert('提�Eに失敗しました'); return; }
     r.push(`/mock/result/${sid}`);
   }
 
@@ -51,17 +51,17 @@ export default function MockPage() {
 
   return (
     <main data-page="mock" className="mx-auto max-w-5xl px-4 md:px-6 py-6">
-      {/* 2カラム：左=本文, 右=タイマー。親に overflow を付けない！ */}
+      {/* 2カラム�E�左=本斁E 右=タイマ�E。親に overflow を付けなぁE��E*/}
       <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-4 items-start">
-        {/* 左：タイトル＆サブ */}
+        {/* 左�E�タイトル�E�E��チE*/}
         <div>
-          <h1 className="text-2xl font-bold text-white">模試（{items.length}問）</h1>
+          <h1 className="text-2xl font-bold text-white">模試�E�Eitems.length}問！E/h1>
           <div className="q-subtle mt-1">進捗：{answered} / {items.length}</div>
         </div>
 
-        {/* 右：タイマーピル（PCは sticky、モバイルは fixed） */}
+        {/* 右�E�タイマ�Eピル�E�ECは sticky、モバイルは fixed�E�E*/}
         <aside className="md:col-start-2 md:row-span-2 not-prose">
-          {/* モバイル（<md）：fixed で右上表示 */}
+          {/* モバイル�E�Emd�E�：fixed で右上表示 */}
           <div className="md:hidden fixed top-3 right-3 z-40">
             <div className={`q-pill !text-slate-900 [&_*]:!text-slate-900 !opacity-100 ${left < 300 ? 'bg-red-100 border-red-300' : ''}`} data-qa="timer">
               <span>残り</span>
@@ -71,7 +71,7 @@ export default function MockPage() {
             </div>
           </div>
 
-          {/* PC（md+）：sticky */}
+          {/* PC�E�Ed+�E�：sticky */}
           <div className="hidden md:block">
             <div className="sticky top-6 z-30">
               <div className={`q-pill !text-slate-900 [&_*]:!text-slate-900 !opacity-100 ${left < 300 ? 'bg-red-100 border-red-300' : ''}`} data-qa="timer-desktop">
@@ -85,7 +85,7 @@ export default function MockPage() {
         </aside>
       </div>
 
-      {/* 問題リスト */}
+      {/* 問題リスチE*/}
       <ol className="space-y-4 mt-6">
         {items.map((it, idx) => (
           <li key={it.id} className="rounded border p-4">
@@ -94,7 +94,7 @@ export default function MockPage() {
             <ul className="mt-2 grid md:grid-cols-2 gap-2">
               {it.choices.map(c => (
                 <li key={c.label}>
-                  <label className={`flex items-start gap-2 rounded border p-2 cursor-pointer ${ans[it.id] === c.label ? 'ring-2 ring-indigo-600' : ''}`}>
+                  <label className={`flex items-start gap-2 rounded border p-2 cursor-pointer ${ans[it.id] === c.label ? 'ring-2 ring-ring' : ''}`}>
                     <input type="radio" name={`q-${it.id}`} className="mt-1"
                       checked={ans[it.id] === c.label}
                       onChange={() => setAns(prev => ({ ...prev, [it.id]: c.label }))} />
@@ -107,7 +107,7 @@ export default function MockPage() {
         ))}
       </ol>
 
-      {/* 提出ボタン：ページ最下部 */}
+      {/* 提�Eボタン�E��Eージ最下部 */}
       <div className="mt-8 mb-12 flex justify-end">
         <button
           className="q-btn disabled:opacity-50"
@@ -115,9 +115,10 @@ export default function MockPage() {
           disabled={busy}
           data-qa="btn-submit"
         >
-          提出する
+          提�Eする
         </button>
       </div>
     </main>
   );
 }
+

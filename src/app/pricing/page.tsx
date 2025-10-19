@@ -47,7 +47,7 @@ export default function PricingPage() {
 
   return (
     <main data-page="pricing" className="mx-auto max-w-screen-lg space-y-6 p-6">
-      <h1 className="text-xl font-semibold">料金プラン</h1>
+      <h1 className="text-xl font-semibold">料��プラン</h1>
       {me && (
         <div className="dark:dark-card-glass rounded border p-3 text-sm" data-qa="current-plan">
           現在のプラン: <strong>{me.plan}</strong> ({me.status})
@@ -69,7 +69,7 @@ export default function PricingPage() {
               <div className="text-lg font-semibold">{plan.name}</div>
               <div className="mt-1 text-2xl font-bold tabular-nums">
                 ¥{plan.priceJpy}
-                <span className="text-sm font-normal"> / 月</span>
+                <span className="text-sm font-normal"> / 朁E/span>
               </div>
               <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
                 {plan.features.map((feature) => (
@@ -78,18 +78,18 @@ export default function PricingPage() {
               </ul>
               <button
                 type="button"
-                className="mt-4 w-full rounded bg-indigo-600 px-3 py-2 text-white disabled:opacity-60"
+                className="mt-4 w-full rounded bg-primary px-3 py-2 text-white disabled:opacity-60"
                 disabled={code === 'free' || disabled}
                 onClick={() => handleCheckout(code)}
                 data-qa={`buy-${code}`}
               >
                 {code === 'free'
-                  ? '含まれています'
+                  ? '含まれてぁE��ぁE
                   : busy === code
                   ? '準備中…'
                   : isCurrent
                   ? '現在のプラン'
-                  : '今すぐはじめる'}
+                  : '今すぐ�EじめめE}
               </button>
             </div>
           );
@@ -98,3 +98,4 @@ export default function PricingPage() {
     </main>
   );
 }
+

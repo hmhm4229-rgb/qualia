@@ -19,8 +19,7 @@ export default function TagsPage(){
     const j = [...items];
     const k = i + dir; if (k<0 || k>=j.length) return;
     [j[i], j[k]] = [j[k], j[i]];
-    // 並び直しで sortIndex を再付与（10刻み）
-    setItems(j.map((x,idx)=> ({ ...x, sortIndex: 10*(idx+1) })));
+    // 並び直しで sortIndex を�E付与！E0刻み�E�E    setItems(j.map((x,idx)=> ({ ...x, sortIndex: 10*(idx+1) })));
   }
   function setName(i:number, v:string){ const j=[...items]; j[i]={...j[i], displayName:v}; setItems(j); }
   function toggle(i:number){ const j=[...items]; j[i]={...j[i], hidden: !j[i].hidden}; setItems(j); }
@@ -33,26 +32,25 @@ export default function TagsPage(){
 
   return (
     <main className="mx-auto max-w-screen-md p-6 space-y-4" data-page="settings-tags">
-      <h1 className="text-lg font-semibold">タグ辞書と並び順</h1>
+      <h1 className="text-lg font-semibold">タグ辞書と並び頁E/h1>
       <div className="flex flex-wrap gap-2">
         <select className="rounded border px-2 py-1" value={subject} onChange={e=>setSubject(e.target.value as SubjectKey)} data-qa="sel-subject">
           <option value="law">法令</option>
-          <option value="physchem">物理・化学</option>
+          <option value="physchem">物琁E�E化学</option>
           <option value="property_fire">性質・消火</option>
         </select>
-        <button onClick={save} disabled={saving} className="rounded bg-indigo-600 text-white px-4 py-2 text-sm min-h-[44px]" data-qa="btn-save">
-          保存する
-        </button>
+        <button onClick={save} disabled={saving} className="rounded bg-primary text-white px-4 py-2 text-sm min-h-[44px]" data-qa="btn-save">
+          保存すめE        </button>
       </div>
 
       <div className="rounded border">
         <table className="w-full text-sm">
           <thead className="bg-gray-50 text-gray-600">
             <tr>
-              <th className="p-2 text-left">表示名</th>
-              <th className="p-2 text-left">元タグ</th>
+              <th className="p-2 text-left">表示吁E/th>
+              <th className="p-2 text-left">允E��グ</th>
               <th className="p-2 text-center">非表示</th>
-              <th className="p-2 text-right">順序</th>
+              <th className="p-2 text-right">頁E��E/th>
             </tr>
           </thead>
           <tbody>
@@ -69,8 +67,8 @@ export default function TagsPage(){
                   </label>
                 </td>
                 <td className="p-2 text-right space-x-1">
-                  <button className="rounded border px-2 py-1 text-xs" onClick={()=>move(idx,-1)}>↑</button>
-                  <button className="rounded border px-2 py-1 text-xs" onClick={()=>move(idx, 1)}>↓</button>
+                  <button className="rounded border px-2 py-1 text-xs" onClick={()=>move(idx,-1)}>ↁE/button>
+                  <button className="rounded border px-2 py-1 text-xs" onClick={()=>move(idx, 1)}>ↁE/button>
                 </td>
               </tr>
             ))}
@@ -79,7 +77,8 @@ export default function TagsPage(){
         </table>
       </div>
 
-      <p className="text-xs text-gray-500">※ 保存すると Dashboard / Coverage / Drill のタグ表示に反映されます。</p>
+      <p className="text-xs text-gray-500">※ 保存すると Dashboard / Coverage / Drill のタグ表示に反映されます、E/p>
     </main>
   );
 }
+

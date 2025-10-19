@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSession, signOut } from 'next-auth/react';
@@ -70,8 +70,8 @@ export default function Nav() {
                 data-active={active ? 'true' : 'false'}
                 aria-current={active ? 'page' : undefined}
                 className={`px-3 py-2 rounded-xl text-sm whitespace-nowrap outline-none min-h-[44px] flex items-center
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900
-                  ${active ? 'bg-slate-800 ring-1 ring-violet-400 text-slate-50' : 'text-slate-200 hover:text-slate-50 hover:bg-slate-800/70'}`}
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background
+                  ${active ? 'bg-slate-800 ring-1 ring-ring text-slate-50' : 'text-slate-200 hover:text-slate-50 hover:bg-slate-800/70'}`}
               >
                 {t(`nav.${it.key}`, locale)}
               </Link>
@@ -98,7 +98,7 @@ export default function Nav() {
                 className="hidden sm:inline-block rounded border border-slate-700 px-2 py-1 text-sm min-h-[44px] text-slate-50 hover:bg-slate-800"
                 onClick={() => signOut({ callbackUrl: '/' })}
               >
-                {locale === 'ja' ? 'ログアウト' : 'Sign out'}
+                {locale === 'ja' ? '繝ｭ繧ｰ繧｢繧ｦ繝・ : 'Sign out'}
               </button>
             </>
           ) : (
@@ -107,7 +107,7 @@ export default function Nav() {
               href="/signin"
               className="hidden sm:inline-block rounded border border-slate-700 px-2 py-1 text-sm min-h-[44px] flex items-center text-slate-50 hover:bg-slate-800"
             >
-              {locale === 'ja' ? 'ログイン' : 'Login'}
+              {locale === 'ja' ? '繝ｭ繧ｰ繧､繝ｳ' : 'Login'}
             </Link>
           )}
 
@@ -117,7 +117,7 @@ export default function Nav() {
             aria-label={open ? t('a11y.closeMenu', locale) : t('a11y.openMenu', locale)}
             onClick={() => setOpen(!open)}
           >
-            ☰
+            笘ｰ
           </button>
         </div>
       </div>
@@ -133,8 +133,8 @@ export default function Nav() {
                 href={it.href}
                 data-qa={it.qa}
                 className={`flex items-center gap-3 rounded-xl px-3 py-3 min-h-[44px]
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900
-                  ${active ? 'bg-slate-800 ring-1 ring-violet-400 text-slate-50' : 'text-slate-200 hover:text-slate-50 hover:bg-slate-800/70 active:bg-slate-700'}`}
+                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background
+                  ${active ? 'bg-slate-800 ring-1 ring-ring text-slate-50' : 'text-slate-200 hover:text-slate-50 hover:bg-slate-800/70 active:bg-slate-700'}`}
                 onClick={() => setOpen(false)}
               >
                 {t(`nav.${it.key}`, locale)}
@@ -146,7 +146,7 @@ export default function Nav() {
               onClick={toggleLocale}
               className="w-full text-left rounded-xl border border-slate-700 px-3 py-3 min-h-[44px] text-slate-50 hover:bg-slate-800"
             >
-              {locale === 'ja' ? 'English に切替' : 'Switch to 日本語'}
+              {locale === 'ja' ? 'English 縺ｫ蛻・崛' : 'Switch to 譌･譛ｬ隱・}
             </button>
             {data?.user?.email ? (
               <>
@@ -156,7 +156,7 @@ export default function Nav() {
                   className="w-full text-left rounded-xl border border-slate-700 px-3 py-3 min-h-[44px] text-slate-50 hover:bg-slate-800"
                   onClick={() => signOut({ callbackUrl: '/' })}
                 >
-                  {locale === 'ja' ? 'ログアウト' : 'Sign out'}
+                  {locale === 'ja' ? '繝ｭ繧ｰ繧｢繧ｦ繝・ : 'Sign out'}
                 </button>
               </>
             ) : (
@@ -165,7 +165,7 @@ export default function Nav() {
                 href="/signin"
                 className="block rounded-xl border border-slate-700 px-3 py-3 min-h-[44px] text-slate-50 hover:bg-slate-800"
               >
-                {locale === 'ja' ? 'ログイン' : 'Login'}
+                {locale === 'ja' ? '繝ｭ繧ｰ繧､繝ｳ' : 'Login'}
               </Link>
             )}
           </div>

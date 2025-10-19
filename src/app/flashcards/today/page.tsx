@@ -83,28 +83,27 @@ export default function FlashcardsTodayPage() {
 
   return (
     <main data-page="flashcards-today" className="mx-auto max-w-screen-sm space-y-4 p-6">
-      <h1 className="text-xl font-semibold">今日やる（SRS）</h1>
+      <h1 className="text-xl font-semibold">今日めE���E�ERS�E�E/h1>
       <div className="text-sm text-gray-600 dark:text-gray-400">
         本日の残り:{' '}
         <span data-qa="due-count" className="font-medium tabular-nums">
           {totalDue}
         </span>{' '}
-        枚
-      </div>
+        极E      </div>
 
       {!current ? (
-        <div className="dark:dark-card-default rounded border p-4 text-sm text-gray-500 dark:text-gray-400">今日はもうありません。おつかれさま！</div>
+        <div className="dark:dark-card-default rounded border p-4 text-sm text-gray-500 dark:text-gray-400">今日はもうありません。おつかれさま�E�E/div>
       ) : (
         <div className="dark:dark-card-default rounded border bg-white p-4">
           <div className="mb-2 text-xs text-gray-500 dark:text-gray-400">
             {index + 1} / {items.length}
           </div>
-          <div className="whitespace-pre-wrap text-sm">{current.stem || '(問題文なし)'}</div>
+          <div className="whitespace-pre-wrap text-sm">{current.stem || '(問題文なぁE'}</div>
 
           {!showAnswer ? (
             <button
               type="button"
-              className="mt-4 rounded bg-indigo-600 px-3 py-2 text-white"
+              className="mt-4 rounded bg-primary px-3 py-2 text-white"
               onClick={() => setShowAnswer(true)}
               data-qa="show-answer"
             >
@@ -140,3 +139,4 @@ export default function FlashcardsTodayPage() {
     </main>
   );
 }
+

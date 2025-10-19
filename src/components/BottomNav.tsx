@@ -5,14 +5,14 @@ import PrefetchLink from './PrefetchLink';
 
 type Item = { href:string; label:string; key:string; icon: LucideIcon };
 const ITEMS: Item[] = [
-  { href: '/dashboard', label: 'ホーム', key:'dashboard', icon: Home },
+  { href: '/dashboard', label: 'ホ�Eム', key:'dashboard', icon: Home },
   { href: '/drill',     label: 'ドリル', key:'drill',     icon: PencilLine },
   { href: '/mock',      label: '模試',   key:'mock',      icon: FlaskConical },
   { href: '/history',   label: '履歴',   key:'history',   icon: BarChart3 },
-  { href: '/settings',  label: '設定',   key:'settings',  icon: Cog },
+  { href: '/settings',  label: '設宁E,   key:'settings',  icon: Cog },
 ];
 
-// ドリルページのデータを事前読み込み
+// ドリルペ�EジのチE�Eタを事前読み込み
 function prewarmDrill() {
   if (typeof window === 'undefined') return;
   fetch('/api/drill/next').catch(() => {});
@@ -42,7 +42,7 @@ export default function BottomNav(){
               <PrefetchLink
                 href={it.href}
                 prewarm={it.key === 'drill' ? prewarmDrill : undefined}
-                className={`flex flex-col items-center justify-center py-2 touch-target text-[11px] ${active ? 'text-violet-400 font-semibold' : 'text-slate-400'}`}
+                className={`flex flex-col items-center justify-center py-2 touch-target text-[11px] ${active ? 'text-primary font-semibold' : 'text-slate-400'}`}
               >
                 <div aria-current={active ? 'page' : undefined} data-qa={`bottom-${it.key}`}>
                   <Icon size={18} strokeWidth={2.25} aria-hidden="true" />
@@ -56,3 +56,4 @@ export default function BottomNav(){
     </nav>
   );
 }
+

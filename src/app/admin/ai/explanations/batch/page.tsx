@@ -47,21 +47,21 @@ export default function BatchExplainPage(){
 
   return (
     <main className="mx-auto max-w-screen-xl p-6 space-y-4" data-page="admin-ai-batch">
-      <h1 className="text-lg font-semibold">AI解説ドラフト：バッチ生成と差分</h1>
+      <h1 className="text-lg font-semibold">AI解説ドラフト�E�バチE��生�Eと差刁E/h1>
 
       <section className="rounded border p-4 flex flex-wrap items-center gap-2">
         <select value={subject} onChange={e=>setSubject(e.target.value as 'law'|'physchem'|'property_fire')} className="rounded border px-2 py-1 text-sm">
           <option value="law">法令</option>
-          <option value="physchem">物理・化学</option>
+          <option value="physchem">物琁E�E化学</option>
           <option value="property_fire">性質・消火</option>
         </select>
-        <input className="rounded border px-2 py-1 text-sm w-64" placeholder="タグ（| 区切り、空で全件）" value={tags} onChange={e=>setTags(e.target.value)} />
-        <label className="text-sm inline-flex items-center gap-2"><input type="checkbox" checked={onlyMissing} onChange={e=>setOnlyMissing(e.target.checked)} />解説なしのみ</label>
+        <input className="rounded border px-2 py-1 text-sm w-64" placeholder="タグ�E�E 区刁E��、空で全件�E�E value={tags} onChange={e=>setTags(e.target.value)} />
+        <label className="text-sm inline-flex items-center gap-2"><input type="checkbox" checked={onlyMissing} onChange={e=>setOnlyMissing(e.target.checked)} />解説なし�Eみ</label>
         <input type="number" min={1} max={100} className="rounded border px-2 py-1 text-sm w-24" value={limit} onChange={e=>setLimit(Number(e.target.value))} />
-        <button onClick={()=>runBatch(false)} disabled={busy==='batch'} className="rounded bg-indigo-600 text-white px-3 py-1.5 text-sm">{busy==='batch'?'生成中…':'一括生成'}</button>
-        <button onClick={()=>runBatch(true)} className="rounded border px-3 py-1.5 text-sm">既存ドラフトを上書きして生成</button>
+        <button onClick={()=>runBatch(false)} disabled={busy==='batch'} className="rounded bg-primary text-white px-3 py-1.5 text-sm">{busy==='batch'?'生�E中…':'一括生�E'}</button>
+        <button onClick={()=>runBatch(true)} className="rounded border px-3 py-1.5 text-sm">既存ドラフトを上書きして生�E</button>
         <button onClick={loadList} className="rounded border px-3 py-1.5 text-sm">一覧を更新</button>
-        <p className="text-xs text-gray-500">※ キー未設定時はダミー文章で生成されます。</p>
+        <p className="text-xs text-gray-500">※ キー未設定時はダミ�E斁E��で生�Eされます、E/p>
       </section>
 
       <section className="rounded border p-2 overflow-x-auto">
@@ -73,7 +73,7 @@ export default function BatchExplainPage(){
                 items.forEach(it=> next[it.draftId]=all); setSelected(next);
               }}/></th>
               <th className="p-2 text-left">Question</th>
-              <th className="p-2 text-left">差分プレビュー</th>
+              <th className="p-2 text-left">差刁E�Eレビュー</th>
             </tr>
           </thead>
           <tbody>
@@ -89,11 +89,11 @@ export default function BatchExplainPage(){
                   <td className="p-2">
                     <div className="grid grid-cols-2 gap-3">
                       <div className="rounded border p-2">
-                        <div className="text-xs font-medium mb-1">旧（現行解説）</div>
-                        <pre className="text-xs whitespace-pre-wrap">{it.old || '（なし）'}</pre>
+                        <div className="text-xs font-medium mb-1">旧�E�現行解説�E�E/div>
+                        <pre className="text-xs whitespace-pre-wrap">{it.old || '�E�なし！E}</pre>
                       </div>
                       <div className="rounded border p-2">
-                        <div className="text-xs font-medium mb-1">新（ドラフト）</div>
+                        <div className="text-xs font-medium mb-1">新�E�ドラフト�E�E/div>
                         <pre className="text-xs whitespace-pre-wrap">
                           {diffRows.map((r,i)=>
                             <span key={i} style={{ display:'block', background: r.t==='+' ? '#ECFDF5' : r.t==='-' ? '#FEF2F2' : 'transparent'}}>
@@ -107,17 +107,18 @@ export default function BatchExplainPage(){
                 </tr>
               );
             })}
-            {items.length===0 && <tr><td className="p-3 text-gray-600" colSpan={3}>承認待ちのドラフトはありません。</td></tr>}
+            {items.length===0 && <tr><td className="p-3 text-gray-600" colSpan={3}>承認征E��のドラフトはありません、E/td></tr>}
           </tbody>
         </table>
       </section>
 
       <section className="rounded border p-4 flex flex-wrap items-center gap-2">
-        <button onClick={()=>bulk('approve')} disabled={busy==='approve'} className="rounded bg-indigo-600 text-white px-3 py-1.5 text-sm">選択を一括承認</button>
-        <button onClick={()=>bulk('reject')} className="rounded border px-3 py-1.5 text-sm">選択を却下</button>
-        <button onClick={()=>bulk('regenerate')} className="rounded border px-3 py-1.5 text-sm">選択を再生成</button>
-        <span className="text-xs text-gray-500">※ 承認すると question.explanation に反映されます。</span>
+        <button onClick={()=>bulk('approve')} disabled={busy==='approve'} className="rounded bg-primary text-white px-3 py-1.5 text-sm">選択を一括承誁E/button>
+        <button onClick={()=>bulk('reject')} className="rounded border px-3 py-1.5 text-sm">選択を却丁E/button>
+        <button onClick={()=>bulk('regenerate')} className="rounded border px-3 py-1.5 text-sm">選択を再生戁E/button>
+        <span className="text-xs text-gray-500">※ 承認すると question.explanation に反映されます、E/span>
       </section>
     </main>
   );
 }
+

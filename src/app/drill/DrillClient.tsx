@@ -81,7 +81,7 @@ function FiltersBar() {
   return (
     <div className="dark:dark-card-section rounded border p-3 space-y-2" data-qa="drill-filters">
       <div className="flex flex-wrap gap-2 items-center">
-        <label className="text-sm dark:text-gray-400 drill-pill-sub">資格</label>
+        <label className="text-sm dark:text-gray-400 drill-pill-sub">賁E��</label>
         <select
           className="dark:drill-select form-field rounded border px-2 py-1 text-sm"
           value={exam}
@@ -103,35 +103,33 @@ function FiltersBar() {
           ))}
         </select>
 
-        <label className="text-sm ml-2 dark:text-gray-400 drill-pill-sub">除外タグ（カンマ区切り）</label>
+        <label className="text-sm ml-2 dark:text-gray-400 drill-pill-sub">除外タグ�E�カンマ区刁E���E�E/label>
         <input
           className="dark:drill-input rounded border px-2 py-1 text-sm w-56"
-          placeholder="引火点, 危険等級"
+          placeholder="引火点, 危険等紁E
           value={exclude}
           onChange={e => setExclude(e.target.value)}
         />
       </div>
       <div className="flex flex-wrap gap-3 items-center text-sm">
         <label className="inline-flex items-center gap-1">
-          <input type="checkbox" checked={wrongOnly} onChange={e => setWrongOnly(e.target.checked)} /> 誤答のみ
+          <input type="checkbox" checked={wrongOnly} onChange={e => setWrongOnly(e.target.checked)} /> 誤答�Eみ
         </label>
         <label className="inline-flex items-center gap-1">
-          <input type="checkbox" checked={preferWrong} onChange={e => setPreferWrong(e.target.checked)} /> 誤答優先
-        </label>
+          <input type="checkbox" checked={preferWrong} onChange={e => setPreferWrong(e.target.checked)} /> 誤答優允E        </label>
         <label className="inline-flex items-center gap-1">
-          <input type="checkbox" checked={wrongFirst} onChange={e => setWrongFirst(e.target.checked)} /> 誤答優先シード
-        </label>
+          <input type="checkbox" checked={wrongFirst} onChange={e => setWrongFirst(e.target.checked)} /> 誤答優先シーチE        </label>
         <label className="inline-flex items-center gap-1 dark:text-gray-400 drill-pill-sub">
           期間
           <select className="dark:drill-select rounded border px-2 py-1" value={period} onChange={e => setPeriod(e.target.value)}>
-            <option value="0">制限なし</option>
-            <option value="7">直近7日</option>
-            <option value="14">直近14日</option>
-            <option value="30">直近30日</option>
+            <option value="0">制限なぁE/option>
+            <option value="7">直迁E日</option>
+            <option value="14">直迁E4日</option>
+            <option value="30">直迁E0日</option>
           </select>
         </label>
         <button
-          className="dark:drill-btn ml-auto rounded bg-indigo-600 text-white px-3 py-1"
+          className="dark:drill-btn ml-auto rounded bg-primary text-white px-3 py-1"
           onClick={apply}
           data-qa="btn-apply-drill-filter"
         >
@@ -153,9 +151,9 @@ function QuotaModal({ onClose }:{ onClose:()=>void }) {
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
       <div className="relative w-full max-w-md dark:dark-card-default rounded-2xl bg-white p-5 shadow-xl">
-        <PlanGate title="本日の上限に達しました" message="無料プランは1日10問までです。アップグレードで上限なく学習できます。" />
+        <PlanGate title="本日の上限に達しました" message="無料�Eランは1日10問までです。アチE�Eグレードで上限なく学習できます、E />
         <div className="mt-3 text-right">
-          <button className="text-sm text-gray-600 dark:text-gray-400" onClick={onClose}>閉じる</button>
+          <button className="text-sm text-gray-600 dark:text-gray-400" onClick={onClose}>閉じめE/button>
         </div>
       </div>
     </div>
@@ -235,7 +233,7 @@ function PresetsBar() {
   return (
     <div className="dark:dark-card-section rounded border p-3 space-y-2" data-qa="presets-bar">
       <div className="flex flex-wrap gap-2 items-center">
-        <label className="text-sm font-medium dark:text-gray-400">プリセット</label>
+        <label className="text-sm font-medium dark:text-gray-400">プリセチE��</label>
         {presets.map((preset) => (
           <div key={preset.id} className="inline-flex items-center gap-1 dark:drill-filter-chip rounded bg-gray-100 px-2 py-1 text-sm">
             <button
@@ -253,8 +251,7 @@ function PresetsBar() {
               onClick={() => handleDelete(preset.id)}
               aria-label={`${preset.name}を削除`}
             >
-              ×
-            </button>
+              ÁE            </button>
           </div>
         ))}
       </div>
@@ -262,20 +259,19 @@ function PresetsBar() {
         <input
           type="text"
           className="dark:drill-input rounded border px-2 py-1 text-sm w-48"
-          placeholder="新しいプリセット名"
+          placeholder="新しいプリセチE��吁E
           value={newName}
           onChange={(e) => setNewName(e.target.value)}
           data-qa="preset-name-input"
         />
         <button
           type="button"
-          className="dark:drill-btn rounded bg-indigo-600 text-white px-3 py-1 text-sm disabled:opacity-50"
+          className="dark:drill-btn rounded bg-primary text-white px-3 py-1 text-sm disabled:opacity-50"
           onClick={handleSave}
           disabled={!newName.trim() || loading}
           data-qa="btn-save-preset"
         >
-          保存
-        </button>
+          保孁E        </button>
       </div>
     </div>
   );
@@ -342,8 +338,7 @@ export default function DrillClient() {
         if (!params.get('subject')) params.set('subject', subject);
         if (!params.get('limit')) params.set('limit', '1');
         if (tag && !params.get('tags')) params.set('tags', tag);
-        // excludeパラメータで既出問題を除外
-        if (loadedIds.length > 0) {
+        // excludeパラメータで既出問題を除夁E        if (loadedIds.length > 0) {
           params.set('exclude', loadedIds.join(','));
         }
         const res = await fetch(`/api/questions?${params.toString()}`);
@@ -401,7 +396,7 @@ export default function DrillClient() {
     setShowExplanation(false);
     setSrMsg('');
     setCursor(0);
-    setLoadedIds([]); // セッション開始時にリセット
+    setLoadedIds([]); // セチE��ョン開始時にリセチE��
     (async () => {
       try {
         const res = await fetch('/api/drill/sessions', {
@@ -545,14 +540,13 @@ export default function DrillClient() {
           setQuotaOpen(true);
           return;
         }
-        // ネットワークエラー: オフラインキューに保存
-        if (!navigator.onLine || e.status === undefined) {
+        // ネットワークエラー: オフラインキューに保孁E        if (!navigator.onLine || e.status === undefined) {
           enqueue(url, body);
           // 楽観的UI: ローカル判定で即座に表示
           const correctChoice = currentQuestion.choices.find(c => c.isCorrect);
           const isCorrect = selectedChoice === correctChoice?.id;
           setFeedback(isCorrect);
-          setSrMsg((isCorrect ? '正解' : '不正解') + '（オフライン保存）');
+          setSrMsg((isCorrect ? '正解' : '不正解') + '�E�オフライン保存！E);
         } else {
           setSrMsg('回答を送信できませんでした');
           setFeedback(null);
@@ -611,15 +605,14 @@ export default function DrillClient() {
               checked={adaptive}
               onChange={(event) => setAdaptive(event.target.checked)}
             />
-            アダプティブ出題
-          </label>
+            アダプティブ�E顁E          </label>
         </div>
 
         <FiltersBar />
         <PresetsBar />
 
         {tag && (
-          <div className="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3 py-1 text-xs text-indigo-700">
+          <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs text-primary">
             <span>タグ: {tag}</span>
             <button
               type="button"
@@ -642,10 +635,10 @@ export default function DrillClient() {
                   className="ml-2 inline-flex items-center rounded-lg bg-gray-100 px-3 py-1 text-xs font-bold whitespace-nowrap min-w-[56px] justify-center dark:bg-transparent dark:drill-difficulty-badge"
                   data-qa="q-diff"
                 >
-                  {currentQuestion.difficulty === 1 && '初級'}
-                  {currentQuestion.difficulty === 2 && '中級'}
-                  {currentQuestion.difficulty === 3 && '上級'}
-                  {![1, 2, 3].includes(currentQuestion.difficulty) && '—'}
+                  {currentQuestion.difficulty === 1 && '初紁E}
+                  {currentQuestion.difficulty === 2 && '中紁E}
+                  {currentQuestion.difficulty === 3 && '上紁E}
+                  {![1, 2, 3].includes(currentQuestion.difficulty) && ' E}
                 </span>
               )}
             </h2>
@@ -661,8 +654,7 @@ export default function DrillClient() {
                 const isSelected = selectedChoice === choice.id;
                 const computedTabIndex = selectedChoice ? (isSelected ? 0 : -1) : i === 0 ? 0 : -1;
 
-                // フィードバック後の状態判定
-                const isCorrect = choice.isCorrect;
+                // フィードバチE��後�E状態判宁E                const isCorrect = choice.isCorrect;
                 const isIncorrect = feedback !== null && isSelected && !choice.isCorrect;
                 const showCorrect = feedback !== null && isCorrect;
 
@@ -735,7 +727,7 @@ export default function DrillClient() {
               <button
                 type="button"
                 data-qa="btn-explain"
-                className="rounded border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60"
                 onClick={() =>
                   currentQuestion.explanation && setShowExplanation((prev) => !prev)
                 }
@@ -760,20 +752,19 @@ export default function DrillClient() {
               <button
                 type="button"
                 data-qa="btn-back"
-                className="min-h-[44px] rounded border px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                className="min-h-[44px] rounded border px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 onClick={handleBack}
-                aria-label="前の問題に戻る"
+                aria-label="前�E問題に戻めE
               >
-                戻る
-              </button>
+                戻めE              </button>
               <button
                 type="button"
                 data-qa={feedback === null ? 'btn-answer' : 'btn-next'}
-                className="no-double-tap min-h-[44px] rounded bg-indigo-600 px-3 py-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                className="no-double-tap min-h-[44px] rounded bg-primary px-3 py-2 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 onClick={handleAdvance}
-                aria-label={feedback === null ? '回答する' : '次の問題へ進む'}
+                aria-label={feedback === null ? '回答すめE : '次の問題へ進む'}
               >
-                {feedback === null ? '回答' : '次へ'}
+                {feedback === null ? '回筁E : '次へ'}
               </button>
             </div>
           </section>
@@ -784,3 +775,5 @@ export default function DrillClient() {
     </main>
   );
 }
+
+

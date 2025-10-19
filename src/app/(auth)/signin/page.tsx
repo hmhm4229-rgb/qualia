@@ -64,7 +64,7 @@ export default function SignInPage() {
               ようこそ
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-400">
-              サインインして学習を続ける
+              サインインして学習を続けましょう
             </p>
           </div>
 
@@ -94,9 +94,9 @@ export default function SignInPage() {
                 className="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-600
                   bg-white dark:bg-slate-700 text-slate-900 dark:text-white
                   placeholder-slate-400 dark:placeholder-slate-500
-                  focus:ring-2 focus:ring-indigo-500 focus:border-transparent
+                  focus:ring-2 focus:ring-ring focus:border-transparent
                   disabled:opacity-50 disabled:cursor-not-allowed
-                  transition-all duration-200"
+                  transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
                 placeholder="your@email.com"
               />
             </div>
@@ -117,9 +117,9 @@ export default function SignInPage() {
                   className="w-full px-4 py-3 pr-12 rounded-lg border border-slate-300 dark:border-slate-600
                     bg-white dark:bg-slate-700 text-slate-900 dark:text-white
                     placeholder-slate-400 dark:placeholder-slate-500
-                    focus:ring-2 focus:ring-indigo-500 focus:border-transparent
+                    focus:ring-2 focus:ring-ring focus:border-transparent
                     disabled:opacity-50 disabled:cursor-not-allowed
-                    transition-all duration-200"
+                    transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-ring"
                   placeholder="••••••••"
                 />
                 <button
@@ -146,11 +146,11 @@ export default function SignInPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800
+              className="w-full py-3 bg-primary hover:bg-primary/90 active:bg-primary/80
                 text-white font-semibold rounded-lg
                 disabled:opacity-50 disabled:cursor-not-allowed
                 transition-all duration-200 shadow-sm hover:shadow-md
-                focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
             >
               {loading ? (
                 <span className="flex items-center justify-center gap-2">
@@ -215,7 +215,7 @@ export default function SignInPage() {
             <a href="/terms" className="underline hover:text-slate-700 dark:hover:text-slate-300 transition-colors">利用規約</a>
             および
             <a href="/privacy" className="underline hover:text-slate-700 dark:hover:text-slate-300 transition-colors">プライバシーポリシー</a>
-            に同意したものとみなします
+            に同意したものとみなします。
           </p>
         </div>
 
@@ -223,7 +223,7 @@ export default function SignInPage() {
         <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-400">
           アカウントをお持ちでない方は、
           <span className="font-semibold text-slate-700 dark:text-slate-300">Google または LINE</span>
-          でサインインすると自動で作成されます
+          でサインインすると自動で作成されます。
         </p>
       </div>
     </main>
@@ -249,3 +249,6 @@ function LineIcon() {
     </svg>
   );
 }
+
+
+

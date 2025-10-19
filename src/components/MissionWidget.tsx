@@ -48,7 +48,7 @@ export default function MissionWidget() {
       <div id="today-mission" className="text-sm font-medium mb-2">今日のミッション</div>
       <div className="grid sm:grid-cols-3 gap-3">
         <div className="rounded border p-3">
-          <div className="text-xs text-gray-500 dark:text-gray-400">質問数（目標）</div>
+          <div className="text-xs text-gray-500 dark:text-gray-400">質問数�E�目標！E/div>
           <div className="flex items-center gap-2 mt-1">
             <input type="number" min={5} max={100} value={q} onChange={e=>setQ(Number(e.target.value))}
               className="w-24 rounded border px-2 py-1" data-qa="input-questions" />
@@ -57,7 +57,7 @@ export default function MissionWidget() {
           </div>
         </div>
         <div className="rounded border p-3">
-          <div className="text-xs text-gray-500 dark:text-gray-400">学習時間（分）</div>
+          <div className="text-xs text-gray-500 dark:text-gray-400">学習時間（�E�E�E/div>
           <div className="flex items-center gap-2 mt-1">
             <input type="number" min={5} max={120} value={m} onChange={e=>setM(Number(e.target.value))}
               className="w-24 rounded border px-2 py-1" data-qa="input-minutes" />
@@ -70,15 +70,15 @@ export default function MissionWidget() {
           <ul className="text-xs text-gray-700 list-disc pl-4">
             {(reco?.reasons||[]).map((r:string,i:number)=><li key={i}>{r}</li>)}
           </ul>
-          <div className="text-[11px] text-gray-500 dark:text-gray-400 mt-1">プラン：{reco?.plan} / 上限：{reco?.limit}問</div>
+          <div className="text-[11px] text-gray-500 dark:text-gray-400 mt-1">プラン�E�{reco?.plan} / 上限�E�{reco?.limit}啁E/div>
         </div>
       </div>
       <div className="mt-3 flex gap-2">
-        <button onClick={apply} disabled={busy} className="rounded bg-indigo-600 text-white px-4 py-2 text-sm min-h-[44px]" data-qa="btn-apply">
-          この設定で開始
-        </button>
+        <button onClick={apply} disabled={busy} className="rounded bg-primary text-white px-4 py-2 text-sm min-h-[44px]" data-qa="btn-apply">
+          こ�E設定で開姁E        </button>
         <a href="/drill" className="rounded border px-4 py-2 text-sm min-h-[44px] flex items-center">弱点ドリルへ</a>
       </div>
     </section>
   );
 }
+

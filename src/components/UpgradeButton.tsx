@@ -21,8 +21,10 @@ export default function UpgradeButton({ plan='pro', label }:{ plan?: 'light'|'pr
   }
 
   return (
-    <button onClick={go} className="rounded bg-indigo-600 text-white px-4 py-2 text-sm min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600">
+    <button onClick={go} className="rounded bg-primary text-white px-4 py-2 text-sm min-h-[44px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
       {label ?? (plan==='light' ? t('common.upgradeLight', locale) : t('common.upgradePro', locale))}
     </button>
   );
 }
+
+

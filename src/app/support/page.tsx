@@ -25,8 +25,8 @@ export default function SupportPage(){
     setMsg(''); setBusy(true);
     const res = await fetch('/api/support/tickets',{ method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ email, subject, body }) });
     setBusy(false);
-    if (!res.ok){ setMsg('送信に失敗しました（しばらくして再度お試しください）'); return; }
-    setMsg('送信しました。返信までしばらくお待ちください。');
+    if (!res.ok){ setMsg('送信に失敗しました�E�しばらくして再度お試しください�E�E); return; }
+    setMsg('送信しました。返信までし�Eらくお征E��ください、E);
     setEmail(''); setSubject(''); setBody('');
     load();
     track('support:ticket_created');
@@ -37,7 +37,7 @@ export default function SupportPage(){
       <h1 className="text-lg font-semibold">ヘルプセンター</h1>
 
       <section className="dark:dark-card-default rounded border p-4">
-        <div className="text-sm font-medium mb-2">よくある質問</div>
+        <div className="text-sm font-medium mb-2">よくある質啁E/div>
         <ul className="divide-y">
           {faq.map(x=>(
             <li key={x.id} className="py-2">
@@ -45,25 +45,24 @@ export default function SupportPage(){
               <div className="text-sm text-gray-600 dark:text-gray-400 mt-1">{x.a}</div>
             </li>
           ))}
-          {faq.length===0 && <li className="text-sm text-gray-600 dark:text-gray-400">準備中です。</li>}
+          {faq.length===0 && <li className="text-sm text-gray-600 dark:text-gray-400">準備中です、E/li>}
         </ul>
       </section>
 
       <section className="dark:dark-card-default rounded border p-4 space-y-3">
-        <div className="text-sm font-medium">お問い合わせ</div>
+        <div className="text-sm font-medium">お問ぁE��わせ</div>
         <div className="grid md:grid-cols-2 gap-3">
           <label className="text-sm">メール
             <input className="mt-1 w-full rounded border px-2 py-1" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" />
           </label>
-          <label className="text-sm">件名
-            <input className="mt-1 w-full rounded border px-2 py-1" value={subject} onChange={e=>setSubject(e.target.value)} placeholder="例：支払いについて" />
+          <label className="text-sm">件吁E            <input className="mt-1 w-full rounded border px-2 py-1" value={subject} onChange={e=>setSubject(e.target.value)} placeholder="例：支払いにつぁE��" />
           </label>
         </div>
-        <label className="text-sm block">内容
-          <textarea className="mt-1 w-full rounded border px-2 py-2 h-32" value={body} onChange={e=>setBody(e.target.value)} placeholder="できるだけ詳しくご記入ください" />
+        <label className="text-sm block">冁E��
+          <textarea className="mt-1 w-full rounded border px-2 py-2 h-32" value={body} onChange={e=>setBody(e.target.value)} placeholder="できるだけ詳しくご記�Eください" />
         </label>
         <div className="flex items-center gap-2">
-          <button className="rounded bg-indigo-600 text-white px-4 py-2 text-sm disabled:opacity-50" onClick={submit} disabled={busy || !email || !subject || !body} data-qa="btn-send-support">
+          <button className="rounded bg-primary text-white px-4 py-2 text-sm disabled:opacity-50" onClick={submit} disabled={busy || !email || !subject || !body} data-qa="btn-send-support">
             {busy ? '送信中…' : '送信'}
           </button>
           {msg && <span className="text-xs text-emerald-700">{msg}</span>}
@@ -71,9 +70,9 @@ export default function SupportPage(){
       </section>
 
       <section className="dark:dark-card-default rounded border p-4">
-        <div className="text-sm font-medium mb-2">あなたの問い合わせ履歴</div>
+        <div className="text-sm font-medium mb-2">あなた�E問い合わせ履歴</div>
         <table className="w-full text-sm">
-          <thead className="text-gray-500"><tr><th className="text-left p-2">作成日時</th><th className="text-left p-2">件名</th><th className="text-right p-2">状態</th></tr></thead>
+          <thead className="text-gray-500"><tr><th className="text-left p-2">作�E日晁E/th><th className="text-left p-2">件吁E/th><th className="text-right p-2">状慁E/th></tr></thead>
         <tbody>
           {tickets.map(t=>(
             <tr key={t.id} className="border-t">
@@ -82,10 +81,11 @@ export default function SupportPage(){
               <td className="p-2 text-right">{t.status}</td>
             </tr>
           ))}
-          {tickets.length===0 && <tr><td className="p-2 text-sm text-gray-600 dark:text-gray-400" colSpan={3}>まだ問い合わせはありません</td></tr>}
+          {tickets.length===0 && <tr><td className="p-2 text-sm text-gray-600 dark:text-gray-400" colSpan={3}>まだ問い合わせ�Eありません</td></tr>}
         </tbody>
         </table>
       </section>
     </main>
   );
 }
+

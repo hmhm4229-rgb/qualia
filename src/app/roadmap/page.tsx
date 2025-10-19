@@ -32,7 +32,7 @@ export default function RoadmapPage(){
 
   async function startDrill(filters: unknown){
     setBusy('drill');
-    // /api/drill/start が無い場合は /drill へフォールバック
+    // /api/drill/start が無ぁE��合�E /drill へフォールバック
     const r = await fetch('/api/drill/start', {
       method:'POST',
       headers:{'Content-Type':'application/json'},
@@ -47,7 +47,7 @@ export default function RoadmapPage(){
 
   return (
     <main className="mx-auto max-w-screen-md p-6 space-y-6" data-page="roadmap">
-      <h1 className="text-lg font-semibold">学習ジャーニー</h1>
+      <h1 className="text-lg font-semibold">学習ジャーニ�E</h1>
 
       <section className="dark:dark-card-default rounded border p-4 flex flex-wrap items-center gap-3">
         <div className="text-sm">
@@ -62,12 +62,12 @@ export default function RoadmapPage(){
       </section>
 
       <section className="dark:dark-card-default rounded border p-4">
-        <div className="text-sm font-medium mb-2">今日やること（約{plan.target.minutesPerDay}分 / {plan.target.questionsPerDay}問）</div>
+        <div className="text-sm font-medium mb-2">今日めE��こと�E�約{plan.target.minutesPerDay}刁E/ {plan.target.questionsPerDay}問！E/div>
         <div className="flex flex-col gap-2">
           {plan.today.map((t, i)=>(
             <div key={i} className="flex items-center justify-between gap-3 rounded border p-3">
               <div className="text-sm">{t.title}</div>
-              <button disabled={busy==='drill'} onClick={()=>startDrill(t.filters||{})} className="rounded bg-indigo-600 text-white px-3 py-1.5 text-sm min-h-[36px]">今すぐ開始</button>
+              <button disabled={busy==='drill'} onClick={()=>startDrill(t.filters||{})} className="rounded bg-primary text-white px-3 py-1.5 text-sm min-h-[36px]">今すぐ開姁E/button>
             </div>
           ))}
         </div>
@@ -78,18 +78,18 @@ export default function RoadmapPage(){
         <ul className="space-y-2 text-sm">
           {plan.thisWeek.map((t, i)=>(
             <li key={i} className="rounded border p-3 flex items-center justify-between">
-              <span>{t.title || (t.kind==='mock' ? '模試（45分）' : 'ドリル')}</span>
+              <span>{t.title || (t.kind==='mock' ? '模試�E�E5刁E��E : 'ドリル')}</span>
               {t.kind==='mock'
                 ? <a className="rounded border px-3 py-1.5 text-sm" href="/mock">模試へ</a>
-                : <button className="rounded border px-3 py-1.5 text-sm" onClick={()=>startDrill(t.filters||{})}>ドリル開始</button>}
+                : <button className="rounded border px-3 py-1.5 text-sm" onClick={()=>startDrill(t.filters||{})}>ドリル開姁E/button>}
             </li>
           ))}
-          {plan.thisWeek.length===0 && <li className="text-gray-600 dark:text-gray-400">今週の提案はありません。</li>}
+          {plan.thisWeek.length===0 && <li className="text-gray-600 dark:text-gray-400">今週の提案�Eありません、E/li>}
         </ul>
       </section>
 
       <section className="dark:dark-card-default rounded border p-4">
-        <div className="text-sm font-medium mb-2">試験日までのロードマップ</div>
+        <div className="text-sm font-medium mb-2">試験日までのロード�EチE�E</div>
         <div className="grid sm:grid-cols-2 gap-3">
           {plan.untilExam.map(w=>(
             <div key={w.week} className="rounded border p-3">
@@ -104,3 +104,4 @@ export default function RoadmapPage(){
     </main>
   );
 }
+

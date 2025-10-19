@@ -57,7 +57,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           }}
         />
       </head>
-      <body className={`${noto.variable} font-sans min-h-screen bg-app text-gray-900 dark:text-gray-100 antialiased`}>
+      <body className={`${noto.variable} font-sans min-h-screen bg-background text-foreground antialiased`}>
         <SkipLink />
         <ThemeProvider>
           <ServiceWorkerRegister />
