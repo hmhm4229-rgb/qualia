@@ -2,48 +2,62 @@
 
 import { useEffect } from "react";
 
-const SELECTOR = [
+const TARGET_SELECTOR = [
+  "[data-pop]",
   "button",
   "a[role='button']",
-  "a[data-qa^='nav']",
   "nav[role='navigation'] a",
   ".btn",
-  ".pill",
   ".icon-button",
-  "[data-pop]",
 ].join(",");
 
-const MAX_DELAY = 280;
-const STEP = 35;
-const CLEANUP_BUFFER = 800;
+const MAX_DELAY_MS = 240;
+const STEP_MS = 30;
+const CLEANUP_DELAY = 800;
+
+declare global {
+  interface Window {
+    __qualiaPopInitialized?: boolean;
+  }
+}
 
 export default function InitialLoadAnimator() {
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const prefersReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduce) return;
+    if (window.__qualiaPopInitialized) return;
 
-    const elements = Array.from(document.querySelectorAll<HTMLElement>(SELECTOR));
-    if (!elements.length) return;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      window.__qualiaPopInitialized = true;
+      return;
+    }
 
-    elements.forEach((el, index) => {
-      const delay = Math.min(index * STEP, MAX_DELAY);
-      el.style.setProperty("--pop-delay", `${delay}ms`);
-      el.classList.add("pop-scale");
+    const elements = Array.from(document.querySelectorAll<HTMLElement>(TARGET_SELECTOR));
+    if (!elements.length) {
+      window.__qualiaPopInitialized = true;
+      return;
+    }
+
+    elements.forEach((element, index) => {
+      const delay = Math.min(index * STEP_MS, MAX_DELAY_MS);
+      element.style.setProperty("--pop-delay", `${delay}ms`);
+      element.classList.add("pop-scale");
     });
 
-    const cleanup = window.setTimeout(() => {
-      elements.forEach((el) => {
-        el.classList.remove("pop-scale");
-        el.style.removeProperty("--pop-delay");
+    const cleanupTimer = window.setTimeout(() => {
+      elements.forEach((element) => {
+        element.classList.remove("pop-scale");
+        element.style.removeProperty("--pop-delay");
       });
-    }, MAX_DELAY + CLEANUP_BUFFER);
+    }, MAX_DELAY_MS + CLEANUP_DELAY);
+
+    window.__qualiaPopInitialized = true;
 
     return () => {
-      window.clearTimeout(cleanup);
-      elements.forEach((el) => {
-        el.classList.remove("pop-scale");
-        el.style.removeProperty("--pop-delay");
+      window.clearTimeout(cleanupTimer);
+      elements.forEach((element) => {
+        element.classList.remove("pop-scale");
+        element.style.removeProperty("--pop-delay");
       });
     };
   }, []);
