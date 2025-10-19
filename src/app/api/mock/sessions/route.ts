@@ -19,7 +19,9 @@ export async function POST(req: Request) {
     const rows = await prisma.question.findMany({
       where: {
         examSlug: qualificationCode,
-        subjectCode: subjectKey,
+        subject: {
+          key: subjectKey
+        },
         isActive: true,
         status: 'active'
       },
